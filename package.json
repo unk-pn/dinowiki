@@ -1,0 +1,28 @@
+{
+  "name": "dinowiki",
+  "private": true,
+  "packageManager": "bun@1.3.9",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "bun --env-file=.env run --parallel --workspaces dev",
+    "build": "bun --env-file=.env run --filter web build",
+    "start": "bun --env-file=.env run --filter web start",
+    "lint": "eslint apps",
+    "format": "prettier --write apps",
+    "format:check": "prettier --check apps",
+    "prepare": "husky",
+    "typecheck": "bun run --sequential --workspaces typecheck",
+    "check": "bun run lint && bun run format:check && bun run typecheck"
+  },
+  "devDependencies": {
+    "eslint": "10",
+    "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "husky": "9",
+    "prettier": "3.10.3",
+    "typescript": "5",
+    "typescript-eslint": "8"
+  }
+}
