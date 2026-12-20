@@ -1,0 +1,14 @@
+{
+  "language": "ru",
+  "source": {
+    "version": "2026.12.19.2",
+    "schemaVersion": "0.4.10",
+    "attribution": "Open Paleo contributors",
+    "license": "CC-BY-4.0"
+  },
+  "translation": {
+    "method": "machine",
+    "attribution": "DinoWiki contributors (machine translation assisted by OpenAI)",
+    "license": "CC-BY-4.0"
+  }
+}

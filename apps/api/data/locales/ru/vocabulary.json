@@ -1,0 +1,521 @@
+{
+  "epochs": {
+    "Early Jurassic": {
+      "text": "ранняя юра",
+      "sourceHash": "85c54169093a6dc9549334ae3b86efb45e9197bc4e7851c13e99e940b0694594",
+      "status": "machine-translated"
+    },
+    "Middle Jurassic": {
+      "text": "средняя юра",
+      "sourceHash": "63100603c8cb4108d29750a9c2539a44d7a6b9a369cb599912e9f7067b2ef43b",
+      "status": "machine-translated"
+    },
+    "Late Jurassic": {
+      "text": "поздняя юра",
+      "sourceHash": "4e42429e602ae0f398f44d8e5fbd6143fd14848580d201f19544029a66f4c113",
+      "status": "machine-translated"
+    },
+    "Early Cretaceous": {
+      "text": "ранний мел",
+      "sourceHash": "0ed7fa0a84ea5352669034b5d5b2ed293d4c15de565efb39416851d2a7dd4d49",
+      "status": "machine-translated"
+    },
+    "Late Cretaceous": {
+      "text": "поздний мел",
+      "sourceHash": "1839f8f06913791ea81d79ad16264934ea188903f64e4aaca4c7d9b52f66855f",
+      "status": "machine-translated"
+    }
+  },
+  "stages": {
+    "Hettangian": {
+      "text": "геттангский ярус",
+      "sourceHash": "5ac8f080c717a2e8ba259eff474678ea633471ae79052d80e2cb5cbaac6b8ccd",
+      "status": "machine-translated"
+    },
+    "Sinemurian": {
+      "text": "синемюрский ярус",
+      "sourceHash": "61fb1c0f64500561714e03b61424b149222db091bf99607d6a4e390be001c09a",
+      "status": "machine-translated"
+    },
+    "Bajocian": {
+      "text": "байосский ярус",
+      "sourceHash": "907eb89d7c1d10f9cc98c4c32379d7efa28fe5748209566ed25353fb7b7c6497",
+      "status": "machine-translated"
+    },
+    "Bathonian": {
+      "text": "батский ярус",
+      "sourceHash": "72fa7dfea25a9e8c695f2b218d5b3c99321a61ca742f1e3800634de53ffa5d54",
+      "status": "machine-translated"
+    },
+    "Callovian": {
+      "text": "келловейский ярус",
+      "sourceHash": "198e41d009315069e857098cfd826d84bcc9bc7cc3eee0da653a34954de566f6",
+      "status": "machine-translated"
+    },
+    "Oxfordian": {
+      "text": "оксфордский ярус",
+      "sourceHash": "ad50f6dcd30a78da3bbc1e60068275fd0845ac51c98ead10f861ff5d3a6883a2",
+      "status": "machine-translated"
+    },
+    "Albian": {
+      "text": "альбский ярус",
+      "sourceHash": "bc63b248a0dee2e767db30db4c49fe68623d254b351e0e8e7d0cb7fddd078e1e",
+      "status": "machine-translated"
+    },
+    "Cenomanian": {
+      "text": "сеноманский ярус",
+      "sourceHash": "f5a5dd3c5a2a1998e6309c3c3a16bfa5a51de038497e4de8aa9cae90fa130a47",
+      "status": "machine-translated"
+    },
+    "Santonian": {
+      "text": "сантонский ярус",
+      "sourceHash": "eb29a85db2374d1436a59f1fb484eb15a3c76e19a2a7f8f70af4331537e45bf1",
+      "status": "machine-translated"
+    },
+    "Campanian": {
+      "text": "кампанский ярус",
+      "sourceHash": "b33329ea538ab8fcd83db63e590dd735a50836b6eadf628bf63c54593c73265d",
+      "status": "machine-translated"
+    },
+    "Maastrichtian": {
+      "text": "маастрихтский ярус",
+      "sourceHash": "5f6426123da00d9034edc0d18f1aa0091bc3b30b55ae0217737c182bde02ea9f",
+      "status": "machine-translated"
+    },
+    "Kimmeridgian": {
+      "text": "кимериджский ярус",
+      "sourceHash": "185126d6a8262d5dd9ddc6e8b833fd7ff38fca08acd569a1d815aac341287062",
+      "status": "machine-translated"
+    },
+    "Tithonian": {
+      "text": "титонский ярус",
+      "sourceHash": "0bead93331e5f391c8060664c0a5646f591da2c91cc04712fa534ca6c541dafd",
+      "status": "machine-translated"
+    }
+  },
+  "diet": {
+    "herbivore": {
+      "text": "растительноядный",
+      "sourceHash": "bcea3764a11df7c506a5794eb913f3dec9caa9b84a9ab5ffa13825113c7c6872",
+      "status": "machine-translated"
+    },
+    "carnivore": {
+      "text": "хищный",
+      "sourceHash": "b561a86aceedb10819832c2d4d6908689609b247d01f09a5768924b3a3ffe5d1",
+      "status": "machine-translated"
+    },
+    "piscivore": {
+      "text": "рыбоядный",
+      "sourceHash": "362864b18fe8a3999f3262ce003fc98e0c0c394b831240e5e2a3ffe1205495c2",
+      "status": "machine-translated"
+    }
+  },
+  "locomotion": {
+    "bipedal": {
+      "text": "двуногий",
+      "sourceHash": "21bcbba4d32a1911a67dda5137b354c9aa919728295c397e5f4504af4435f7f1",
+      "status": "machine-translated"
+    },
+    "quadrupedal": {
+      "text": "четвероногий",
+      "sourceHash": "7f751a2444f4f776ac588646703a9a5f97441b03b1f6ca534fe0e739b3ca9f38",
+      "status": "machine-translated"
+    },
+    "facultative": {
+      "text": "факультативно двуногий",
+      "sourceHash": "23af1a2adb0ced00d514af495d43fdea3a970e46864cb55fec1e3b88a02036b4",
+      "status": "machine-translated"
+    }
+  },
+  "placement": {
+    "incertae sedis": {
+      "text": "неопределённое систематическое положение",
+      "sourceHash": "14e0ced1933f67722b4421fde90d45a9a9ad7df45af51e1f993feaa4097fa01e",
+      "status": "machine-translated"
+    }
+  },
+  "paleoenvironment": {
+    "fluvial": {
+      "text": "речная",
+      "sourceHash": "46332a67e8170446e906ab69d1ae9eaea30b9d82d196aabc1313ae9cf61eec48",
+      "status": "machine-translated"
+    },
+    "arid": {
+      "text": "засушливая",
+      "sourceHash": "88f2bdf6f0af24976a6e0a3409cd2e734f34c7fc8b998dd2c3190d0f84a75239",
+      "status": "machine-translated"
+    },
+    "coastal": {
+      "text": "прибрежная",
+      "sourceHash": "54f170de1dc9a4cac6816a1c2fbaedfaf47d0ab38221f92712c925f9c2c742e5",
+      "status": "machine-translated"
+    },
+    "lacustrine": {
+      "text": "озёрная",
+      "sourceHash": "fde449921adc00b9ee8293c0e92bfba604fce83efaf45935fd3aeeb4d6bac779",
+      "status": "machine-translated"
+    },
+    "marine": {
+      "text": "морская",
+      "sourceHash": "8fe26efbd6c39984f6538ba14968a881925d02fc3ca58fd5b3caa63a4c310f17",
+      "status": "machine-translated"
+    },
+    "wetland": {
+      "text": "заболоченная",
+      "sourceHash": "54de4d65e08d6ecbc1acf810225dc438861855d23138df666390cf2051d17575",
+      "status": "machine-translated"
+    },
+    "deltaic": {
+      "text": "дельтовая",
+      "sourceHash": "c18c67a0a68117d75927e45e89674cc7f22e6f346992829f6e7f986f63baf96f",
+      "status": "machine-translated"
+    },
+    "forested": {
+      "text": "лесная",
+      "sourceHash": "39c067b3f2333d1dbc2b7a5eba8a2255e15860e21d8986702f1294c85837a08c",
+      "status": "machine-translated"
+    }
+  },
+  "integument": {
+    "scaled": {
+      "text": "чешуйчатый",
+      "sourceHash": "b1dd938bda7819de513272451714bda0d09755d33e28c8738e613b2d8ac6fdc1",
+      "status": "machine-translated"
+    },
+    "armored": {
+      "text": "панцирный",
+      "sourceHash": "769ff5f20e8cbca5ccafd27cd513596503508e44a0674ece9d8a9f65e96a0d0f",
+      "status": "machine-translated"
+    },
+    "feathered": {
+      "text": "оперённый",
+      "sourceHash": "c7ea645e8c0fa309d84f0d450eabf8ff2892b7feb8f7be0a224b8ff593c22e02",
+      "status": "machine-translated"
+    }
+  },
+  "appearanceFeatures": {
+    "body armor": {
+      "text": "кожный панцирь",
+      "sourceHash": "48e2e5d707867257075499c263311c9774b342a4984e4b5b4599dacdaf06cb85",
+      "status": "machine-translated"
+    },
+    "cranial bosses": {
+      "text": "черепные бугры",
+      "sourceHash": "438da12f5168889dfd6c294764b480b4cc2c6be1e2c797f3eaacd8bf714f1c6a",
+      "status": "machine-translated"
+    },
+    "dorsal spines": {
+      "text": "спинные шипы",
+      "sourceHash": "73a5dccd03268d8d68491629133e78d0912e5f57ff926eb5934109ff7642c3c0",
+      "status": "machine-translated"
+    },
+    "epoccipitals": {
+      "text": "эпокципитальные кости",
+      "sourceHash": "a3a526f9096cc5a7e8ac030eea1d4426549f27455fd9c5f1b491d7408f2efd01",
+      "status": "machine-translated"
+    },
+    "neck frill": {
+      "text": "шейный воротник",
+      "sourceHash": "b898a3e2fcbd6e059cdd0fb51313663a58050654722b7def2a567ef0b947599c",
+      "status": "machine-translated"
+    },
+    "reduced forelimbs": {
+      "text": "редуцированные передние конечности",
+      "sourceHash": "9ec1c64ca6fbaeb9b38b2981d10bf12cc091dfa96fd50f08d54c0890b954f651",
+      "status": "machine-translated"
+    },
+    "orbital crest": {
+      "text": "глазничный гребень",
+      "sourceHash": "175cbe7a907f603411739f6174a99e20411eff2497a43b4fcc17abe6cfdaf9b1",
+      "status": "machine-translated"
+    },
+    "dorsal sail": {
+      "text": "спинной парус",
+      "sourceHash": "d4cbbf3fbfb068cdfc29071c99f62794832cc70d0d670d7401debc992b65d01b",
+      "status": "machine-translated"
+    },
+    "elongate snout": {
+      "text": "удлинённая морда",
+      "sourceHash": "5375ba34ebba83d6aff77d7ed49bd4366d41d99bd4248ac48ffdec6c770ca024",
+      "status": "machine-translated"
+    },
+    "enlarged manual claws": {
+      "text": "увеличенные когти кисти",
+      "sourceHash": "21349cf1c7e6eb82db6ea8e471435adcdda872ea0eec7109b5f06b277936d47f",
+      "status": "machine-translated"
+    },
+    "elongate forelimbs": {
+      "text": "удлинённые передние конечности",
+      "sourceHash": "21c1201166b305afc6cb7c31e4333a5aebbb67e49561d3ef6a02ac7fa6ab6079",
+      "status": "machine-translated"
+    },
+    "brow horns": {
+      "text": "надглазничные рога",
+      "sourceHash": "63b2000da40fd45f73bdced5580349dd14462911e8507ef23fc096a050b6f34f",
+      "status": "machine-translated"
+    },
+    "nasal horn": {
+      "text": "носовой рог",
+      "sourceHash": "c80be58795e1e824bdaf199055af195d3c13b54c18b6eed31e1e6fb4099897f7",
+      "status": "machine-translated"
+    },
+    "keratinous beak": {
+      "text": "роговой клюв",
+      "sourceHash": "8285f8561bd92a1a03d6d60f739cae0d285dfe07859c631e67b51c9a877c9c60",
+      "status": "machine-translated"
+    },
+    "sickle claw": {
+      "text": "серповидный коготь",
+      "sourceHash": "4ab8ee33325e6133e914fa85cc5238cf41f9a867306c62c16ebad35519bf397c",
+      "status": "machine-translated"
+    },
+    "whiplash tail": {
+      "text": "хлыстообразный хвост",
+      "sourceHash": "e0811710af230485cd3726f6a98884c2e894190a70bc4883915fcbdbbff39b54",
+      "status": "machine-translated"
+    },
+    "nasal crest": {
+      "text": "носовой гребень",
+      "sourceHash": "d23b617c66bf900cfc715d6c4240f6a2ae6b46dea7dc74847536066fc7276163",
+      "status": "machine-translated"
+    },
+    "dermal plates": {
+      "text": "кожные пластины",
+      "sourceHash": "e8d5d7771d5ffab7405ef4d3be14993d1f87e6256ed901ebd21b789f31ec38cb",
+      "status": "machine-translated"
+    },
+    "tail spikes": {
+      "text": "хвостовые шипы",
+      "sourceHash": "8739ae3897b5dbc0b5948d57b172919b05eab744a9577e73192baa7dcb9027fb",
+      "status": "machine-translated"
+    }
+  },
+  "integumentEvidence": {
+    "inferred": {
+      "text": "предполагаемый",
+      "sourceHash": "204ed55e1af98fdfb8f6cc7c79173a06e4c1e35b06010b01c8ab121694643caf",
+      "status": "machine-translated"
+    },
+    "direct": {
+      "text": "подтверждённый прямыми данными",
+      "sourceHash": "d15690f08a575024650b01ffac892cfd2b93e6c57c140f1b6d9e47753cabd579",
+      "status": "machine-translated"
+    }
+  },
+  "speciesStatus": {
+    "valid": {
+      "text": "валидный",
+      "sourceHash": "ec654fac9599f62e79e2706abef23dfb7c07c08185aa86db4d8695f0b718d1b3",
+      "status": "machine-translated"
+    },
+    "nomen dubium": {
+      "text": "сомнительное название",
+      "sourceHash": "c4977e304f65f91faca4fb62155623d8d672ebd68335ee9babb5c6d0e86ed6bf",
+      "status": "machine-translated"
+    }
+  },
+  "specimenType": {
+    "holotype": {
+      "text": "голотип",
+      "sourceHash": "14b9d66bb402815040d0befc6f98cb833ebaf07916e34309743f8d02f8981a16",
+      "status": "machine-translated"
+    },
+    "syntype": {
+      "text": "синтип",
+      "sourceHash": "099828612833672149f3e3aa283bc77b9939f72bf1f63ed46a4b555af3749ad8",
+      "status": "machine-translated"
+    },
+    "neotype": {
+      "text": "неотип",
+      "sourceHash": "620479f184e507c2185edddee759fa0d65e811355c35444c3c88b212b7ca248d",
+      "status": "machine-translated"
+    }
+  },
+  "completeness": {
+    "fragmentary": {
+      "text": "фрагментарный",
+      "sourceHash": "eaeebfc03e048cf5afb9e4af20775169e29d8de0c1a00d577f1b7c7872e4d916",
+      "status": "machine-translated"
+    },
+    "partial": {
+      "text": "неполный",
+      "sourceHash": "9834a14ab9bcaa0f6a8da71073617eac8f004e596a3fa11d807b84631b825d9d",
+      "status": "machine-translated"
+    },
+    "complete": {
+      "text": "полный",
+      "sourceHash": "eebbf6457e46a7f63acdf9b97390f790ba443d60cfa44b607da7e5c40aa1cc1d",
+      "status": "machine-translated"
+    }
+  },
+  "locationPart": {
+    "upper": {
+      "text": "верхняя часть",
+      "sourceHash": "aee610558292023758a4229ddcf75f167c9904313a83cf795232ed7f7e2131c9",
+      "status": "machine-translated"
+    },
+    "middle": {
+      "text": "средняя часть",
+      "sourceHash": "a4888af4e46c129c695ee32775a8c233f113c82e7cd4e6fd3cbb1fda5659f36a",
+      "status": "machine-translated"
+    },
+    "lower": {
+      "text": "нижняя часть",
+      "sourceHash": "8c6fb1e9e37a1aea1d308c785192e1a17d71cef08c7f50a68d2e0ab292b2e7f4",
+      "status": "machine-translated"
+    }
+  },
+  "regions": {
+    "ZA-FS": {
+      "text": "Фри-Стейт",
+      "sourceHash": "ec2d4ceb26c11743a1fe5f92d1b8ea83ad02e45488148732c85d7a084aa469c4",
+      "status": "machine-translated"
+    },
+    "MN-053": {
+      "text": "Умнеговь",
+      "sourceHash": "72f9783845bf6f02abdd036e7d1ccf39ce3e28b735e9aa2bf461e53a80573e90",
+      "status": "machine-translated"
+    },
+    "ES-L": {
+      "text": "Льейда",
+      "sourceHash": "5e59ad172640e55cea22a83938aaf31885ba048bc4dd419db5538bb14799b3cc",
+      "status": "machine-translated"
+    },
+    "AR-R": {
+      "text": "Рио-Негро",
+      "sourceHash": "a732f60396978b6cc7008c37f53c8f8bbd6c362c2ef6f469d3ed2f164626bc85",
+      "status": "machine-translated"
+    },
+    "LS-H": {
+      "text": "Цгачас-Нек",
+      "sourceHash": "032e01945b9c446aa0bac022098033b7d3477348cad238aab1d572fbb0607146",
+      "status": "machine-translated"
+    },
+    "CN-SC": {
+      "text": "Сычуань",
+      "sourceHash": "5361d4ecb48806ca5e3bce50a1938f4a92d68241dbb3492e1e21ec06568f651c",
+      "status": "machine-translated"
+    },
+    "US-UT": {
+      "text": "Юта",
+      "sourceHash": "82bce10b5f88da7cb5c7ae0605298a1bc8145998b6363606e944d1ba4af409f4",
+      "status": "machine-translated"
+    },
+    "MX-COA": {
+      "text": "Коауила",
+      "sourceHash": "b6b5d90e596e3747183e1e3563f51d12d821f48955884fae24c3aba351ac540a",
+      "status": "machine-translated"
+    },
+    "GB-KEN": {
+      "text": "Кент",
+      "sourceHash": "d96d14f5564eeb355178395b04cdb970c3dc8d01f54d1b7adf0288820457899c",
+      "status": "machine-translated"
+    },
+    "US-MT": {
+      "text": "Монтана",
+      "sourceHash": "30b35eacfc08617f121e2330490175ec94eb4927d90383bed1cf156f9c9ca6b7",
+      "status": "machine-translated"
+    },
+    "MA-ERR": {
+      "text": "Эр-Рашидия",
+      "sourceHash": "6dd17da5b2a1795b5a082efaadab21315ec907bb58584809f906a0f17fd0f842",
+      "status": "machine-translated"
+    },
+    "NE-1": {
+      "text": "Агадес",
+      "sourceHash": "07daf85a185bbc6d031555359a8d8cbe10d07afbabb7893e036761cc897c67ab",
+      "status": "machine-translated"
+    },
+    "US-WY": {
+      "text": "Вайоминг",
+      "sourceHash": "dd44f496fada3dcb07169ef2aee0fa3ca54425483f77e3e1e21887c7d9e08297",
+      "status": "machine-translated"
+    },
+    "CN-NM": {
+      "text": "Внутренняя Монголия",
+      "sourceHash": "944cbb4304d9a47d2a857ff77735081f2d1876b1e6037382d6ca3ee8e4fad8c0",
+      "status": "machine-translated"
+    },
+    "US-CO": {
+      "text": "Колорадо",
+      "sourceHash": "4ae62bf4e80482de70a88dff036b9c6e0c9d1887164342642286961647e4671d",
+      "status": "machine-translated"
+    },
+    "US-NM": {
+      "text": "Нью-Мексико",
+      "sourceHash": "ece5c5b77a971384e8c88cc8091841d470a503ef8f3ed3eef36c300a3bc65795",
+      "status": "machine-translated"
+    }
+  },
+  "specimenCategory": {
+    "most-complete": {
+      "text": "наиболее полный экземпляр",
+      "sourceHash": "fc5ab0df871360d2b0f73d12a3f10c0873f6cc1ff059d53107d6bb45bfe540b9",
+      "status": "machine-translated"
+    },
+    "pathology": {
+      "text": "патология",
+      "sourceHash": "b8ef799a756d2d5dc30e1d8a68cd784faf135bffa4525d13c0f591cca5d8df25",
+      "status": "machine-translated"
+    },
+    "largest-individual": {
+      "text": "крупнейшая особь",
+      "sourceHash": "d3064e022451d066182aadfa4bb977ce5f478d305bc3261be4a96964ba6dd95e",
+      "status": "machine-translated"
+    },
+    "reproductive": {
+      "text": "данные о репродуктивном состоянии",
+      "sourceHash": "a0883ef1e89c59973b1cddd8807ecb6f3d6e1a82450c8847f7bd93b8aab6899e",
+      "status": "machine-translated"
+    },
+    "exceptional-preservation": {
+      "text": "исключительная сохранность",
+      "sourceHash": "08bd888c39bfc2ffe923f3e2c94f3ba989d19ff57a2d251887a72e84274cf425",
+      "status": "machine-translated"
+    },
+    "complementary": {
+      "text": "дополняющий материал",
+      "sourceHash": "f3051005444c3076ca6a91d45abe947d61448a40e7523720cc8d7fd97635c558",
+      "status": "machine-translated"
+    },
+    "iconic": {
+      "text": "знаменитый экземпляр",
+      "sourceHash": "04c4dcfbad46b4dd8f71da8e91753540b5976d65954c544d0c2f7b83dea3d9e6",
+      "status": "machine-translated"
+    },
+    "gut-contents": {
+      "text": "содержимое пищеварительного тракта",
+      "sourceHash": "aef4e121fbfd4fbb97bebab3798ba34652e19422ab7b7c956cae8823b025fb70",
+      "status": "machine-translated"
+    },
+    "ontogeny": {
+      "text": "индивидуальное развитие",
+      "sourceHash": "b18cfddfed2a412737c0f801086bd0745348383cd492ea5346c94906abe94a99",
+      "status": "machine-translated"
+    },
+    "historic": {
+      "text": "историческая находка",
+      "sourceHash": "c4824ae8bb216f860ca4cd45f979a59088dd132df0bfa0ec613752ef4a2ee45e",
+      "status": "machine-translated"
+    },
+    "range-extension": {
+      "text": "расширение известного ареала",
+      "sourceHash": "aba8b47c7ca35669a232b28633b6c76d536f5d1f9c7afe1b9cdc8fe643084df9",
+      "status": "machine-translated"
+    }
+  },
+  "icznCaseType": {
+    "type-species": {
+      "text": "типовой вид",
+      "sourceHash": "24a3a2743b919df027292bcbd38b423c6b05d5d579c1b6776665c03f4869f731",
+      "status": "machine-translated"
+    }
+  },
+  "icznCaseStatus": {
+    "opinion": {
+      "text": "решение Комиссии",
+      "sourceHash": "4379105aca40fc3c6b7c72756ef978e1b496091ba2016679b64b2aeff0ddf116",
+      "status": "machine-translated"
+    }
+  }
+}

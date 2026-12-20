@@ -14,7 +14,8 @@
     "format:check": "prettier --check apps",
     "prepare": "husky",
     "typecheck": "bun run --sequential --workspaces typecheck",
-    "check": "bun run lint && bun run format:check && bun run typecheck"
+    "check:static": "bun run lint && bun run format:check && bun run typecheck",
+    "check": "bun run check:static && bun test && bun run --cwd apps/api localization:validate"
   },
   "devDependencies": {
     "@open-paleo/types": "0.4.10",
