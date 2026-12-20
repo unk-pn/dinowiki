@@ -12,7 +12,7 @@ export default defineConfig([
     settings: { next: { rootDir: "apps/web/" } },
   },
   {
-    files: ["apps/api/**/*.{ts,mts,cts}"],
+    files: ["apps/api/**/*.{ts,mts,cts}", "packages/**/*.{ts,mts,cts}"],
     extends: [tseslint.configs.recommended],
   },
   prettier,

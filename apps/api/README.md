@@ -1,5 +1,7 @@
 # api
 
+See the [public DinoWiki API contracts](../../packages/contracts/README.md) for Paleo endpoints, language selection, and response examples.
+
 To install dependencies:
 
 ```bash

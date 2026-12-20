@@ -18,6 +18,7 @@
     "typescript": "^5"
   },
   "dependencies": {
+    "@dinowiki/contracts": "workspace:*",
     "ajv": "^8",
     "cors": "^2.8.6",
     "express": "5"

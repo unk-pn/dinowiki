@@ -174,6 +174,7 @@ export async function loadPaleo(directory = localeDirectory) {
   );
   return {
     ...localization,
+    genusKeys: Object.freeze(Object.keys(dataset.genera).sort()),
     issues: [...fileIssues, ...localization.issues],
     warnings,
     metadata: dataset._metadata,
