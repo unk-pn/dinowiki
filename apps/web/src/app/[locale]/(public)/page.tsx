@@ -8,8 +8,7 @@ import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
-import { Preferences } from './preferences';
-import { TyrannosaurusPreview } from './tyrannosaurus-preview';
+import { TyrannosaurusPreview } from '../tyrannosaurus-preview';
 
 const genus = 'Tyrannosaurus';
 
@@ -31,10 +30,9 @@ export default async function PreviewPage({ params }: PageProps<'/[locale]'>) {
   const t = await getTranslations({ locale, namespace: 'Preview' });
 
   return (
-    <main className="mx-auto flex w-full max-w-[46.5rem] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14">
+    <article className="mx-auto flex w-full max-w-[46.5rem] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14">
       <header className="flex flex-col gap-5 border-b pb-5">
         <h1 className="heading-m">{t('heading')}</h1>
-        <Preferences locale={locale} href="/" />
       </header>
       <Suspense
         fallback={
@@ -45,6 +43,6 @@ export default async function PreviewPage({ params }: PageProps<'/[locale]'>) {
       >
         <Preview locale={locale} />
       </Suspense>
-    </main>
+    </article>
   );
 }

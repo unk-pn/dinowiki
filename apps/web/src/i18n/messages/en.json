@@ -17,5 +17,21 @@
     "label": "Theme",
     "toLight": "Switch to light theme",
     "toDark": "Switch to dark theme"
+  },
+  "Shell": {
+    "home": "Home",
+    "catalog": "Catalogue",
+    "evolution": "Evolution and relationships",
+    "periods": "Geological periods",
+    "map": "Palaeogeographic maps",
+    "comparison": "Compare dinosaurs",
+    "navigation": "Main navigation",
+    "search": "Search preview",
+    "language": "Language",
+    "sidebarToggle": "Toggle sidebar",
+    "needsWidth": "Widen the window to expand the sidebar",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "skip": "Skip to content"
   }
 }
