@@ -25,7 +25,9 @@ DinoWiki is designed to bring together scientific knowledge, visual reconstructi
 - Next.js
 - Express
 - shadcn/ui
-- Zod
+- next-intl
+- next-themes
+- TanStack Query
 
 ## Local Development
 
@@ -37,7 +39,7 @@ cp .env.example .env
 bun run dev
 ```
 
-Open `http://localhost:3000` and click **Health check** to verify the API connection. Change `WEB_PORT` or `API_PORT` in `.env` to use different ports and restart `bun run dev`.
+Open `http://localhost:3000/en` or `http://localhost:3000/ru` to check the Tyrannosaurus preview, language routing and theme switching. Change `WEB_PORT` or `API_PORT` in `.env` to use different ports and restart `bun run dev`. See the [web workspace guide](apps/web/README.md) for environment settings and conventions.
 
 Values prefixed with `NEXT_PUBLIC_` are available in the browser. Keep secrets in variables without that prefix and read them only in server code.
 
