@@ -1,5 +1,6 @@
 'use client';
 
+import { CircleAlert } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PaleoConfigurationError, PaleoHttpError } from '@/lib/paleo-api';
 import { paleoQueries } from '@/lib/paleo-queries';
@@ -35,21 +36,30 @@ export function TyrannosaurusPreview({
     <section className="flex flex-col items-start gap-5">
       {data && (
         <div className="flex flex-col gap-3">
-          <h2 className="text-3xl font-semibold text-balance">
-            {data.displayName}
+          <h2 className="display-s">
+            {!data.displayName || data.displayName === data.genus ? (
+              <i>{data.genus}</i>
+            ) : (
+              data.displayName
+            )}
           </h2>
-          {data.displayName !== data.genus && (
+          {data.displayName && data.displayName !== data.genus && (
             <p className="text-sm text-muted-foreground">
-              <i lang="la">{data.genus}</i>
+              <i>{data.genus}</i>
             </p>
           )}
-          <p className="max-w-prose leading-relaxed whitespace-pre-line">
+          <p className="body-m reading whitespace-pre-line">
             {data.description}
           </p>
         </div>
       )}
       {error && (
-        <p role="alert" className="text-sm text-destructive">
+        <p role="alert" className="body-s flex items-start gap-2">
+          <CircleAlert
+            aria-hidden="true"
+            size={18}
+            className="mt-1 shrink-0 text-destructive"
+          />
           {error instanceof PaleoConfigurationError
             ? t('errors.configuration')
             : t(`errors.${errorKey}`)}
@@ -59,7 +69,8 @@ export function TyrannosaurusPreview({
         type="button"
         variant="outline"
         disabled={isFetching}
-        onClick={() => void refetch()}
+        aria-busy={isFetching}
+        onClick={() => void refetch({ cancelRefetch: false })}
       >
         {isFetching ? t('refreshing') : t('refresh')}
       </Button>

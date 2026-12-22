@@ -10,6 +10,11 @@ export default getRequestConfig(async ({ locale: override }) => {
 
   return {
     locale,
-    messages: (await import(`./messages/${locale}.json`)).default,
+    messages: {
+      ...(await import(`./messages/${locale}.json`)).default,
+      ...(process.env.NODE_ENV === 'development'
+        ? { Design: (await import(`./messages/design-${locale}.json`)).default }
+        : {}),
+    },
   };
 });
