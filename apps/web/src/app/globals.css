@@ -370,3 +370,129 @@
 html[data-reveal] :is([data-slot='button'], .control, .text-link, a[hreflang]) {
   transition-duration: var(--instant);
 }
+
+.app-shell {
+  overflow-x: clip;
+  --shell-header: calc(3.25rem + env(safe-area-inset-top));
+}
+:root:has(.app-shell) {
+  scroll-padding-top: calc(3.75rem + env(safe-area-inset-top));
+}
+.shell-skip {
+  @apply fixed top-2 left-2 z-[80] -translate-y-[150%] rounded-lg bg-card px-4 py-2 text-brand-text focus:translate-y-0;
+}
+.shell-desktop {
+  display: none;
+  width: var(--sidebar-width);
+  overflow: clip;
+}
+.shell-desktop > * {
+  width: calc(var(--sidebar-width) - 1px);
+  max-width: 100vw;
+}
+.shell-drawer {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.shell-compact-tooltip {
+  display: none;
+}
+.shell-width-hint {
+  display: none;
+}
+@media (min-width: 768px) {
+  :root:has(.app-shell) {
+    scroll-padding-top: 0.5rem;
+  }
+  .app-shell {
+    --sidebar-width: 4rem;
+  }
+  .shell-desktop {
+    display: flex;
+  }
+  .shell-mobile {
+    display: none;
+  }
+  .shell-content {
+    margin-left: var(--sidebar-width);
+  }
+  .shell-desktop .shell-expand {
+    display: block;
+  }
+  .shell-desktop :is(.shell-brand, .shell-collapse, .shell-label) {
+    display: none;
+  }
+  .shell-desktop .shell-settings {
+    flex-direction: column;
+  }
+  .shell-desktop .shell-language {
+    width: 2.75rem;
+    padding: 0;
+  }
+  .shell-compact-tooltip {
+    display: block;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  .shell-width-hint {
+    display: inline;
+  }
+  .shell-toggle-hint {
+    display: none;
+  }
+}
+@media (min-width: 1024px) {
+  :root:not([data-sidebar='compact']) .app-shell {
+    --sidebar-width: 16rem;
+  }
+  :root:not([data-sidebar='compact'])
+    .shell-desktop
+    :is(.shell-brand, .shell-collapse, .shell-label) {
+    display: initial;
+  }
+  :root:not([data-sidebar='compact']) .shell-desktop .shell-expand,
+  :root:not([data-sidebar='compact']) .shell-compact-tooltip {
+    display: none;
+  }
+  :root:not([data-sidebar='compact']) .shell-desktop .shell-settings {
+    flex-direction: row;
+  }
+  :root:not([data-sidebar='compact']) .shell-desktop .shell-language {
+    width: auto;
+    padding-inline: 1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell-desktop {
+    transition: width 280ms var(--standard);
+  }
+  .shell-drawer {
+    animation: shell-slide-in 280ms var(--enter);
+  }
+  .shell-drawer[data-state='closed'] {
+    animation: shell-slide-out 220ms var(--exit);
+  }
+  .shell-backdrop {
+    animation: appear 180ms var(--enter);
+  }
+  .shell-backdrop[data-state='closed'] {
+    animation: disappear 160ms var(--exit);
+  }
+  @keyframes shell-slide-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes shell-slide-out {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+.shell-mobile {
+  padding-left: max(0.5rem, env(safe-area-inset-left));
+  padding-right: max(0.5rem, env(safe-area-inset-right));
+}
+.shell-drawer {
+  padding-left: env(safe-area-inset-left);
+}

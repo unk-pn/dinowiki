@@ -1,5 +1,5 @@
 import { routing } from '@/i18n/routing';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { notFound } from 'next/navigation';
 import '../globals.css';
@@ -65,6 +65,7 @@ const literatacyrillic = localFont({
   preload: false,
 });
 export const metadata: Metadata = { title: 'DinoWiki' };
+export const viewport: Viewport = { viewportFit: 'cover' };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -84,6 +85,14 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`antialiased ${onestlatin.variable} ${onestcyrillic.variable} ${literatalatin.variable} ${literatacyrillic.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('dinowiki-sidebar')==='compact')document.documentElement.dataset.sidebar='compact'}catch{}",
+          }}
+        />
+      </head>
       <body>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>
