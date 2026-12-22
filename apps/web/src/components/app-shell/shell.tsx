@@ -26,6 +26,7 @@ import { useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import { Dialog, DropdownMenu } from 'radix-ui';
 import {
+  type MouseEvent,
   type ReactNode,
   useEffect,
   useRef,
@@ -92,8 +93,12 @@ export function Shell({
     if (!preview) return;
     const sync = () => setHash(location.hash);
     window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
     sync();
-    return () => window.removeEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
   }, [preview]);
 
   function toggle() {
@@ -132,6 +137,32 @@ export function Shell({
     if (!open) return;
     focusContent.current = true;
     flushSync(() => setOpen(false));
+  }
+  function followPreviewAnchor(event: MouseEvent<HTMLDivElement>) {
+    if (
+      !preview ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href^="#"]');
+    const fragment = link?.hash;
+    if (!fragment) return;
+    const target = document.getElementById(fragment.slice(1));
+    if (!target) return;
+
+    event.preventDefault();
+    // Keep the App Router state on this entry so path-level Back can restore it.
+    history.replaceState(history.state, '', fragment);
+    setHash(fragment);
+    closeForNavigation();
+    if (target === main.current) target.focus({ preventScroll: true });
+    target.scrollIntoView();
   }
   function nav() {
     return (
@@ -172,7 +203,7 @@ export function Shell({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     {href.startsWith('#') ? (
-                      <a href={href} {...props} onClick={closeForNavigation}>
+                      <a href={href} {...props}>
                         {content}
                       </a>
                     ) : (
@@ -246,7 +277,7 @@ export function Shell({
   );
   return (
     <TooltipProvider delayDuration={450}>
-      <div className="app-shell">
+      <div className="app-shell" onClick={followPreviewAnchor}>
         <a className="shell-skip" href="#main-content">
           {t('skip')}
         </a>
