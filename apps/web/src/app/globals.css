@@ -496,3 +496,85 @@ html[data-reveal] :is([data-slot='button'], .control, .text-link, a[hreflang]) {
 .shell-drawer {
   padding-left: env(safe-area-inset-left);
 }
+
+:root:has(.catalog-page) {
+  scrollbar-gutter: stable;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 0.75rem 1.5rem;
+}
+
+.catalog-cell {
+  min-block-size: 8rem;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.catalog-status {
+  min-block-size: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.catalog-search-input {
+  min-height: 2.75rem;
+  padding-inline: 2.5rem 2.75rem;
+  font-size: 1rem;
+}
+
+.catalog-clear:focus-visible {
+  outline-offset: -3px;
+}
+
+.catalog-directional-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.catalog-card:focus-visible .catalog-directional-underline,
+.catalog-card:active .catalog-directional-underline {
+  color: var(--brand-text);
+  background-size: 100% 1px;
+}
+
+.catalog-card:active {
+  background-color: var(--brand-subtle);
+}
+
+@media (hover: hover) {
+  .catalog-card:hover .catalog-directional-underline {
+    color: var(--brand-text);
+    background-size: 100% 1px;
+  }
+}
+
+@media (forced-colors: active) {
+  .catalog-card:focus-visible .catalog-directional-underline {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .catalog-card {
+    transition: background-color var(--quick) var(--standard);
+  }
+
+  .catalog-directional-underline {
+    transition:
+      color var(--quick) var(--standard),
+      background-size var(--short) var(--standard);
+  }
+
+  .catalog-card:active {
+    transition-duration: var(--press);
+  }
+}

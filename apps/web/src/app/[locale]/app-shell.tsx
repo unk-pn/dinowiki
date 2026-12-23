@@ -16,7 +16,15 @@ export async function AppShell({
 }) {
   const t = await getTranslations({ locale, namespace: 'Shell' });
   const home = getPathname({ locale, href: '/' });
-  const entries = [{ href: home, label: t('home'), icon: 'home' as const }];
+  const entries: { href: string; label: string; icon: 'home' | 'catalog' }[] = [
+    { href: home, label: t('home'), icon: 'home' },
+  ];
+  if (!preview)
+    entries.push({
+      href: getPathname({ locale, href: '/catalog' }),
+      label: t('catalog'),
+      icon: 'catalog',
+    });
   const demo = preview
     ? [
         { href: '#palette', label: t('catalog'), icon: 'catalog' as const },
