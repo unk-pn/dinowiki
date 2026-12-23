@@ -33,5 +33,25 @@
     "menu": "Open menu",
     "close": "Close menu",
     "skip": "Skip to content"
+  },
+  "Catalog": {
+    "title": "Dinosaur catalog",
+    "search": "Search by name",
+    "clear": "Clear search",
+    "results": "Results",
+    "count": "Genera found: {count}",
+    "updating": "Updating results…",
+    "error": "Could not load data.",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "pagination": "Results pages",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {totalPages}",
+    "unavailable": "Page unavailable",
+    "first": "First page",
+    "empty": "No genera found.",
+    "missingGenus": "Genus not found",
+    "sources": "Sources"
   }
 }

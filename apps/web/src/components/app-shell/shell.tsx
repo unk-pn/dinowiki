@@ -23,9 +23,10 @@ import {
   X,
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { Dialog, DropdownMenu } from 'radix-ui';
 import {
+  Suspense,
   type MouseEvent,
   type ReactNode,
   useEffect,
@@ -50,6 +51,31 @@ function subscribe(callback: () => void) {
   return () => media.removeEventListener('change', callback);
 }
 type Entry = { href: string; label: string; icon: keyof typeof icons };
+
+function LocaleLink({
+  path,
+  lang,
+  locale,
+}: {
+  path: string;
+  lang: string;
+  locale: string;
+}) {
+  const query = useSearchParams().toString();
+  return (
+    <DropdownMenu.Item asChild>
+      <a
+        href={path.replace(/^\/[^/]+/, '/' + lang) + (query ? '?' + query : '')}
+        hrefLang={lang}
+        lang={lang}
+        aria-current={lang === locale ? 'true' : undefined}
+        className="ui-m flex min-h-11 items-center rounded-md px-3 data-highlighted:bg-muted aria-[current]:text-brand-text"
+      >
+        {lang === 'ru' ? 'Русский' : 'English'}
+      </a>
+    </DropdownMenu.Item>
+  );
+}
 
 export function Shell({
   locale,
@@ -181,7 +207,8 @@ export function Shell({
             const Icon = icons[icon];
             const current = href.startsWith('#')
               ? (hash || '#palette') === href
-              : path === href;
+              : path === href ||
+                (icon === 'catalog' && path.startsWith(href + '/'));
             const classes =
               'shell-link ui-m flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-sidebar-accent aria-[current]:bg-brand-subtle aria-[current]:text-brand-text';
             const props = {
@@ -207,7 +234,11 @@ export function Shell({
                         {content}
                       </a>
                     ) : (
-                      <Link href="/" {...props} onNavigate={closeForNavigation}>
+                      <Link
+                        href={href.slice(locale.length + 1) || '/'}
+                        {...props}
+                        onNavigate={closeForNavigation}
+                      >
                         {content}
                       </Link>
                     )}
@@ -250,19 +281,16 @@ export function Shell({
               sideOffset={6}
               className="z-[70] min-w-32 rounded-xl border bg-popover p-1 text-popover-foreground shadow-md"
             >
-              {locales.map((lang) => (
-                <DropdownMenu.Item key={lang} asChild>
-                  <a
-                    href={path.replace(/^\/[^/]+/, '/' + lang)}
-                    hrefLang={lang}
+              <Suspense>
+                {locales.map((lang) => (
+                  <LocaleLink
+                    key={lang}
+                    path={path}
                     lang={lang}
-                    aria-current={lang === locale ? 'true' : undefined}
-                    className="ui-m flex min-h-11 items-center rounded-md px-3 data-highlighted:bg-muted aria-[current]:text-brand-text"
-                  >
-                    {lang === 'ru' ? 'Русский' : 'English'}
-                  </a>
-                </DropdownMenu.Item>
-              ))}
+                    locale={locale}
+                  />
+                ))}
+              </Suspense>
             </DropdownMenu.Content>
           </DropdownMenu.Portal>
         </DropdownMenu.Root>

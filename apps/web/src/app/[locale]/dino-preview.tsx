@@ -8,7 +8,7 @@ import type { PaleoLanguage } from '@dinowiki/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 
-export function TyrannosaurusPreview({
+export function DinoPreview({
   genus,
   locale,
 }: {

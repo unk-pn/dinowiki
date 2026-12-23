@@ -1,0 +1,44 @@
+import { routing } from '@/i18n/routing';
+import { PaleoHttpError } from '@/lib/paleo-api';
+import { paleoQueries } from '@/lib/paleo-queries';
+import { getQueryClient } from '@/lib/query-client';
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { hasLocale } from 'next-intl';
+import { notFound } from 'next/navigation';
+import { GenusRecord } from './record';
+
+// Resolve notFound before the response starts streaming.
+export const instant = false;
+
+async function Record({
+  params,
+}: Pick<PageProps<'/[locale]/catalog/[genus]'>, 'params'>) {
+  const { locale, genus } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const client = getQueryClient();
+  try {
+    await client.fetchQuery(paleoQueries.genus(genus, locale));
+  } catch (error) {
+    if (
+      error instanceof PaleoHttpError &&
+      error.status === 404 &&
+      error.code === 'not_found'
+    )
+      notFound();
+  }
+  return (
+    <HydrationBoundary state={dehydrate(client)}>
+      <GenusRecord key={genus} locale={locale} genus={genus} />
+    </HydrationBoundary>
+  );
+}
+
+export default async function GenusPage({
+  params,
+}: PageProps<'/[locale]/catalog/[genus]'>) {
+  return (
+    <article className="reading mx-auto px-5 py-10 sm:px-8 sm:py-14">
+      <Record params={params} />
+    </article>
+  );
+}

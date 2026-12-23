@@ -8,9 +8,9 @@ import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
-import { TyrannosaurusPreview } from '../tyrannosaurus-preview';
+import { DinoPreview } from '../dino-preview';
 
-const genus = 'Tyrannosaurus';
+const genus = 'Therizinosaurus';
 
 async function Preview({ locale }: { locale: PaleoLanguage }) {
   await connection();
@@ -19,7 +19,7 @@ async function Preview({ locale }: { locale: PaleoLanguage }) {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <TyrannosaurusPreview genus={genus} locale={locale} />
+      <DinoPreview genus={genus} locale={locale} />
     </HydrationBoundary>
   );
 }
