@@ -9,6 +9,8 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { LoadingResults } from '../loading-results';
 import { TaxonName } from '../taxon-name';
+import { getGenusImagery } from '@/lib/genus-imagery';
+import { GenusFigure } from './genus-figure';
 
 function httpLink(value: string | null) {
   if (!value || !URL.canParse(value)) return;
@@ -74,6 +76,7 @@ export function GenusRecord({
       </div>
     );
   }
+  const work = getGenusImagery(data.genus);
   const references = data.references.filter((source) =>
     [
       source.title,
@@ -97,6 +100,17 @@ export function GenusRecord({
       <h1 className="display-s">
         <TaxonName displayName={data.displayName} genus={data.genus} />
       </h1>
+      {work ? (
+        <GenusFigure
+          key={work.id}
+          work={work}
+          locale={locale}
+          displayName={data.displayName}
+          genus={data.genus}
+        />
+      ) : (
+        <p className="caption text-muted-foreground">{t('imageMissing')}</p>
+      )}
       <p className="body-m whitespace-pre-line">{data.description}</p>
       {references.length > 0 && (
         <section aria-labelledby="genus-references" className="space-y-3">

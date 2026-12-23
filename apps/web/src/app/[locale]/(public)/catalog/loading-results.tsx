@@ -18,14 +18,22 @@ export function LoadingResults({ label }: { label: string }) {
 
 export function CatalogSkeleton() {
   return (
-    <div className="catalog-grid mt-4" aria-hidden="true">
+    <ul className="catalog-grid mt-4" aria-hidden="true">
       {Array.from({ length: pageSize }, (_, index) => (
-        <div key={index} className="catalog-cell px-2 py-4">
-          <Skeleton className="h-6 w-3/4" />
-          <Skeleton className="mt-2 w-1/2" />
-        </div>
+        <li key={index}>
+          <div className="catalog-cell">
+            <Skeleton className="catalog-card-media h-auto" />
+            <div className="catalog-card-credit caption">
+              <Skeleton className="h-3 w-2/3" />
+            </div>
+            <div className="catalog-card-details">
+              <Skeleton className="h-6 w-3/4" />
+              <Skeleton className="mt-2 h-3 w-1/2" />
+            </div>
+          </div>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
