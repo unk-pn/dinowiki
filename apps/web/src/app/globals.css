@@ -111,6 +111,17 @@
   --enter: cubic-bezier(0.2, 0, 0, 1);
   --exit: cubic-bezier(0.4, 0, 1, 1);
 }
+@supports (scrollbar-gutter: stable) {
+  :root {
+    scrollbar-gutter: stable;
+  }
+
+  /* Radix's scroll lock preserves scrolling behavior while the root gutter
+     already reserves the width that its body margin would compensate. */
+  :root > body[data-scroll-locked] {
+    margin-right: 0 !important;
+  }
+}
 @layer base {
   * {
     @apply border-border;
@@ -497,19 +508,15 @@ html[data-reveal] :is([data-slot='button'], .control, .text-link, a[hreflang]) {
   padding-left: env(safe-area-inset-left);
 }
 
-:root:has(.catalog-page) {
-  scrollbar-gutter: stable;
-}
-
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: 0.75rem 1.5rem;
+  column-gap: 1.5rem;
 }
 
 .catalog-cell {
-  min-block-size: 8rem;
   min-inline-size: 0;
+  padding: 1rem 0.5rem;
   overflow-wrap: anywhere;
 }
 
@@ -577,4 +584,66 @@ html[data-reveal] :is([data-slot='button'], .control, .text-link, a[hreflang]) {
   .catalog-card:active {
     transition-duration: var(--press);
   }
+}
+
+.catalog-grid > li,
+.catalog-cell {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  min-inline-size: 0;
+}
+
+.catalog-grid > li {
+  padding-block-end: 0.75rem;
+}
+
+.catalog-card-media {
+  aspect-ratio: 16 / 9;
+  inline-size: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.catalog-card-credit {
+  grid-row: 2;
+  padding-block: 0.25rem 0.75rem;
+  min-block-size: calc(2lh + 1rem);
+}
+
+.catalog-card-details {
+  grid-row: 3;
+  min-block-size: 5rem;
+}
+
+.catalog-card-media .genus-image {
+  block-size: 100%;
+}
+
+.genus-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: white;
+  text-align: center;
+}
+
+.genus-image:has([role='status']) {
+  background: var(--muted);
+}
+
+.genus-image img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.image-lightbox .genus-image {
+  max-block-size: 64dvh;
 }

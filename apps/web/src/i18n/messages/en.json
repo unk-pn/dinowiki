@@ -35,6 +35,14 @@
     "skip": "Skip to content"
   },
   "Catalog": {
+    "imageMissing": "Illustration not yet available",
+    "imageEnlarge": "Enlarge illustration of {species}",
+    "imageClose": "Close illustration",
+    "imageUnavailable": "Illustration unavailable",
+    "imageDescription": "Life reconstruction of {species}",
+    "reconstruction": "Life reconstruction of",
+    "imageSource": "Original illustration",
+    "imageProcessing": "Resized and converted to WebP.",
     "title": "Dinosaur catalog",
     "search": "Search by name",
     "clear": "Clear search",

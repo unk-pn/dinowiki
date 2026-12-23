@@ -1,18 +1,18 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { SearchField } from './search-field';
-import { Label } from '@/components/ui/label';
 import { Link } from '@/i18n/navigation';
+import { getGenusImagery } from '@/lib/genus-imagery';
 import { paleoQueries } from '@/lib/paleo-queries';
 import type { ListGeneraResponse, PaleoLanguage } from '@dinowiki/contracts';
 import { useQuery } from '@tanstack/react-query';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import {
   useEffect,
@@ -20,6 +20,7 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from 'react';
+import { GenusImage } from './genus-image';
 import { CatalogSkeleton } from './loading-results';
 import {
   catalogHref,
@@ -27,6 +28,7 @@ import {
   parseCatalogParams,
   type CatalogParams,
 } from './params';
+import { SearchField } from './search-field';
 import { TaxonName } from './taxon-name';
 
 const positions = new Map<string, number>();
@@ -330,27 +332,51 @@ export function Catalog({
           (visible.data.items.length ? (
             <>
               <ul className="catalog-grid mt-4">
-                {visible.data.items.map((item) => (
-                  <li key={item.genus}>
-                    <Link
-                      href={'/catalog/' + encodeURIComponent(item.genus)}
-                      className="catalog-card catalog-cell block h-full px-2 py-4"
-                    >
-                      <span className="catalog-card-name heading-s">
-                        <TaxonName
-                          primaryClassName="catalog-directional-underline"
-                          genus={item.genus}
-                          displayName={item.displayName}
-                        />
-                      </span>
-                      {item.classification?.parent?.displayName && (
-                        <span className="caption mt-2 block text-muted-foreground">
-                          {item.classification.parent.displayName}
+                {visible.data.items.map((item) => {
+                  const work = getGenusImagery(item.genus);
+                  return (
+                    <li key={item.genus}>
+                      <Link
+                        href={'/catalog/' + encodeURIComponent(item.genus)}
+                        className="catalog-card catalog-cell"
+                      >
+                        <span className="catalog-card-media">
+                          {work ? (
+                            <GenusImage key={work.id} work={work} />
+                          ) : (
+                            <span
+                              className="caption text-muted-foreground"
+                              data-image-missing
+                            >
+                              {t('imageMissing')}
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </Link>
-                  </li>
-                ))}
+                        <span className="catalog-card-credit caption text-muted-foreground">
+                          {work && (
+                            <>
+                              {work.author} · {work.rights.label}
+                            </>
+                          )}
+                        </span>
+                        <span className="catalog-card-details">
+                          <span className="catalog-card-name heading-s">
+                            <TaxonName
+                              primaryClassName="catalog-directional-underline"
+                              genus={item.genus}
+                              displayName={item.displayName}
+                            />
+                          </span>
+                          {item.classification?.parent?.displayName && (
+                            <span className="caption mt-2 block text-muted-foreground">
+                              {item.classification.parent.displayName}
+                            </span>
+                          )}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
               <nav
                 className="mx-auto mt-7 grid w-full max-w-64 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2"
