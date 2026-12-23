@@ -115,4 +115,4 @@ The Russian response includes the following dictionary entry.
 
 Use the HTTP status and `error.code` for client logic. The human-readable `error.message` can vary. Internal exceptions and stack traces stay in server logs.
 
-The [HTTP tests](../../apps/api/paleo/routes.test.ts) exercise these endpoints. The [localization guide](../../docs/open-paleo-localization.md) covers dataset updates and editorial validation.
+The [HTTP tests](../../apps/api/paleo/routes.test.ts) exercise these endpoints. The [localization guide](../../docs/en/open-paleo-localization.md) covers dataset updates and editorial validation.

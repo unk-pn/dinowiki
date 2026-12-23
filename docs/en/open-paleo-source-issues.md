@@ -1,0 +1,548 @@
+# Issues in the English Open Paleo source
+
+Local Open Paleo export **2026.12.19.2**, schema **0.4.10**. This document records 11 issues from the scientific editorial review. The draft GitHub issues are ready for review. The quoted claims come from the local release and may differ from the current Open Paleo pages.
+
+## 1. Correct the linguistic origin of the suffix in Abdarainurus
+
+**Entity:** `Abdarainurus`  
+**Export:** `2026.12.19.2`  
+**Severity:** Major
+
+### Source claims
+
+`genera / Abdarainurus / etymology`
+
+> Named after Abdrant Nuru, the holotype locality in Mongolia, combined with Latin 'urus' meaning 'tail'
+
+### Suspected issue and confidence
+
+The export describes urus as Latin. The reported etymology identifies a Latinized Ancient Greek element and gives Abdarain Nuru as the spelling used to form the genus name.
+
+**Confidence.** Medium-high. The published paper is the primary reference, and the accessible secondary transcription explicitly gives the Latinized Greek derivation. Verify the precise original spelling against the full etymology section before merging.
+
+### Proposed English wording
+
+From Abdarain Nuru, the spelling used in the original etymology for the Abdrant Nuru holotype locality in Mongolia, and Latinized Ancient Greek urus, meaning “tail”.
+
+### Scientific references
+
+- [Averianov and Lopatin (2020), original description](https://doi.org/10.1080/14772019.2020.1716402)
+- [Paleofile, accessible transcription of the etymology](https://www.paleofile.com/Dinosaurs/Sauropoda/Abdarainurus.asp)
+
+### Draft GitHub issue
+
+**Title.** Correct the linguistic origin of the suffix in Abdarainurus
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Abdarainurus`.
+
+**Affected fields.**
+
+- `genera / Abdarainurus / etymology`
+
+**Problem.** The export describes urus as Latin. The reported etymology identifies a Latinized Ancient Greek element and gives Abdarain Nuru as the spelling used to form the genus name.
+
+**Requested change.** Please compare the genus etymology with the original etymology section. If confirmed, identify urus as Latinized Ancient Greek and distinguish the spelling used to form the name from the current locality label.
+
+**Suggested wording.** From Abdarain Nuru, the spelling used in the original etymology for the Abdrant Nuru holotype locality in Mongolia, and Latinized Ancient Greek urus, meaning “tail”.
+
+**Confidence.** Medium-high. The published paper is the primary reference, and the accessible secondary transcription explicitly gives the Latinized Greek derivation. Verify the precise original spelling against the full etymology section before merging.
+
+**References.** [Averianov and Lopatin (2020), original description](https://doi.org/10.1080/14772019.2020.1716402). [Paleofile, accessible transcription of the etymology](https://www.paleofile.com/Dinosaurs/Sauropoda/Abdarainurus.asp).
+
+## 2. Resolve the conflicting vertebral lamina statements in Abditosaurus
+
+**Entity:** `Abditosaurus`  
+**Export:** `2026.12.19.2`  
+**Severity:** Critical
+
+### Source claims
+
+`genera / Abditosaurus / diagnostic_features / 016d3837da48a026f9044a293dbf115a2a3af721222e7022773ca21c9a362832`
+
+> Anterior dorsal vertebrae with anterior centrodiapophyseal lamina not reaching centrum but intersecting centroprezygapophyseal lamina; diapophyses ventral to postzygapophyses; absence of centroprezygapophyseal lamina.
+
+### Suspected issue and confidence
+
+A single diagnostic item says the anterior centrodiapophyseal lamina intersects the centroprezygapophyseal lamina and also says that the centroprezygapophyseal lamina is absent. The original paper lists successive clauses with overlapping positional labels, so copying those clauses back without checking the specimens may preserve the conflict.
+
+**Confidence.** High that the exported diagnosis is internally inconsistent. Low for assignment of the character to individual vertebrae without further examination.
+
+### Proposed English wording
+
+Anterior dorsal vertebrae have an anterior centrodiapophyseal lamina that does not reach the centrum but intersects the centroprezygapophyseal lamina in the vertebrae where that lamina is present. In the anterior and first middle dorsal vertebrae, the diapophyses lie ventral to the postzygapophyses. Specify separately which vertebrae lack the centroprezygapophyseal lamina once their positions have been verified.
+
+### Scientific references
+
+- [Vila et al. (2022), original diagnosis and Fig. 2](https://doi.org/10.1038/s41559-021-01651-5)
+- [Vila et al., accepted manuscript, p. 6](https://zaguan.unizar.es/record/121414/files/texto_completo.pdf?version=3#page=6)
+
+### Draft GitHub issue
+
+**Title.** Resolve the conflicting vertebral lamina statements in Abditosaurus
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Abditosaurus`.
+
+**Affected fields.**
+
+- `genera / Abditosaurus / diagnostic_features / 016d3837da48a026f9044a293dbf115a2a3af721222e7022773ca21c9a362832`
+
+**Problem.** A single diagnostic item says the anterior centrodiapophyseal lamina intersects the centroprezygapophyseal lamina and also says that the centroprezygapophyseal lamina is absent. The original paper lists successive clauses with overlapping positional labels, so copying those clauses back without checking the specimens may preserve the conflict.
+
+**Requested change.** Please verify the presence and absence states against Fig. 2 and the descriptive text, then split the diagnosis by vertebral position. The final sentence of the proposed wording is an editorial instruction, not a diagnosis to import.
+
+**Suggested wording.** Anterior dorsal vertebrae have an anterior centrodiapophyseal lamina that does not reach the centrum but intersects the centroprezygapophyseal lamina in the vertebrae where that lamina is present. In the anterior and first middle dorsal vertebrae, the diapophyses lie ventral to the postzygapophyses. Specify separately which vertebrae lack the centroprezygapophyseal lamina once their positions have been verified.
+
+**Confidence.** High that the exported diagnosis is internally inconsistent. Low for assignment of the character to individual vertebrae without further examination.
+
+**References.** [Vila et al. (2022), original diagnosis and Fig. 2](https://doi.org/10.1038/s41559-021-01651-5). [Vila et al., accepted manuscript, p. 6](https://zaguan.unizar.es/record/121414/files/texto_completo.pdf?version=3#page=6).
+
+## 3. Qualify the type horizon and locality in the Abelisaurus lead
+
+**Entity:** `Abelisaurus`  
+**Export:** `2026.12.19.2`  
+**Severity:** Major
+
+### Source claims
+
+`genera / Abelisaurus / description`
+
+> Abelisaurus is a genus of abelisaurid theropod dinosaur named by Bonaparte and Novas in 1985. It lived during the Campanian stage of the Late Cretaceous in what is now Argentina, in the Allen Formation. Its only species is Abelisaurus comahuensis. Abelisaurus was a bipedal carnivore estimated at about 9 meters long. Aspects of its classification are disputed.
+
+`genera / Abelisaurus / species / Abelisaurus comahuensis / location / notes`
+
+> Where the holotype came from is unsettled. Bonaparte and Novas (1985) placed it in the lower Allen Formation at the Lago Pellegrini quarries. Heredia and Salgado (1999) reassigned the Pellegrini dinosaur beds, and Leanza and colleagues (2004) followed them, which is where the Anacleto attribution comes from. Gianechini and colleagues (2015) return the specimen to the Allen Formation and go further, reporting from local testimony that it came from the Sr. Fernandez field near Salitral Moreno rather than Pellegrini at all, while cautioning that "no witnesses are alive and no field notes were taken". Aranciaga Rolando and colleagues (2020) note a further referral to the lower member of the Allen Formation and treat the position as uncertain pending published evidence.
+
+### Suspected issue and confidence
+
+The lead gives the Allen Formation and a Campanian age without qualification. The locality notes report competing Allen and Anacleto assignments and an unresolved collecting site. The Anacleto attribution of other abelisaurid material in Gianechini et al. must not be transferred to the Abelisaurus holotype.
+
+**Confidence.** High for the inconsistency of presentation. Low for determining the definitive horizon from the evidence currently summarized in the export.
+
+### Proposed English wording
+
+Open Paleo currently lists a Campanian age and the Allen Formation in present-day Argentina. The exact locality and stratigraphic position of the holotype remain uncertain. See the species locality notes for the competing assignments and their evidentiary limits.
+
+### Scientific references
+
+- [Gianechini et al. (2015), regional abelisaurid material and stratigraphic context](https://doi.org/10.1016/j.cretres.2014.11.009)
+- [Open Paleo, Abelisaurus locality account and bibliography](https://open-paleo.org/genus/abelisaurus/)
+
+### Draft GitHub issue
+
+**Title.** Qualify the type horizon and locality in the Abelisaurus lead
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Abelisaurus`.
+
+**Affected fields.**
+
+- `genera / Abelisaurus / description`
+- `genera / Abelisaurus / species / Abelisaurus comahuensis / location / notes`
+
+**Problem.** The lead gives the Allen Formation and a Campanian age without qualification. The locality notes report competing Allen and Anacleto assignments and an unresolved collecting site. The Anacleto attribution of other abelisaurid material in Gianechini et al. must not be transferred to the Abelisaurus holotype.
+
+**Requested change.** Please qualify the geographic and stratigraphic sentence in the genus description and retain the alternative assignments in the locality notes. The reported testimony should stay attributed, along with the absence of surviving witnesses and field notes.
+
+**Suggested wording.** Open Paleo currently lists a Campanian age and the Allen Formation in present-day Argentina. The exact locality and stratigraphic position of the holotype remain uncertain. See the species locality notes for the competing assignments and their evidentiary limits.
+
+**Confidence.** High for the inconsistency of presentation. Low for determining the definitive horizon from the evidence currently summarized in the export.
+
+**References.** [Gianechini et al. (2015), regional abelisaurid material and stratigraphic context](https://doi.org/10.1016/j.cretres.2014.11.009). [Open Paleo, Abelisaurus locality account and bibliography](https://open-paleo.org/genus/abelisaurus/).
+
+## 4. Verify the numerator and denominator of the Acantholipan osteoderm ratio
+
+**Entity:** `Acantholipan`  
+**Export:** `2026.12.19.2`  
+**Severity:** Critical
+
+### Source claims
+
+`genera / Acantholipan / diagnostic_features / 246fa0aa3361de435399fe63f0567f9d458263f54a44eb4d91fe5828384e3b0c`
+
+> Conical and slightly caudally curved lateral thoracic osteoderm with a longitudinal oval cross section (length/width ratio 1:3).
+
+### Suspected issue and confidence
+
+The description in Rivera-Sylva et al. labels 1:3 as length/width, while the comparison later in the paper calls it width-length and describes the spine as more elongate. The export repeats the first label without mentioning the discrepancy. “Longitudinally oval” describes the shape and orientation of the cross-section.
+
+**Confidence.** High that the source paper labels the ratio inconsistently. Medium that width:length is intended, pending confirmation from specimen measurements or the figure.
+
+### Proposed English wording
+
+Conical lateral thoracic osteoderm with slight caudal curvature and a longitudinally oval cross-section. Once the axes have been verified, report the ratio explicitly as width:length = 1:3 if the specimen supports that reading.
+
+### Scientific references
+
+- [Rivera-Sylva et al. (2018), original description, Fig. 3 and discussion](https://doi.org/10.1007/s13358-018-0153-1)
+- [Rivera-Sylva et al., accessible full text](https://www.semahn.chiapas.gob.mx/portal/media/paleontologia/articulos/2018/Rivera_Sylva_2018.pdf)
+
+### Draft GitHub issue
+
+**Title.** Verify the numerator and denominator of the Acantholipan osteoderm ratio
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Acantholipan`.
+
+**Affected fields.**
+
+- `genera / Acantholipan / diagnostic_features / 246fa0aa3361de435399fe63f0567f9d458263f54a44eb4d91fe5828384e3b0c`
+
+**Problem.** The description in Rivera-Sylva et al. labels 1:3 as length/width, while the comparison later in the paper calls it width-length and describes the spine as more elongate. The export repeats the first label without mentioning the discrepancy. “Longitudinally oval” describes the shape and orientation of the cross-section.
+
+**Requested change.** Please verify the measurement axes before changing the number label. The first proposed sentence can stand independently while the ratio is being checked.
+
+**Suggested wording.** Conical lateral thoracic osteoderm with slight caudal curvature and a longitudinally oval cross-section. Once the axes have been verified, report the ratio explicitly as width:length = 1:3 if the specimen supports that reading.
+
+**Confidence.** High that the source paper labels the ratio inconsistently. Medium that width:length is intended, pending confirmation from specimen measurements or the figure.
+
+**References.** [Rivera-Sylva et al. (2018), original description, Fig. 3 and discussion](https://doi.org/10.1007/s13358-018-0153-1). [Rivera-Sylva et al., accessible full text](https://www.semahn.chiapas.gob.mx/portal/media/paleontologia/articulos/2018/Rivera_Sylva_2018.pdf).
+
+## 5. Specify the size, completeness and age criteria for Sue and Scotty
+
+**Entity:** `Tyrannosaurus`  
+**Export:** `2026.12.19.2`  
+**Severity:** Major
+
+### Source claims
+
+`genera / Tyrannosaurus / notable_specimens / ["FMNH PR2081"] / significance`
+
+> The most complete (about 85 percent) and largest Tyrannosaurus skeleton, from the Hell Creek Formation. Histology shows it reached full size at age 19 and died at about 28, the longest estimated life of any tyrannosaur known.
+
+`genera / Tyrannosaurus / notable_specimens / ["RSM P2523.8"] / significance`
+
+> Reported to measure 13 meters in length. Using a mass estimation technique extrapolating from femur circumference, Scotty was estimated as the largest known Tyrannosaurus specimen at 8.87 t in body mass.
+
+### Suspected issue and confidence
+
+The Sue entry calls it the largest skeleton and gives an absolute longevity superlative. The Scotty entry ranks that animal largest using an estimated mass of 8.87 t. The Field Museum describes physical dimensions for Sue, whereas Persons et al. compare body mass. Those metrics can yield different rankings. The age of 28 years is an estimate.
+
+**Confidence.** High that the comparison needs an explicit metric. Medium for completeness and longevity rankings across specimens, which depend on methods and the comparison sample.
+
+### Proposed English wording
+
+Sue (FMNH PR2081): A Tyrannosaurus skeleton from the Hell Creek Formation, about 85 percent complete as summarized in this dataset. Histological estimates place attainment of full size at 19 years and death at about 28 years. Scotty (RSM P2523.8): Reported to be about 13 m long. Its estimated body mass was 8.87 t using femoral circumference, the highest estimate among the Tyrannosaurus specimens compared by Persons et al.
+
+### Scientific references
+
+- [Field Museum, specimen account for Sue](https://www.fieldmuseum.org/blog/sue-t-rex?itid=lk_inline_enhanced-template)
+- [Persons, Currie and Erickson, primary body-mass comparison](https://doi.org/10.1002/ar.24118)
+
+### Draft GitHub issue
+
+**Title.** Specify the size, completeness and age criteria for Sue and Scotty
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Tyrannosaurus`.
+
+**Affected fields.**
+
+- `genera / Tyrannosaurus / notable_specimens / ["FMNH PR2081"] / significance`
+- `genera / Tyrannosaurus / notable_specimens / ["RSM P2523.8"] / significance`
+
+**Problem.** The Sue entry calls it the largest skeleton and gives an absolute longevity superlative. The Scotty entry ranks that animal largest using an estimated mass of 8.87 t. The Field Museum describes physical dimensions for Sue, whereas Persons et al. compare body mass. Those metrics can yield different rankings. The age of 28 years is an estimate.
+
+**Requested change.** Please scope each superlative to a stated metric and comparison set. Keep Sue’s completeness and age numerical estimates attributed, and retain the published estimate and method for Scotty.
+
+**Suggested wording.** Sue (FMNH PR2081): A Tyrannosaurus skeleton from the Hell Creek Formation, about 85 percent complete as summarized in this dataset. Histological estimates place attainment of full size at 19 years and death at about 28 years. Scotty (RSM P2523.8): Reported to be about 13 m long. Its estimated body mass was 8.87 t using femoral circumference, the highest estimate among the Tyrannosaurus specimens compared by Persons et al.
+
+**Confidence.** High that the comparison needs an explicit metric. Medium for completeness and longevity rankings across specimens, which depend on methods and the comparison sample.
+
+**References.** [Field Museum, specimen account for Sue](https://www.fieldmuseum.org/blog/sue-t-rex?itid=lk_inline_enhanced-template). [Persons, Currie and Erickson, primary body-mass comparison](https://doi.org/10.1002/ar.24118).
+
+## 6. Avoid assigning MOR 1125 an exact reproductive phase at death
+
+**Entity:** `Tyrannosaurus`  
+**Export:** `2026.12.19.2`  
+**Severity:** Major
+
+### Source claims
+
+`genera / Tyrannosaurus / notable_specimens / ["MOR 1125"] / significance`
+
+> From the Hell Creek Formation. Yielded medullary tissue in its femur, found only in female birds during ovulation, confirming it as a female that died during ovulation; the only Tyrannosaurus conclusively sexed. Also a source of reported soft-tissue blood vessels and collagen.
+
+### Suspected issue and confidence
+
+The entry moves from evidence interpreted as medullary bone to a diagnosis of death during ovulation and an absolute sexing claim. The study supports a reproductive interpretation, but does not independently establish the phase at the time of death.
+
+**Confidence.** High that the cited results do not establish death during a specific ovulation. The interpretation of the tissue as medullary bone has supporting evidence, while the specificity of individual markers has been debated.
+
+### Proposed English wording
+
+From the Hell Creek Formation. Femoral tissue was interpreted as medullary bone, a reproductive tissue found in egg-laying birds. This interpretation supports identifying MOR 1125 as a reproductively active female. Soft-tissue structures interpreted as blood vessels and reports of collagen have also been published for this specimen.
+
+### Scientific references
+
+- [Schweitzer et al. (2016), reproductive tissue study](https://doi.org/10.1038/srep23099)
+- [Canoville et al., evaluation of keratan sulfate as a marker](https://pmc.ncbi.nlm.nih.gov/articles/PMC8128763/)
+- [Schweitzer et al., soft-tissue and cellular preservation](https://pmc.ncbi.nlm.nih.gov/articles/PMC1685849/)
+
+### Draft GitHub issue
+
+**Title.** Avoid assigning MOR 1125 an exact reproductive phase at death
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Tyrannosaurus`.
+
+**Affected fields.**
+
+- `genera / Tyrannosaurus / notable_specimens / ["MOR 1125"] / significance`
+
+**Problem.** The entry moves from evidence interpreted as medullary bone to a diagnosis of death during ovulation and an absolute sexing claim. The study supports a reproductive interpretation, but does not independently establish the phase at the time of death.
+
+**Requested change.** Please make the distinction between the histological interpretation and a claim about the time of death. Consider qualifying the absolute sexing claim and retaining separate attribution for soft-tissue reports.
+
+**Suggested wording.** From the Hell Creek Formation. Femoral tissue was interpreted as medullary bone, a reproductive tissue found in egg-laying birds. This interpretation supports identifying MOR 1125 as a reproductively active female. Soft-tissue structures interpreted as blood vessels and reports of collagen have also been published for this specimen.
+
+**Confidence.** High that the cited results do not establish death during a specific ovulation. The interpretation of the tissue as medullary bone has supporting evidence, while the specificity of individual markers has been debated.
+
+**References.** [Schweitzer et al. (2016), reproductive tissue study](https://doi.org/10.1038/srep23099). [Canoville et al., evaluation of keratan sulfate as a marker](https://pmc.ncbi.nlm.nih.gov/articles/PMC8128763/). [Schweitzer et al., soft-tissue and cellular preservation](https://pmc.ncbi.nlm.nih.gov/articles/PMC1685849/).
+
+## 7. Apply ICZN Article 23.9 thresholds to the correct synonym
+
+**Entity:** `Tyrannosaurus`  
+**Export:** `2026.12.19.2`  
+**Severity:** Critical
+
+### Source claims
+
+`genera / Tyrannosaurus / species / Tyrannosaurus rex / synonyms / ["Manospondylus gigas","nomen oblitum"] / reason`
+
+> Erected by Cope (1892) on two dorsal vertebrae from the Hell Creek Formation of South Dakota; treated as indeterminate by Osborn (1917). The name is technically senior to Tyrannosaurus rex but, having been used in fewer than 25 publications since 1899, is suppressed under ICZN Article 23.9 in favor of Tyrannosaurus rex (nomen protectum).
+
+### Suspected issue and confidence
+
+The entry assigns a fewer-than-25-publications test to the senior name Manospondylus gigas. Article 23.9.1.1 instead examines use of the senior name as valid after 1899. Under Article 23.9.1.2 the junior name must have been used as presumed valid in at least 25 works by at least 10 authors during the preceding 50 years, spanning at least 10 years.
+
+**Confidence.** High for the reading of Article 23.9. The applicability of reversal of precedence to this particular pair requires bibliographic verification.
+
+### Proposed English wording
+
+Manospondylus gigas was published before Tyrannosaurus rex. Reversal of precedence under Article 23.9 depends on the absence of use of the senior name as valid after 1899 and on documented prevailing usage of the junior name under Article 23.9.1.2. Cite the evidence and any relevant formal treatment before stating how those criteria apply here.
+
+### Scientific references
+
+- [ICZN, Article 23.9 and related provisions](https://code.iczn.org/validity-of-names-and-nomenclatural-acts/article-23-principle-of-priority/)
+- [ICZN, glossary entries for nomen oblitum and nomen protectum](https://code.iczn.org/glossary-2/)
+
+### Draft GitHub issue
+
+**Title.** Apply ICZN Article 23.9 thresholds to the correct synonym
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Tyrannosaurus`.
+
+**Affected fields.**
+
+- `genera / Tyrannosaurus / species / Tyrannosaurus rex / synonyms / ["Manospondylus gigas","nomen oblitum"] / reason`
+
+**Problem.** The entry assigns a fewer-than-25-publications test to the senior name Manospondylus gigas. Article 23.9.1.1 instead examines use of the senior name as valid after 1899. Under Article 23.9.1.2 the junior name must have been used as presumed valid in at least 25 works by at least 10 authors during the preceding 50 years, spanning at least 10 years.
+
+**Requested change.** Please correct the rule explanation and verify the cited usage history before asserting automatic reversal of precedence or a Commission ruling.
+
+**Suggested wording.** Manospondylus gigas was published before Tyrannosaurus rex. Reversal of precedence under Article 23.9 depends on the absence of use of the senior name as valid after 1899 and on documented prevailing usage of the junior name under Article 23.9.1.2. Cite the evidence and any relevant formal treatment before stating how those criteria apply here.
+
+**Confidence.** High for the reading of Article 23.9. The applicability of reversal of precedence to this particular pair requires bibliographic verification.
+
+**References.** [ICZN, Article 23.9 and related provisions](https://code.iczn.org/validity-of-names-and-nomenclatural-acts/article-23-principle-of-priority/). [ICZN, glossary entries for nomen oblitum and nomen protectum](https://code.iczn.org/glossary-2/).
+
+## 8. Distinguish long-bone density from pachyostosis in Spinosaurus
+
+**Entity:** `Spinosaurus`  
+**Export:** `2026.12.19.2`  
+**Severity:** Major
+
+### Source claims
+
+`genera / Spinosaurus / diagnostic_features / 73ddd2669f2d6870eca8885c70a7ba2d4c1be115bf676aaac8bb98972290d18b`
+
+> Long bones (femur, tibia, manual phalanges) with solid shafts lacking an open medullary cavity; bone density 30-40% greater than in other large theropods (pachyostosis).
+
+### Suspected issue and confidence
+
+The parenthetical identifies an increase in density and the lack of an open medullary cavity with pachyostosis alone. The 2014 paper discusses density within long bones of the studied material. A diagnosis should distinguish internal compactness from increased bone thickness and avoid broadening the comparator group without support.
+
+**Confidence.** High for the terminology distinction and for the scope of the reported estimate. Medium for the exact comparator sample until the supporting data are checked.
+
+### Proposed English wording
+
+Ibrahim et al. (2014) described solid shafts without an open medullary cavity in the long bones they studied. They reported long-bone density 30–40% greater than in the other theropods used for comparison.
+
+### Scientific references
+
+- [Ibrahim et al. (2014), semiaquatic adaptations and long-bone observations](https://doi.org/10.1126/science.1258750)
+- [Ibrahim et al., accepted manuscript, p. 6](https://pure.port.ac.uk/ws/portalfiles/portal/3014581/Semiaquatic_adaptations.pdf#page=6)
+- [Amson et al., distinction between osteosclerosis and pachyostosis](https://pmc.ncbi.nlm.nih.gov/articles/PMC3973278/)
+
+### Draft GitHub issue
+
+**Title.** Distinguish long-bone density from pachyostosis in Spinosaurus
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Spinosaurus`.
+
+**Affected fields.**
+
+- `genera / Spinosaurus / diagnostic_features / 73ddd2669f2d6870eca8885c70a7ba2d4c1be115bf676aaac8bb98972290d18b`
+
+**Problem.** The parenthetical identifies an increase in density and the lack of an open medullary cavity with pachyostosis alone. The 2014 paper discusses density within long bones of the studied material. A diagnosis should distinguish internal compactness from increased bone thickness and avoid broadening the comparator group without support.
+
+**Requested change.** Please attribute the density estimate, restrict it to the sampled long bones, and remove or define the pachyostosis label. Verify the comparison set before retaining “large”.
+
+**Suggested wording.** Ibrahim et al. (2014) described solid shafts without an open medullary cavity in the long bones they studied. They reported long-bone density 30–40% greater than in the other theropods used for comparison.
+
+**Confidence.** High for the terminology distinction and for the scope of the reported estimate. Medium for the exact comparator sample until the supporting data are checked.
+
+**References.** [Ibrahim et al. (2014), semiaquatic adaptations and long-bone observations](https://doi.org/10.1126/science.1258750). [Ibrahim et al., accepted manuscript, p. 6](https://pure.port.ac.uk/ws/portalfiles/portal/3014581/Semiaquatic_adaptations.pdf#page=6). [Amson et al., distinction between osteosclerosis and pachyostosis](https://pmc.ncbi.nlm.nih.gov/articles/PMC3973278/).
+
+## 9. Separate Maleev’s historical reconstruction from the Therizinosaurus diagnosis
+
+**Entity:** `Therizinosaurus`  
+**Export:** `2026.12.19.2`  
+**Severity:** Critical
+
+### Source claims
+
+`genera / Therizinosaurus / diagnostic_features / 09863df5a6087329b7688483597a0d4a41d049218574c1a46293e2ec0b587254`
+
+> Broad, compressed body reaching 3.5-4.5m in length with 3m width
+
+`genera / Therizinosaurus / diagnostic_features / 5d065a0b0f1ee65b9c2dbbe01da5552d246e4cbffe663fe91f92b81f3228598c`
+
+> Ribs with T-shaped dorsal section and well-developed intercostal muscle attachment sites
+
+`genera / Therizinosaurus / diagnostic_features / 30890c30b5d559fd6e03f4d175cb589a244a15e34a945db61131960380745b16`
+
+> Reduced or nearly absent bony armor unlike typical sea turtles
+
+`genera / Therizinosaurus / diagnostic_features / 4c81b3a81b41f16a44d5d74fff33851d059acaf59710405755a2bbd601331907`
+
+> Powerful forelimbs with enlarged claws adapted for cutting aquatic vegetation
+
+### Suspected issue and confidence
+
+Four diagnostic fields concern reconstructed body dimensions, rib morphology, armor relative to sea turtles, and an inferred aquatic feeding adaptation. The armor comparison and vegetation-cutting function come from the historical turtle-like interpretation and should not be presented as present-day diagnostic facts. The body and rib statements require confirmed specimen attribution.
+
+**Confidence.** High that the aquatic-vegetation and turtle-armor language belongs to a historical interpretation. The basis of the trunk measurements and the referral of the rib material require separate verification.
+
+### Proposed English wording
+
+Historical interpretation: Maleev (1954) initially interpreted the remains as those of a turtle-like reptile and suggested that the large claws may have been used to cut aquatic vegetation. Review the specimen attribution and evidence for the body proportions and ribs before retaining those characters in the diagnosis.
+
+### Scientific references
+
+- [Maleev (1954), original description, English translation](https://www.dinochecker.com/papers/a_new_turtle_like_reptile_from_mongolia_Maleev_1954.pdf)
+- [Barsbold (2019), theropod manus and ungual morphology](https://sciencejournals.ru/view-article/?a=ObBio1904004Barsbold&j=obbio&n=4&v=80&y=2019)
+- [Russian Academy of Sciences Paleontological Museum, Therizinosaurus specimen context](https://www.ras.ru/paleontological_museum/90716755-0c56-4616-9691-035e81fcce13.aspx?hidetoc=1)
+
+### Draft GitHub issue
+
+**Title.** Separate Maleev’s historical reconstruction from the Therizinosaurus diagnosis
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Therizinosaurus`.
+
+**Affected fields.**
+
+- `genera / Therizinosaurus / diagnostic_features / 09863df5a6087329b7688483597a0d4a41d049218574c1a46293e2ec0b587254`
+- `genera / Therizinosaurus / diagnostic_features / 5d065a0b0f1ee65b9c2dbbe01da5552d246e4cbffe663fe91f92b81f3228598c`
+- `genera / Therizinosaurus / diagnostic_features / 30890c30b5d559fd6e03f4d175cb589a244a15e34a945db61131960380745b16`
+- `genera / Therizinosaurus / diagnostic_features / 4c81b3a81b41f16a44d5d74fff33851d059acaf59710405755a2bbd601331907`
+
+**Problem.** Four diagnostic fields concern reconstructed body dimensions, rib morphology, armor relative to sea turtles, and an inferred aquatic feeding adaptation. The armor comparison and vegetation-cutting function come from the historical turtle-like interpretation and should not be presented as present-day diagnostic facts. The body and rib statements require confirmed specimen attribution.
+
+**Requested change.** Please move the historical interpretation to an attributed note and verify the material behind the remaining statements in this group before treating them as diagnostic. The second sentence of the proposal is a request for verification.
+
+**Suggested wording.** Historical interpretation: Maleev (1954) initially interpreted the remains as those of a turtle-like reptile and suggested that the large claws may have been used to cut aquatic vegetation. Review the specimen attribution and evidence for the body proportions and ribs before retaining those characters in the diagnosis.
+
+**Confidence.** High that the aquatic-vegetation and turtle-armor language belongs to a historical interpretation. The basis of the trunk measurements and the referral of the rib material require separate verification.
+
+**References.** [Maleev (1954), original description, English translation](https://www.dinochecker.com/papers/a_new_turtle_like_reptile_from_mongolia_Maleev_1954.pdf). [Barsbold (2019), theropod manus and ungual morphology](https://sciencejournals.ru/view-article/?a=ObBio1904004Barsbold&j=obbio&n=4&v=80&y=2019). [Russian Academy of Sciences Paleontological Museum, Therizinosaurus specimen context](https://www.ras.ru/paleontological_museum/90716755-0c56-4616-9691-035e81fcce13.aspx?hidetoc=1).
+
+## 10. Clarify the position of the rostral bone in Triceratops
+
+**Entity:** `Triceratops`  
+**Export:** `2026.12.19.2`  
+**Severity:** Major
+
+### Source claims
+
+`genera / Triceratops / diagnostic_features / 1b81fa54e8559a5a78d6e3a61a928c6627b38389e2efdeee843cc9f9e59d38aa`
+
+> Edentulous premaxillae fronting an unpaired rostral bone (os rostrale) anterior to the premaxillae, forming a projecting toothless beak.
+
+### Suspected issue and confidence
+
+“Premaxillae fronting an unpaired rostral bone” appears to reverse the relation subsequently specified in “anterior to the premaxillae”.
+
+**Confidence.** High. The two positional phrases in the export conflict under a natural reading, and the primary anatomical description explicitly puts the rostral anterior to the premaxillae.
+
+### Proposed English wording
+
+An unpaired rostral bone (os rostrale) lies anterior to the edentulous premaxillae. Together they form a projecting toothless beak.
+
+### Scientific references
+
+- [Marsh, The Skull of the Gigantic Ceratopsidae, p. 503](https://ajsonline.org/article/64261-the-skull-of-the-gigantic-ceratopsidae.pdf#page=3)
+- [Paris Muséum national d’Histoire naturelle specimen, labeled skull figures](https://www.researchgate.net/publication/242181069_The_skull_of_Triceratops_in_the_palaeontology_gallery_Museum_National_d%27Histoire_Naturelle_Paris)
+
+### Draft GitHub issue
+
+**Title.** Clarify the position of the rostral bone in Triceratops
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Triceratops`.
+
+**Affected fields.**
+
+- `genera / Triceratops / diagnostic_features / 1b81fa54e8559a5a78d6e3a61a928c6627b38389e2efdeee843cc9f9e59d38aa`
+
+**Problem.** “Premaxillae fronting an unpaired rostral bone” appears to reverse the relation subsequently specified in “anterior to the premaxillae”.
+
+**Requested change.** Please replace the ambiguous participle with an explicit anterior–posterior relationship. The proposal preserves the unpaired rostral and the edentulous premaxillae.
+
+**Suggested wording.** An unpaired rostral bone (os rostrale) lies anterior to the edentulous premaxillae. Together they form a projecting toothless beak.
+
+**Confidence.** High. The two positional phrases in the export conflict under a natural reading, and the primary anatomical description explicitly puts the rostral anterior to the premaxillae.
+
+**References.** [Marsh, The Skull of the Gigantic Ceratopsidae, p. 503](https://ajsonline.org/article/64261-the-skull-of-the-gigantic-ceratopsidae.pdf#page=3). [Paris Muséum national d’Histoire naturelle specimen, labeled skull figures](https://www.researchgate.net/publication/242181069_The_skull_of_Triceratops_in_the_palaeontology_gallery_Museum_National_d%27Histoire_Naturelle_Paris).
+
+## 11. Use thagomizer for the entire tail-spike array in Stegosaurus ungulatus
+
+**Entity:** `Stegosaurus`  
+**Export:** `2026.12.19.2`  
+**Severity:** Minor
+
+### Source claims
+
+`genera / Stegosaurus / species / Stegosaurus ungulatus / type_specimen / material`
+
+> Partial skull, several vertebrae, an ischium, partial limbs, several dermal plates, and four tail spikes (thagomizers).
+
+### Suspected issue and confidence
+
+The plural parenthetical can be read as naming each of the four individual spikes a thagomizer. Museum usage applies the term collectively to the tail-spike array.
+
+**Confidence.** High for the collective usage in museum materials. The term is informal.
+
+### Proposed English wording
+
+Partial skull, several vertebrae, an ischium, partial limbs, several dermal plates, and four tail spikes forming the thagomizer.
+
+### Scientific references
+
+- [American Museum of Natural History, collective use of thagomizer](https://www.amnh.org/explore/videos/dinosaurs-and-fossils/11-questions-about-stegosaurus)
+- [U.S. National Park Service, Stegosaurus ungulatus tail description](https://www.npshistory.com/publications/paleontology/mesozoic-life-coloring-book-2025.pdf)
+
+### Draft GitHub issue
+
+**Title.** Use thagomizer for the entire tail-spike array in Stegosaurus ungulatus
+
+**Dataset and record.** Open Paleo export 2026.12.19.2. Affected record: `Stegosaurus`.
+
+**Affected fields.**
+
+- `genera / Stegosaurus / species / Stegosaurus ungulatus / type_specimen / material`
+
+**Problem.** The plural parenthetical can be read as naming each of the four individual spikes a thagomizer. Museum usage applies the term collectively to the tail-spike array.
+
+**Requested change.** Please make the parenthetical collective or omit the nickname. Keep the count of four tail spikes.
+
+**Suggested wording.** Partial skull, several vertebrae, an ischium, partial limbs, several dermal plates, and four tail spikes forming the thagomizer.
+
+**Confidence.** High for the collective usage in museum materials. The term is informal.
+
+**References.** [American Museum of Natural History, collective use of thagomizer](https://www.amnh.org/explore/videos/dinosaurs-and-fossils/11-questions-about-stegosaurus). [U.S. National Park Service, Stegosaurus ungulatus tail description](https://www.npshistory.com/publications/paleontology/mesozoic-life-coloring-book-2025.pdf).

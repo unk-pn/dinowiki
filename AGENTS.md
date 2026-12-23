@@ -1,69 +1,80 @@
 # DinoWiki
 
-DinoWiki — открытая интерактивная научная энциклопедия динозавров
-для исследования взаимосвязанных научных данных.
-Это TypeScript-монорепозиторий на Bun. Команды ниже запускаются из корня.
+DinoWiki is an open, interactive scientific encyclopedia for exploring
+interconnected dinosaur data. It is a TypeScript monorepo that uses Bun.
+Run the commands below from the repository root.
 
-## Принципы продукта и направления развития
+## Product principles and direction
 
-При проектировании интерфейса сверяйся с [дизайн-концепцией DinoWiki](docs/design-vision.md).
-Реализуй только сценарии согласованного изменения. Концепция включает долгосрочные планы.
+Refer to the [DinoWiki design vision](docs/en/design-vision.md) when designing
+the interface. Implement only the scenarios in the approved change. The design
+vision also covers long-term plans.
 
-Интерактивность, визуализация научных данных и качественные анимации —
-ключевые свойства продукта. При проектировании каждого пользовательского
-сценария продумай действия пользователя, визуальную обратную связь и плавность
-переходов. Проектируй анимации вместе с интерфейсом.
+Interactivity, scientific data visualization, and high-quality animation are
+core to the product. For each user scenario, design user actions, visual
+feedback, and smooth transitions together with the interface.
 
-- Используй движение, чтобы показать структуру интерфейса и связи между
-  научными данными. Исключай эффекты, которые задерживают действия или мешают чтению.
-- Для простых анимаций предпочитай CSS, для переходов между страницами —
-  View Transition API, для сложных анимаций — GSAP. Выбор новой зависимости
-  требует отдельного обоснования.
-- Учитывай доступность и производительность, в том числе на мобильных устройствах.
-  Поддерживай клавиатурную навигацию. При `prefers-reduced-motion: reduce`
-  сокращай движение. При полном отключении анимаций сохраняй все действия,
-  доступ к информации и понятную обратную связь.
-- При проектировании дизайн-системы определи длительности, кривые ускорения
-  (easing), типы переходов, правила микровзаимодействий и ограничения анимаций.
+- Use motion to communicate interface structure and relationships in scientific
+  data. Avoid effects that delay actions or interrupt reading.
+- Prefer CSS for simple animations, the View Transition API for page
+  transitions, and GSAP for complex animations. Justify any new dependency.
+- Consider accessibility and performance, including on mobile devices. Support
+  keyboard navigation. Reduce motion under `prefers-reduced-motion: reduce`.
+  Preserve all actions, access to information, and clear feedback when
+  animations are disabled.
+- When designing the design system, define durations, easing curves, transition
+  types, rules for microinteractions, and animation limits.
 
-Целевой сценарий будущей разработки — переход с общим элементом
-(shared element transition) между карточкой каталога и подробной страницей
-динозавра. Другие планы включают интерактивное эволюционное древо,
-геологическую шкалу времени, палеогеографические карты и сравнение динозавров.
-Не включай эти планы в спецификации текущего поведения до реализации и проверки.
+A shared element transition between a catalog card and a dinosaur detail page
+is a future goal. Other plans include an interactive evolutionary tree, a
+geologic timescale, paleogeographic maps, and dinosaur comparisons. Add these
+to the specifications for current behavior once they are implemented and
+verified.
 
-## Границы проекта
+## Project boundaries
 
-- `apps/web` — Next.js, Tailwind CSS v4, shadcn/ui, next-intl, next-themes и TanStack Query.
-  Учитывай [локальные инструкции](apps/web/AGENTS.md) и [соглашения frontend](apps/web/README.md).
-  По умолчанию используй Server Components. Ограничивай клиентский код интерактивными
-  участками. Для серверных данных, с которыми взаимодействует клиент, используй
-  TanStack Query и учитывай язык в ключе запроса.
-- `apps/api` — Express. Общие публичные типы запросов и ответов определяй в
-  [@dinowiki/contracts](packages/contracts/README.md). При изменении контракта
-  сверяй обработчики, потребителей, примеры и тесты.
-- Open Paleo — источник научных данных. Снимок `apps/api/data/raw/open-paleo.json`
-  неизменяем. Обновляй релиз отдельно по [процедуре](docs/open-paleo-localization.md).
-  Научные переводы храни в `apps/api/data/locales`, сообщения интерфейса — в
-  `apps/web/src/i18n/messages`. Не выдумывай факты. Для изменения утверждения
-  приведи источник и обоснование, сохрани степень уверенности автора.
-  Соблюдай [правила перевода](docs/translation-guidelines.md), спорные места
-  фиксируй в [замечаниях к источнику](docs/open-paleo-source-issues.md).
-- Следуй DRY, KISS и YAGNI. Переиспользуй существующие решения. Обоснуй каждую
-  новую зависимость или архитектурный слой конкретной потребностью.
+- `apps/web` uses Next.js, Tailwind CSS v4, shadcn/ui, next-intl, next-themes,
+  and TanStack Query. Follow the [local instructions](apps/web/AGENTS.md) and
+  [frontend conventions](apps/web/README.md). Use Server Components by default
+  and keep client code within interactive areas. For server data used by
+  interactive client features, use TanStack Query and include the locale in the
+  query key.
+- `apps/api` uses Express. Define shared public request and response types in
+  [@dinowiki/contracts](packages/contracts/README.md). When a contract changes,
+  review the handlers, consumers, examples, and tests.
+- Open Paleo is the source of the scientific data. The snapshot at
+  `apps/api/data/raw/open-paleo.json` is immutable. Update it separately by
+  following the [release procedure](docs/en/open-paleo-localization.md).
+  Store scientific translations in `apps/api/data/locales` and interface
+  messages in `apps/web/src/i18n/messages`. Use documented facts. When changing
+  a claim, cite the source, explain the change, and preserve the author's level
+  of certainty. Follow the [translation guidelines](docs/en/translation-guidelines.md)
+  and record disputed claims in the [source issue log](docs/en/open-paleo-source-issues.md).
+- Follow DRY, KISS, and YAGNI. Reuse existing solutions. Justify each new
+  dependency or architectural layer with a specific need.
 
-## Согласование и проверка
+## Approval and verification
 
-1. Сверь текущее поведение с кодом, тестами и `openspec/specs/`. Планы из README
-   не считай реализованными возможностями.
-2. Для существенного изменения поведения, публичного API, научной обработки,
-   дизайна или архитектуры подготовь change в `openspec/changes/` по
-   [правилам OpenSpec](openspec/config.yaml). Покажи предложение и сценарии
-   владельцу проекта. Дождись явного согласования спецификации до реализации.
-   При существенном пересмотре требований согласуй их повторно.
-3. После реализации запусти соответствующие тесты и проверки. Для кода базовая
-   команда — `bun run check` (линтер, форматирование, типы, тесты и валидация
-   локализации). Для web дополнительно выполни `bun run build` и проверь
-   затронутые сценарии в браузере. Для спецификаций — `openspec validate --all --strict`.
-4. Сопоставь результаты со сценариями, сообщи о сбоях и пропущенных проверках.
-   При архивировании перенеси подтверждённые изменения в основные спецификации.
+1. Confirm current behavior against the code, tests, and `openspec/specs/`.
+   Treat plans in README files as future work until implementation is verified.
+2. For substantial changes to behavior, the public API, scientific data
+   processing, design, or architecture, prepare a change in `openspec/changes/`
+   following the [OpenSpec rules](openspec/config.yaml). Show the proposal and
+   scenarios to the project owner. Wait for explicit approval of the
+   specification before implementation. Seek approval again if the requirements
+   change substantially.
+3. During an interim round of visual revisions, verify the affected scenario.
+   For styling-only changes, check the affected area in the browser at the
+   relevant viewport size and in the relevant theme. Reuse the running dev
+   server and browser session. Group the actions and checks for one scenario
+   into a single Playwright run and report the result briefly. If a screenshot
+   is needed, capture the affected area when it is enough for review.
+
+   During final verification, run `bun run check` (lint, formatting, types, tests,
+   and localization validation). For web changes, run `bun run build` and verify
+   the affected scenarios in the browser. For specifications, run
+   `openspec validate --all --strict`. Run the applicable full checks earlier if
+   a change affects shared behavior, contracts, or the build.
+4. Compare the results with the scenarios and report failures and skipped
+   checks. When archiving, incorporate verified changes into the main
+   specifications.
