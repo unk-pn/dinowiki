@@ -319,9 +319,9 @@ test('freezes the source snapshot and keeps other consumers isolated', async () 
   expect(structuredClone(english)).toEqual(russian);
 });
 
-test('loads the checked-in pilot by genus and species names', async () => {
+test('loads checked-in translations by genus and species names', async () => {
   const paleo = await loadPaleo();
-  const translated = [
+  const pilot = [
     'Aardonyx',
     'Abdarainurus',
     'Abditosaurus',
@@ -341,9 +341,28 @@ test('loads the checked-in pilot by genus and species names', async () => {
     'Brachiosaurus',
     'Stegosaurus',
   ];
+  const fullyTranslated = [
+    'Acheroraptor',
+    'Achillesaurus',
+    'Achillobator',
+    'Acristavus',
+    'Acrocanthosaurus',
+    'Acrotholus',
+    'Adamantisaurus',
+    'Adasaurus',
+    'Adelolophus',
+    'Adeopapposaurus',
+  ];
   expect(paleo.issues).toEqual([]);
   expect(paleo.warnings).toEqual([]);
-  for (const id of translated) {
+  const incomplete = [...paleo.coverage.genera.values()].filter(
+    ({ path, status }) =>
+      fullyTranslated.includes(path[1]) &&
+      status !== 'machine-translated' &&
+      status !== 'reviewed'
+  );
+  expect(incomplete).toEqual([]);
+  for (const id of [...pilot, ...fullyTranslated]) {
     const english = paleo.getEntity('genera', id, 'en')!;
     const russian = paleo.getEntity('genera', id, 'ru')!;
     expect(russian.description).not.toBe(english.description);
@@ -358,7 +377,7 @@ test('loads the checked-in pilot by genus and species names', async () => {
     }
   }
 
-  expect(paleo.getEntity('genera', 'Achillesaurus', 'ru')).toEqual(
-    paleo.getEntity('genera', 'Achillesaurus', 'en')
+  expect(paleo.getEntity('genera', 'Willinakaqe', 'ru')).toEqual(
+    paleo.getEntity('genera', 'Willinakaqe', 'en')
   );
 });

@@ -1,6 +1,6 @@
 # Замечания к английскому источнику Open Paleo
 
-Локальная выгрузка Open Paleo **2026.12.19.2**, схема **0.4.10**. Ниже приведены 11 замечаний из научно-редакторского ревью. Тексты GitHub Issues подготовлены для согласования. Исходные утверждения цитируются из локального релиза и могут отличаться от текущих страниц Open Paleo.
+Локальная выгрузка Open Paleo **2026.12.19.2**, схема **0.4.10**. Ниже приведены 17 замечаний из научно-редакторского ревью. Тексты GitHub Issues подготовлены для согласования. Исходные утверждения цитируются из локального релиза и могут отличаться от текущих страниц Open Paleo.
 
 ## 1. Correct the linguistic origin of the suffix in Abdarainurus
 
@@ -546,3 +546,208 @@ Partial skull, several vertebrae, an ischium, partial limbs, several dermal plat
 **Confidence.** High for the collective usage in museum materials. The term is informal.
 
 **References.** [American Museum of Natural History, collective use of thagomizer](https://www.amnh.org/explore/videos/dinosaurs-and-fossils/11-questions-about-stegosaurus). [U.S. National Park Service, Stegosaurus ungulatus tail description](https://www.npshistory.com/publications/paleontology/mesozoic-life-coloring-book-2025.pdf).
+
+## 12. Align the etymology of Adeopapposaurus with the original description
+
+**Сущность:** `Adeopapposaurus`
+**Выгрузка:** `2026.12.19.2`
+**Категория:** Major
+
+### Исходное утверждение
+
+`genera / Adeopapposaurus / etymology`
+
+> From Greek 'adeo' meaning 'to eat one's fill' (or 'far'), 'pappo' meaning 'grandfather' or possibly 'eating', and 'sauros' meaning 'lizard'; meaning 'far eating lizard', referring to its long neck
+
+### Предполагаемая ошибка и степень уверенности
+
+Martínez (2009, p. 143) gives Latin adeo (“far”) and pappo (“eating”) and spells the final element saurus. The export assigns a Greek origin to the first two elements and introduces alternative meanings absent from the published derivation.
+
+**Confidence.** High for the author's stated derivation. The combined meaning in the genus description is consistent with the paper.
+
+### Предлагаемое исправление на английском
+
+Martínez (2009) derives the name from Latin adeo (“far”) and pappo (“eating”), combined with saurus (“lizard”), in reference to the animal’s long neck.
+
+### Научный источник
+
+- [Martínez (2009), p. 143, Etymology](https://doi.org/10.1671/039.029.0102)
+
+### Черновик GitHub Issue
+
+**Title.** Align the etymology of Adeopapposaurus with the original description
+
+**Dataset and record.** Open Paleo 2026.12.19.2, `genera / Adeopapposaurus / etymology`.
+
+**Requested change.** Attribute the derivation to Martínez (2009, p. 143), restore the stated language and meanings of adeo and pappo, and remove the unsupported alternatives.
+
+## 13. Qualify the articulation of the Achillobator holotype
+
+**Сущность:** `Achillobator`
+**Выгрузка:** `2026.12.19.2`
+**Категория:** Major
+
+### Исходное утверждение
+
+`genera / Achillobator / dispute / summary`
+
+> Achillobator is most often recovered as a large-bodied dromaeosaurine, close to Utahraptor (Turner and colleagues, 2012; Cau and colleagues, 2017; Napoli and colleagues, 2021), though one analysis on the matrix of Currie and Evans recovers it as a velociraptorine (Powers and colleagues, 2020). Burnham and colleagues (2000) suspected the holotype is a chimera, but Turner and colleagues (2012) found the elements articulated and alike in preservation, and assigned them to one individual. It is placed in Dromaeosaurinae following most analyses.
+
+### Предполагаемая ошибка и степень уверенности
+
+Turner et al. report partial articulation based on a personal communication from Perle. They also cite matching colour and preservation. The degree of articulation matters when assessing whether the remains belong to one individual.
+
+**Confidence.** High for the published account.
+
+### Предлагаемое исправление на английском
+
+Turner et al. (2012) considered assignment to one individual justified because the specimen was reportedly found in semiarticulation and the elements matched in colour and preservation.
+
+### Научные источники
+
+- [Turner et al. (2012), pp. 18–19](https://doi.org/10.1206/748.1)
+
+### Черновик GitHub Issue
+
+**Title.** Qualify the articulation of the Achillobator holotype
+
+**Dataset and record.** Open Paleo 2026.12.19.2, `genera / Achillobator / dispute / summary`.
+
+**Requested change.** Qualify the articulation and distinguish the reported find circumstances from the authors’ interpretation.
+
+## 14. Identify the specimen behind the name Adamantisaurus
+
+**Сущность:** `Adamantisaurus`
+**Выгрузка:** `2026.12.19.2`
+**Категория:** Major
+
+### Исходное утверждение
+
+`genera / Adamantisaurus / etymology`
+
+> Named for the Adamantina Formation of Brazil, where related titanosaurs were found, combined with Greek 'sauros' meaning 'lizard'.
+
+### Предполагаемая ошибка и степень уверенности
+
+Santucci and Bertini explicitly link the name to the formation that yielded the specimen they describe. The reference to related titanosaurs obscures this link.
+
+**Confidence.** High for the published account.
+
+### Предлагаемое исправление на английском
+
+Named for the Adamantina Formation in western São Paulo State, Brazil, from which the holotype was collected, combined with Greek sauros (“lizard”).
+
+### Научные источники
+
+- [Santucci & Bertini (2006), pp. 60–61, Derivation of name and Holotype](https://doi.org/10.1111/j.1475-4983.2005.00527.x)
+
+### Черновик GitHub Issue
+
+**Title.** Identify the specimen behind the name Adamantisaurus
+
+**Dataset and record.** Open Paleo 2026.12.19.2, `genera / Adamantisaurus / etymology`.
+
+**Requested change.** Restore the link between the generic name and the provenance of the holotype.
+
+## 15. Check the gastralium count for Acrocanthosaurus OMNH 10146
+
+**Сущность:** `Acrocanthosaurus`
+**Выгрузка:** `2026.12.19.2`
+**Категория:** Minor
+
+### Исходное утверждение
+
+`genera / Acrocanthosaurus / species / Acrocanthosaurus atokensis / type_specimen / material`
+
+> Partial skeleton with skull-roof and braincase elements and partial left mandible, nine cervical plus dorsal and caudal vertebrae, ribs, gastralia, coracoid, pubes, ischium, and fragmentary hindlimb bones
+
+### Предполагаемая ошибка и степень уверенности
+
+The type inventory and the section on gastralia both record one abdominal rib. The plural may be a collective label. The original account alone cannot rule out later identifications.
+
+**Confidence.** High for the published inventory, moderate for changing the current count.
+
+### Предлагаемое исправление на английском
+
+For the original inventory, replace “ribs, gastralia, coracoid” with “ribs, one gastralium, a coracoid”.
+
+### Научные источники
+
+- [Stovall & Langston (1950), type inventory and Gastralia](https://doi.org/10.2307/2421859)
+
+### Черновик GitHub Issue
+
+**Title.** Check the gastralium count for Acrocanthosaurus OMNH 10146
+
+**Dataset and record.** Open Paleo 2026.12.19.2, `genera / Acrocanthosaurus / species / Acrocanthosaurus atokensis / type_specimen / material`.
+
+**Requested change.** Check for subsequent additions to the inventory before specifying the count.
+
+## 16. Identify the element associated with Acrocanthosaurus UM 20796
+
+**Сущность:** `Acrocanthosaurus`
+**Выгрузка:** `2026.12.19.2`
+**Категория:** Minor
+
+### Исходное утверждение
+
+`genera / Acrocanthosaurus / notable_specimens / ["UM 20796"] / significance`
+
+> A juvenile partial skeleton that established the presence of the genus in the Cloverly Formation of Wyoming in 2012. Found near the shoulder blade of a Sauroposeidon in a Bighorn Basin bonebed.
+
+### Предполагаемая ошибка и степень уверенности
+
+D’Emic et al. identify the adjacent element as the scapulocoracoid of Sauroposeidon proteles UM 20800. The wording “shoulder blade” omits the coracoid component.
+
+**Confidence.** High for the published account.
+
+### Предлагаемое исправление на английском
+
+The bones were found next to the scapulocoracoid of Sauroposeidon proteles (UM 20800) in a Bighorn Basin bonebed.
+
+### Научные источники
+
+- [D’Emic et al. (2012), locality of UM 20796](https://doi.org/10.1016/j.palaeo.2012.03.003)
+
+### Черновик GitHub Issue
+
+**Title.** Identify the element associated with Acrocanthosaurus UM 20796
+
+**Dataset and record.** Open Paleo 2026.12.19.2, `genera / Acrocanthosaurus / notable_specimens / ["UM 20796"] / significance`.
+
+**Requested change.** Use the element and specimen identification given by D’Emic et al.
+
+## 17. Reconcile the Adelolophus type horizon with locality V98173
+
+**Сущность:** `Adelolophus`
+**Выгрузка:** `2026.12.19.2`
+**Категория:** Minor
+
+### Исходное утверждение
+
+`genera / Adelolophus / species / Adelolophus hutchisoni / type_specimen / material`
+
+> Partial maxilla (?Upper Member).
+
+### Предполагаемая ошибка и степень уверенности
+
+Holroyd and Hutchison place UCMP V98173 low in the former upper member, now called the Coyote Point Member. They report surface finds, so this constrains the locality without identifying an exact bed for the maxilla. The structured location already records the lower part of Coyote Point.
+
+**Confidence.** High for the published locality assignment, not for an exact bed.
+
+### Предлагаемое исправление на английском
+
+Partial maxilla from locality UCMP V98173, placed low in the Coyote Point Member (formerly the upper member) of the Wahweap Formation.
+
+### Научные источники
+
+- [Holroyd & Hutchison (2016), pp. 1–3](https://escholarship.org/uc/item/8p9448w7)
+- [Beveridge et al. (2022), Wahweap Formation member names](https://doi.org/10.1016/j.palaeo.2022.110876)
+
+### Черновик GitHub Issue
+
+**Title.** Reconcile the Adelolophus type horizon with locality V98173
+
+**Dataset and record.** Open Paleo 2026.12.19.2, `genera / Adelolophus / species / Adelolophus hutchisoni / type_specimen / material`.
+
+**Requested change.** Distinguish the original tentative assignment from the later locality assessment.
