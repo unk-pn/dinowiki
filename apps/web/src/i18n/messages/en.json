@@ -21,18 +21,22 @@
   "Shell": {
     "home": "Home",
     "catalog": "Catalogue",
-    "evolution": "Evolution and relationships",
-    "periods": "Geological periods",
-    "map": "Palaeogeographic maps",
-    "comparison": "Compare dinosaurs",
+    "evolution": "Evolution",
+    "periods": "Periods",
+    "map": "Maps",
+    "comparison": "Comparison",
     "navigation": "Main navigation",
     "search": "Search preview",
     "language": "Language",
-    "sidebarToggle": "Toggle sidebar",
-    "needsWidth": "Widen the window to expand the sidebar",
     "menu": "Open menu",
     "close": "Close menu",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "preview": {
+      "evolution": "Evolution and relationships",
+      "periods": "Geological periods",
+      "map": "Palaeogeographic maps",
+      "comparison": "Compare dinosaurs"
+    }
   },
   "Catalog": {
     "imageMissing": "Illustration not yet available",

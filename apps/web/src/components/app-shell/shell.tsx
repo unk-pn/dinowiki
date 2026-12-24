@@ -1,12 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import {
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
-  TooltipProvider,
-} from '@/components/ui/tooltip';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { Link } from '@/i18n/navigation';
 import {
   BookOpen,
@@ -17,8 +12,6 @@ import {
   House,
   Map,
   Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
   Search,
   X,
 } from 'lucide-react';
@@ -27,12 +20,11 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { Dialog, DropdownMenu } from 'radix-ui';
 import {
   Suspense,
-  type MouseEvent,
-  type ReactNode,
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
+  type MouseEvent,
+  type ReactNode,
 } from 'react';
 import { flushSync } from 'react-dom';
 
@@ -44,13 +36,8 @@ const icons = {
   map: Map,
   comparison: Columns2,
 };
-const expandable = '(min-width: 1024px)';
-function subscribe(callback: () => void) {
-  const media = matchMedia(expandable);
-  media.addEventListener('change', callback);
-  return () => media.removeEventListener('change', callback);
-}
-type Entry = { href: string; label: string; icon: keyof typeof icons };
+const desktopQuery = '(min-width: 1024px)';
+type Entry = { href?: string; label: string; icon: keyof typeof icons };
 
 function LocaleLink({
   path,
@@ -87,7 +74,7 @@ export function Shell({
 }: {
   locale: string;
   locales: readonly string[];
-  entries: Entry[];
+  entries: readonly Entry[];
   theme: ReactNode;
   preview: boolean;
   children: ReactNode;
@@ -95,26 +82,63 @@ export function Shell({
   const t = useTranslations('Shell');
   const path = usePathname();
   const main = useRef<HTMLElement>(null);
-  const body = useRef<HTMLDivElement>(null);
-  const desktop = useRef<HTMLElement>(null);
-  const shift = useRef<Animation | null>(null);
-  const focusContent = useRef(false);
+  const header = useRef<HTMLElement>(null);
+  const desktop = useRef<HTMLDivElement>(null);
+  const mobile = useRef<HTMLDivElement>(null);
+  const desktopBrand = useRef<HTMLAnchorElement>(null);
+  const mobileMenu = useRef<HTMLButtonElement>(null);
+  const closeTarget = useRef<'content' | 'desktop' | null>(null);
   const [open, setOpen] = useState(false);
+  const [desktopLanguageOpen, setDesktopLanguageOpen] = useState(false);
   const [hash, setHash] = useState('');
-  const canExpand = useSyncExternalStore(
-    subscribe,
-    () => matchMedia(expandable).matches,
-    () => true
-  );
 
   useEffect(() => {
-    const media = matchMedia('(min-width: 768px)');
-    const resize = () => {
-      if (media.matches) setOpen(false);
+    const element = header.current;
+    if (!element) return;
+    const root = document.documentElement;
+    const update = () => {
+      root.style.setProperty(
+        '--shell-header-height',
+        element.offsetHeight + 'px'
+      );
     };
-    media.addEventListener('change', resize);
-    return () => media.removeEventListener('change', resize);
+    const observer = new ResizeObserver(update);
+    observer.observe(element);
+    update();
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--shell-header-height');
+    };
   }, []);
+
+  useEffect(() => {
+    const media = matchMedia(desktopQuery);
+    let lastFocused = document.activeElement;
+    const rememberFocus = (event: FocusEvent) => {
+      if (event.target instanceof Element) lastFocused = event.target;
+    };
+    const resize = () => {
+      if (!media.matches) setDesktopLanguageOpen(false);
+      if (media.matches && open) {
+        closeTarget.current = 'desktop';
+        setOpen(false);
+        return;
+      }
+      const focused = document.activeElement;
+      const previous = focused === document.body ? lastFocused : focused;
+      if (media.matches && mobile.current?.contains(previous)) {
+        desktopBrand.current?.focus({ preventScroll: true });
+      } else if (!media.matches && desktop.current?.contains(previous)) {
+        mobileMenu.current?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener('focusin', rememberFocus);
+    media.addEventListener('change', resize);
+    return () => {
+      document.removeEventListener('focusin', rememberFocus);
+      media.removeEventListener('change', resize);
+    };
+  }, [open]);
   useEffect(() => {
     if (!preview) return;
     const sync = () => setHash(location.hash);
@@ -127,41 +151,9 @@ export function Shell({
     };
   }, [preview]);
 
-  function toggle() {
-    if (!matchMedia(expandable).matches) return;
-    const root = document.documentElement;
-    const compact = root.dataset.sidebar === 'compact';
-    const content = body.current;
-    const anchor = main.current?.firstElementChild ?? main.current;
-    const before = anchor?.getBoundingClientRect().left;
-    shift.current?.cancel();
-    if (compact) delete root.dataset.sidebar;
-    else root.dataset.sidebar = 'compact';
-    try {
-      localStorage.setItem(
-        'dinowiki-sidebar',
-        compact ? 'expanded' : 'compact'
-      );
-    } catch {}
-    if (
-      content &&
-      anchor &&
-      before !== undefined &&
-      matchMedia('(prefers-reduced-motion: no-preference)').matches
-    ) {
-      const delta = before - anchor.getBoundingClientRect().left;
-      shift.current = content.animate(
-        [
-          { transform: 'translateX(' + delta + 'px)' },
-          { transform: 'translateX(0)' },
-        ],
-        { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' }
-      );
-    }
-  }
   function closeForNavigation() {
     if (!open) return;
-    focusContent.current = true;
+    closeTarget.current = 'content';
     flushSync(() => setOpen(false));
   }
   function followPreviewAnchor(event: MouseEvent<HTMLDivElement>) {
@@ -190,66 +182,84 @@ export function Shell({
     if (target === main.current) target.focus({ preventScroll: true });
     target.scrollIntoView();
   }
-  function nav() {
+  function nav(topbar = false) {
     return (
       <nav
         aria-label={t('navigation')}
-        className="shell-nav min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4"
+        className={
+          topbar
+            ? 'min-w-0'
+            : 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4'
+        }
       >
-        {preview && (
+        {preview && !topbar && (
           <div className="mb-3 flex items-center gap-2 px-3 text-muted-foreground">
             <Search size={18} aria-hidden="true" />
-            <span className="shell-label">{t('search')}</span>
+            <span>{t('search')}</span>
           </div>
         )}
-        <ul className="space-y-1">
+        <ul
+          className={
+            topbar
+              ? 'flex flex-wrap justify-center gap-x-6 gap-y-1'
+              : 'space-y-1'
+          }
+        >
           {entries.map(({ href, label, icon }) => {
             const Icon = icons[icon];
-            const current = href.startsWith('#')
+            const anchor = href?.startsWith('#');
+            const current = anchor
               ? (hash || '#palette') === href
-              : path === href ||
-                (icon === 'catalog' && path.startsWith(href + '/'));
-            const classes =
-              'shell-link ui-m flex min-h-11 items-center gap-3 rounded-lg px-3 hover:bg-sidebar-accent aria-[current]:bg-brand-subtle aria-[current]:text-brand-text';
+              : href &&
+                (path === href ||
+                  (icon === 'catalog' && path.startsWith(href + '/')));
+            const layout = topbar
+              ? 'ui-m flex min-h-11 items-center rounded-sm text-center'
+              : 'ui-m flex min-h-11 items-center gap-3 rounded-lg px-3';
             const props = {
-              className: classes,
+              className:
+                layout +
+                (topbar
+                  ? ' hover:underline aria-[current]:font-semibold aria-[current]:text-brand-text aria-[current]:underline'
+                  : ' hover:bg-sidebar-accent aria-[current]:bg-brand-subtle aria-[current]:text-brand-text'),
               'aria-current': current
-                ? ((href.startsWith('#') ? 'location' : 'page') as
-                    'location' | 'page')
+                ? ((anchor ? 'location' : 'page') as 'location' | 'page')
                 : undefined,
-              'aria-label': label,
             };
             const content = (
               <>
-                <Icon size={20} className="shrink-0" aria-hidden="true" />
-                <span className="shell-label">{label}</span>
+                {!topbar && (
+                  <Icon size={20} className="shrink-0" aria-hidden="true" />
+                )}
+                <span>{label}</span>
               </>
             );
             return (
-              <li key={href}>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    {href.startsWith('#') ? (
-                      <a href={href} {...props}>
-                        {content}
-                      </a>
-                    ) : (
-                      <Link
-                        href={href.slice(locale.length + 1) || '/'}
-                        {...props}
-                        onNavigate={closeForNavigation}
-                      >
-                        {content}
-                      </Link>
-                    )}
-                  </TooltipTrigger>
-                  <TooltipContent
-                    side="right"
-                    className="shell-compact-tooltip"
+              <li
+                key={icon}
+                className={`cursor-not-allowed ${topbar ? 'min-w-0 wrap-anywhere' : ''}`}
+              >
+                {!href ? (
+                  <span
+                    role="link"
+                    aria-disabled="true"
+                    className={layout + ' text-muted-foreground'}
                   >
-                    {label}
-                  </TooltipContent>
-                </Tooltip>
+                    {content}
+                  </span>
+                ) : anchor ? (
+                  <a href={href} {...props}>
+                    {content}
+                  </a>
+                ) : (
+                  <Link
+                    href={href.slice(locale.length + 1) || '/'}
+                    {...props}
+                    onNavigate={closeForNavigation}
+                  >
+                    {content}
+                  </Link>
+                )}
               </li>
             );
           })}
@@ -257,28 +267,43 @@ export function Shell({
       </nav>
     );
   }
-  function settings() {
+  function settings(topbar = false) {
     return (
-      <div className="shell-settings flex items-center justify-between gap-1 border-t border-sidebar-border p-2">
-        <DropdownMenu.Root>
+      <div
+        className={
+          topbar
+            ? 'flex min-w-0 flex-wrap items-center justify-end gap-1'
+            : 'flex items-center justify-between gap-1 border-t border-sidebar-border p-2'
+        }
+      >
+        <DropdownMenu.Root
+          open={topbar ? desktopLanguageOpen : undefined}
+          onOpenChange={topbar ? setDesktopLanguageOpen : undefined}
+        >
           <DropdownMenu.Trigger asChild>
             <Button
               variant="ghost"
-              className="shell-language"
+              className={topbar ? 'max-w-full' : undefined}
               aria-label={t('language')}
               title={t('language')}
             >
               <Globe size={20} aria-hidden="true" />
-              <span className="shell-label">
+              <span className={topbar ? 'min-w-0 truncate' : undefined}>
                 {locale === 'ru' ? 'Русский' : 'English'}
               </span>
             </Button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
             <DropdownMenu.Content
-              side="top"
-              align="start"
+              side={topbar ? 'bottom' : 'top'}
+              align={topbar ? 'end' : 'start'}
               sideOffset={6}
+              onCloseAutoFocus={(event) => {
+                if (topbar && !matchMedia(desktopQuery).matches) {
+                  event.preventDefault();
+                  mobileMenu.current?.focus({ preventScroll: true });
+                }
+              }}
               className="z-[70] min-w-32 rounded-xl border bg-popover p-1 text-popover-foreground shadow-md"
             >
               <Suspense>
@@ -298,56 +323,46 @@ export function Shell({
       </div>
     );
   }
-  const brand = (
-    <Link href="/" className="ui-l rounded-sm font-semibold">
-      DinoWiki
-    </Link>
-  );
   return (
     <TooltipProvider delayDuration={450}>
       <div className="app-shell" onClick={followPreviewAnchor}>
         <a className="shell-skip" href="#main-content">
           {t('skip')}
         </a>
-        <aside
-          ref={desktop}
-          className="shell-desktop fixed inset-y-0 left-0 z-30 flex flex-col border-r border-sidebar-border bg-sidebar text-sidebar-foreground"
-        >
-          <div className="shell-top flex min-h-15 items-center justify-between gap-2 px-2">
-            <div className="shell-brand px-3">{brand}</div>
-            <Tooltip>
-              <TooltipTrigger asChild>
+        <Dialog.Root open={open} onOpenChange={setOpen}>
+          <header
+            ref={header}
+            className="sticky top-0 z-30 border-b bg-background"
+          >
+            <div ref={desktop} className="shell-topbar">
+              <Link
+                ref={desktopBrand}
+                href="/"
+                className="ui-l inline-flex min-h-11 min-w-0 items-center gap-2 justify-self-start rounded-sm font-semibold wrap-anywhere"
+              >
+                <span>DinoWiki</span>
+              </Link>
+              {nav(true)}
+              {settings(true)}
+            </div>
+            <div
+              ref={mobile}
+              className="shell-mobile flex items-center gap-3 px-2 pt-[env(safe-area-inset-top)]"
+            >
+              <Dialog.Trigger asChild>
                 <Button
+                  ref={mobileMenu}
                   size="icon"
                   variant="ghost"
-                  aria-disabled={!canExpand}
-                  aria-label={canExpand ? t('sidebarToggle') : t('needsWidth')}
-                  onClick={toggle}
+                  aria-label={t('menu')}
                 >
-                  <PanelLeftClose
-                    className="shell-collapse"
-                    aria-hidden="true"
-                  />
-                  <PanelLeftOpen className="shell-expand" aria-hidden="true" />
+                  <Menu aria-hidden="true" />
                 </Button>
-              </TooltipTrigger>
-              <TooltipContent side="right">
-                <span className="shell-toggle-hint">{t('sidebarToggle')}</span>
-                <span className="shell-width-hint">{t('needsWidth')}</span>
-              </TooltipContent>
-            </Tooltip>
-          </div>
-          {nav()}
-          {settings()}
-        </aside>
-        <Dialog.Root open={open} onOpenChange={setOpen}>
-          <header className="shell-mobile sticky top-0 z-30 flex h-(--shell-header) items-center gap-3 border-b bg-background px-2 pt-[env(safe-area-inset-top)]">
-            <Dialog.Trigger asChild>
-              <Button size="icon" variant="ghost" aria-label={t('menu')}>
-                <Menu aria-hidden="true" />
-              </Button>
-            </Dialog.Trigger>
-            {brand}
+              </Dialog.Trigger>
+              <Link href="/" className="ui-l rounded-sm font-semibold">
+                DinoWiki
+              </Link>
+            </div>
           </header>
           <Dialog.Portal>
             <Dialog.Overlay className="shell-backdrop fixed inset-0 z-40 bg-black/45" />
@@ -355,18 +370,21 @@ export function Shell({
               className="shell-drawer fixed inset-y-0 left-0 z-50 flex w-[min(16rem,calc(100vw-2rem))] flex-col bg-sidebar text-sidebar-foreground"
               aria-describedby={undefined}
               onCloseAutoFocus={(event) => {
+                const target = closeTarget.current;
+                closeTarget.current = null;
                 if (
-                  focusContent.current ||
-                  matchMedia('(min-width: 768px)').matches
+                  target === 'content' ||
+                  target === 'desktop' ||
+                  matchMedia(desktopQuery).matches
                 ) {
                   event.preventDefault();
-                  const toContent = focusContent.current;
-                  focusContent.current = false;
-                  if (toContent) main.current?.focus({ preventScroll: true });
-                  else
-                    desktop.current
-                      ?.querySelector('button')
-                      ?.focus({ preventScroll: true });
+                  const destination =
+                    target === 'content'
+                      ? main.current
+                      : matchMedia(desktopQuery).matches
+                        ? desktopBrand.current
+                        : mobileMenu.current;
+                  destination?.focus({ preventScroll: true });
                 }
               }}
             >
@@ -392,13 +410,9 @@ export function Shell({
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>
-        <div className="shell-content min-w-0">
-          <div ref={body}>
-            <main id="main-content" ref={main} tabIndex={-1}>
-              {children}
-            </main>
-          </div>
-        </div>
+        <main id="main-content" ref={main} tabIndex={-1} className="min-w-0">
+          {children}
+        </main>
       </div>
     </TooltipProvider>
   );
