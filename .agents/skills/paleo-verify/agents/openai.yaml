@@ -1,0 +1,4 @@
+interface:
+  display_name: "Научная проверка Open Paleo"
+  short_description: "Проверка перевода и источников с обсуждением в чате"
+  default_prompt: "Используй $paleo-verify для полной проверки перевода и источников Abdarainurus и обсуди разногласия в чате."

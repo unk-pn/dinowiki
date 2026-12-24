@@ -1,0 +1,4 @@
+interface:
+  display_name: "Перевод Open Paleo"
+  short_description: "Перевод научных данных DinoWiki и пополнение глоссария"
+  default_prompt: "Используй $paleo-translate и переведи следующий непереведённый род вместе с его видами."

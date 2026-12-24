@@ -189,7 +189,11 @@ test('searches by Latin and selected display name before paging', async () => {
     total: 0,
   });
   expect(await list('lang=ru&q=achillesaurus')).toMatchObject({
-    items: [{ genus: 'Achillesaurus', displayName: 'Achillesaurus' }],
+    items: [{ genus: 'Achillesaurus', displayName: 'Ахиллезавр' }],
+    total: 1,
+  });
+  expect(await list('lang=ru&q=willinakaqe')).toMatchObject({
+    items: [{ genus: 'Willinakaqe', displayName: 'Willinakaqe' }],
     total: 1,
   });
 });
@@ -329,13 +333,13 @@ test('falls back to English both within a translated record and for untranslated
   );
 
   const untranslated = await json<GenusDetail>(
-    await api.request('/genera/Achillesaurus'),
+    await api.request('/genera/Willinakaqe'),
     200
   );
   expect(
-    await json(await api.request('/genera/Achillesaurus?lang=ru'), 200)
+    await json(await api.request('/genera/Willinakaqe?lang=ru'), 200)
   ).toMatchObject({
-    displayName: 'Achillesaurus',
+    displayName: 'Willinakaqe',
     description: untranslated.description,
     etymology: untranslated.etymology,
     species: [{ location: { regionCode: 'AR-R', regionName: 'Рио-Негро' } }],
