@@ -237,13 +237,15 @@ export function Shell({
             return (
               <li
                 key={icon}
-                className={`cursor-not-allowed ${topbar ? 'min-w-0 wrap-anywhere' : ''}`}
+                className={topbar ? 'min-w-0 wrap-anywhere' : undefined}
               >
                 {!href ? (
                   <span
                     role="link"
                     aria-disabled="true"
-                    className={layout + ' text-muted-foreground'}
+                    className={
+                      layout + ' cursor-not-allowed text-muted-foreground'
+                    }
                   >
                     {content}
                   </span>
