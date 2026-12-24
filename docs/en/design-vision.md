@@ -53,7 +53,7 @@ Prefer Public Domain, CC0, CC BY, and CC BY-SA works and follow their conditions
 
 ## Navigation and exploration
 
-- On desktop, expand the sidebar when space allows. Let users choose between 256 and 64 px and retain the preference across visits. Temporary responsive collapse preserves that preference. On mobile, the menu opens over the page. The header offers the menu, DinoWiki, and search. Language and theme controls remain at the bottom of the navigation.
+- From 1024 CSS px, keep the opaque Topbar at the top as the page scrolls, with a thin bottom border. It contains the DinoWiki home link, links to available sections, and language and theme controls. At narrower widths, keep the mobile header and overlay menu, with language and theme at the bottom of the panel.
 - Global Spotlight opens from the interface and via Cmd/Ctrl K. On mobile it fills the screen. Start with genera and scientific text. Before pagination, rank canonical and localized names by exact, prefix, and substring match in a stable order. Cancel obsolete requests. Local catalog search retains its own scope.
 - Give standalone entities addressable pages. Use regular links that can open in a new tab. Link only confirmed entities. Panels are suitable inside tools. Distinguish the site path, the classification, and the user's exploration history.
 - Reflect the query, filters, sorting, and pagination in the URL while avoiding a history entry for each keystroke. On return, restore the reading position, results state, or tool state. Treat a fresh visit to the catalog separately. Changing language preserves entity identity and the original query.
@@ -69,7 +69,7 @@ Run functional feedback in parallel. Use overlapping phases for spatial transiti
 | --- | --- |
 | Catalog card | The whole area is interactive and focus is visible. Apply Brand Text and strengthen the underline in 120–180 ms. The reconstruction remains still |
 | Theme change | Circular Reveal starts at the toggle and lasts 500 ms with Standard easing. Reassess the effect after the App Shell is in place |
-| Sidebar | Coordinate the collapse over 280 ms and avoid repeated text reflow. On mobile, slide horizontally |
+| Mobile navigation | Slide the panel horizontally over 280 ms on entry and 220 ms on exit |
 | Temporary surfaces | Dialog and Spotlight enter smoothly from 0.98 scale. Menus move 4 px without scaling |
 | Standard navigation | Crossfade over 240 ms. Editorial pages use Fade & Rise with a 16 px offset over 320 ms. The shell remains still |
 

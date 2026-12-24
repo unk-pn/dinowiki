@@ -85,14 +85,6 @@ export default async function LocaleLayout({
       suppressHydrationWarning
       className={`antialiased ${onestlatin.variable} ${onestcyrillic.variable} ${literatalatin.variable} ${literatacyrillic.variable}`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(localStorage.getItem('dinowiki-sidebar')==='compact')document.documentElement.dataset.sidebar='compact'}catch{}",
-          }}
-        />
-      </head>
       <body>
         <NextIntlClientProvider>
           <Providers>{children}</Providers>

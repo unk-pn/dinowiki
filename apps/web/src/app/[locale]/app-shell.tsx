@@ -15,34 +15,36 @@ export async function AppShell({
   children: ReactNode;
 }) {
   const t = await getTranslations({ locale, namespace: 'Shell' });
-  const home = getPathname({ locale, href: '/' });
-  const entries: { href: string; label: string; icon: 'home' | 'catalog' }[] = [
-    { href: home, label: t('home'), icon: 'home' },
-  ];
-  if (!preview)
-    entries.push({
-      href: getPathname({ locale, href: '/catalog' }),
+  const future = [
+    { icon: 'evolution', anchor: '#type' },
+    { icon: 'periods', anchor: '#geometry' },
+    { icon: 'map', anchor: '#controls' },
+    { icon: 'comparison', anchor: '#feedback' },
+  ] as const;
+  const entries = [
+    {
+      href: getPathname({ locale, href: '/' }),
+      label: t('home'),
+      icon: 'home',
+    },
+    {
+      href: preview ? '#palette' : getPathname({ locale, href: '/catalog' }),
       label: t('catalog'),
       icon: 'catalog',
-    });
-  const demo = preview
-    ? [
-        { href: '#palette', label: t('catalog'), icon: 'catalog' as const },
-        { href: '#type', label: t('evolution'), icon: 'evolution' as const },
-        { href: '#geometry', label: t('periods'), icon: 'periods' as const },
-        { href: '#controls', label: t('map'), icon: 'map' as const },
-        {
-          href: '#feedback',
-          label: t('comparison'),
-          icon: 'comparison' as const,
-        },
-      ]
-    : [];
+    },
+    ...(process.env.NODE_ENV === 'development'
+      ? future.map(({ icon, anchor }) => ({
+          href: preview ? anchor : undefined,
+          label: preview ? t(`preview.${icon}`) : t(icon),
+          icon,
+        }))
+      : []),
+  ] as const;
   return (
     <Shell
       locale={locale}
       locales={routing.locales}
-      entries={[...entries, ...demo]}
+      entries={entries}
       theme={<ThemeToggle />}
       preview={preview}
     >
