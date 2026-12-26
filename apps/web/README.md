@@ -10,7 +10,7 @@ cp .env.example .env
 bun run dev
 ```
 
-Open [the English preview](http://localhost:3000/en) or [the Russian preview](http://localhost:3000/ru). The root URL selects a language from the saved locale or the browser preference, with English as the fallback. The page shows the Tyrannosaurus record from Express. Use the language links, the Sun/Moon button and **Refresh data** to check both server rendering and browser requests.
+Open [the English preview](http://localhost:3000/en) or [the Russian preview](http://localhost:3000/ru). The root URL selects a language from the saved locale or the browser preference, with English as the fallback. The page shows the Therizinosaurus record from Express. Use the language links, the Sun/Moon button and **Refresh data** to check both server rendering and browser requests.
 
 ## Environment
 
@@ -67,7 +67,6 @@ Run from the repository root with the locked Bun version. After
   tolerance applies within the delayed image test. Baseline screenshots
   are reviewed manually. Never refresh a reference to hide a failure.
 
-Axe checks navigation names and ARIA attributes. Only the known language
-button label mismatch is reported as X1 pending correct-web-interactions.
-Remove that exception when fixing X1. Other violations in the selected
-rules fail the test.
+Axe checks navigation names and ARIA attributes. All selected rules are
+blocking. The language button's accessible name must include both its visible
+label and localized purpose in the desktop header and mobile drawer.

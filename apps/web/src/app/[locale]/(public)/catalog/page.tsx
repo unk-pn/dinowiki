@@ -31,6 +31,15 @@ async function Results({
   );
 }
 
+export async function generateMetadata({
+  params,
+}: PageProps<'/[locale]/catalog'>) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations({ locale, namespace: 'Shell' });
+  return { title: t('catalog') + ' — DinoWiki' };
+}
+
 export default async function CatalogPage({
   params,
   searchParams,

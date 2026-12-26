@@ -4,6 +4,7 @@ import { paleoQueries } from '@/lib/paleo-queries';
 import { getQueryClient } from '@/lib/query-client';
 import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
 import { hasLocale } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { GenusRecord } from './record';
 
@@ -31,6 +32,15 @@ async function Record({
       <GenusRecord key={genus} locale={locale} genus={genus} />
     </HydrationBoundary>
   );
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<'/[locale]/catalog/[genus]'>) {
+  const { locale, genus } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations({ locale, namespace: 'Shell' });
+  return { title: genus + ' — ' + t('catalog') + ' — DinoWiki' };
 }
 
 export default async function GenusPage({

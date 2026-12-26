@@ -1,6 +1,6 @@
 import { install } from '@sinonjs/fake-timers';
-import { afterEach, spyOn } from 'bun:test';
-import { JSDOM } from 'jsdom';
+import { spyOn } from 'bun:test';
+import { disposers, setupDom } from '../../test-utils';
 import type { ListGeneraResponse } from '@dinowiki/contracts';
 import messages from '@/i18n/messages/en.json';
 
@@ -37,75 +37,19 @@ interface CatalogOptions {
   failOnce?: string;
 }
 
-const disposers: Array<() => void | Promise<void>> = [];
-afterEach(async () => {
-  const errors: unknown[] = [];
-  for (const dispose of disposers.splice(0).reverse()) {
-    try {
-      await dispose();
-    } catch (error) {
-      errors.push(error);
-    }
-  }
-  if (errors.length) throw new AggregateError(errors, 'Catalog cleanup failed');
-});
-
 export async function renderCatalog({
   initialQuery = '',
   delayedQuery,
   failOnce,
 }: CatalogOptions = {}) {
   const initial = { q: initialQuery, page: initialQuery ? 1 : 2 };
-  const dom = new JSDOM('<body/>', {
-    url:
-      'http://localhost/en/catalog?' +
-      (initialQuery ? new URLSearchParams({ q: initialQuery }) : 'page=2'),
-    pretendToBeVisual: true,
-  });
-  const previous = new Map<string, PropertyDescriptor | undefined>();
-  disposers.push(() => {
-    for (const [key, descriptor] of previous) {
-      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else Reflect.deleteProperty(globalThis, key);
-    }
-    dom.window.close();
-  });
-  for (const key of [
-    'window',
-    'scrollY',
-    'document',
-    'location',
-    'history',
-    'HTMLElement',
-    'HTMLInputElement',
-    'Node',
-    'Element',
-    'MutationObserver',
-    'CustomEvent',
-    'getComputedStyle',
-    'addEventListener',
-    'removeEventListener',
-    'requestAnimationFrame',
-    'cancelAnimationFrame',
-  ]) {
-    previous.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
-    const value = Reflect.get(dom.window, key);
-    Object.defineProperty(globalThis, key, {
-      configurable: true,
-      writable: true,
-      value:
-        typeof value === 'function' && /^[a-z]/.test(key)
-          ? value.bind(dom.window)
-          : value,
-    });
-  }
-  const origin = process.env.NEXT_PUBLIC_API_URL;
-  process.env.NEXT_PUBLIC_API_URL = 'http://127.0.0.1:5000';
+  const dom = setupDom(
+    'http://localhost/en/catalog?' +
+      (initialQuery ? new URLSearchParams({ q: initialQuery }) : 'page=2')
+  );
   const late = Promise.withResolvers<Response>();
   disposers.push(() => {
     late.resolve(Response.json(list('')));
-    if (origin === undefined) delete process.env.NEXT_PUBLIC_API_URL;
-    else process.env.NEXT_PUBLIC_API_URL = origin;
   });
   const calls: string[] = [];
   const request = spyOn(globalThis, 'fetch').mockImplementation(

@@ -2,12 +2,12 @@
   "Preview": {
     "heading": "Проверка DinoWiki",
     "language": "Язык",
-    "loading": "Загружаем данные о Tyrannosaurus…",
+    "loading": "Загружаем данные о {genus}…",
     "refresh": "Обновить данные",
     "refreshing": "Обновляем…",
     "errors": {
       "bad_request": "Сервис отклонил запрос данных.",
-      "not_found": "Данные о Tyrannosaurus недоступны.",
+      "not_found": "Данные о {genus} недоступны.",
       "internal_error": "Сервис данных временно недоступен.",
       "configuration": "Адрес сервиса данных отсутствует или указан неверно.",
       "unavailable": "Не удалось загрузить данные из сервиса."

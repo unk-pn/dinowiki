@@ -76,3 +76,28 @@ for (const status of [400, 404, 503, 'network'] as const) {
     await expect(page.getByText('Aardonyx', { exact: true })).toBeVisible();
   });
 }
+
+for (const locale of ['en', 'ru']) {
+  test('retains preview on failed refresh in ' + locale, async ({ page }) => {
+    await ready(page, '/' + locale);
+    const article = page.getByRole('article');
+    const description = article.locator('p.whitespace-pre-line');
+    await expect(description).toBeVisible();
+    const text = await description.innerText();
+    await page.route(
+      '**/genera/Therizinosaurus?lang=' + locale,
+      (route) =>
+        route.fulfill({
+          status: 404,
+          json: { error: { code: 'not_found', message: 'Missing' } },
+        }),
+      { times: 1 }
+    );
+    const refresh = article.getByRole('button');
+    await refresh.click();
+    await expect(article.getByRole('alert')).toContainText('Therizinosaurus');
+    await expect(description).toHaveText(text);
+    await refresh.click();
+    await expect(article.getByRole('alert')).toHaveCount(0);
+  });
+}

@@ -1,7 +1,14 @@
+import type { Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect, ready } from './browser';
 import en from '../src/i18n/messages/en.json';
 import ru from '../src/i18n/messages/ru.json';
+
+async function pauseSearchClock(page: Page) {
+  const start = new Date('2026-01-01T00:00:00Z');
+  await page.clock.install({ time: start });
+  await page.clock.pauseAt(new Date(start.getTime() + 1000));
+}
 
 test('restores refinements, pagination, reading position and draft on history traversal', async ({
   page,
@@ -46,9 +53,7 @@ test('keeps unavailable page until explicit return and cancels pending search on
   await page.getByRole('link', { name: 'First page' }).click();
   await expect(page).toHaveURL(/q=saurus$/);
   await expect(page.getByRole('link', { name: 'Next' })).toBeVisible();
-  const start = new Date('2026-01-01T00:00:00Z');
-  await page.clock.install({ time: start });
-  await page.clock.pauseAt(new Date(start.getTime() + 1000));
+  await pauseSearchClock(page);
   await page.getByRole('textbox').fill('Tyranno');
   await page.getByRole('link', { name: 'Home', exact: true }).click();
   await page.clock.runFor(500);
@@ -59,9 +64,12 @@ for (const locale of ['en', 'ru'] as const) {
   const visible = locale === 'en' ? 'English' : 'Русский';
   test(
     'exposes keyboard navigation and a localized language control in ' + locale,
-    async ({ page }, info) => {
+    async ({ page, browserName }) => {
       await ready(page, '/' + locale + '/catalog?page=2');
-      await page.keyboard.press('Tab');
+      // macOS WebKit includes links in the tab order with Option+Tab.
+      const tabLinks =
+        browserName === 'webkit' && process.platform === 'darwin';
+      await page.keyboard.press(tabLinks ? 'Alt+Tab' : 'Tab');
       await expect(page.getByRole('link', { name: labels.skip })).toBeFocused();
       for (const mobile of [false, true]) {
         if (mobile) {
@@ -77,23 +85,12 @@ for (const locale of ['en', 'ru'] as const) {
         }
         const area = page.getByRole(mobile ? 'dialog' : 'banner');
         const language = area.getByRole('button').filter({ hasText: visible });
+        await expect
+          .soft(language)
+          .toHaveAccessibleName(new RegExp(visible), { timeout: 750 });
         await expect(language).toHaveAccessibleName(
-          new RegExp(labels.language + '|' + visible, 'i')
+          new RegExp(labels.language)
         );
-        // The visible label is still missing from the computed name (Audit X1).
-        // Keep this diagnostic independent of axe's viewport heuristics until B.
-        if (
-          !(await language.evaluate(
-            (button, label) =>
-              button.getAttribute('aria-label')?.includes(label) ?? true,
-            visible
-          ))
-        ) {
-          info.annotations.push({
-            type: 'X1',
-            description: await language.ariaSnapshot(),
-          });
-        }
         const scope = mobile ? '[role="dialog"]' : 'header';
         const scan = await new AxeBuilder({ page })
           .include(scope)
@@ -105,26 +102,7 @@ for (const locale of ['en', 'ru'] as const) {
             'label-content-name-mismatch',
           ])
           .analyze();
-        for (const violation of scan.violations) {
-          if (violation.id !== 'label-content-name-mismatch')
-            throw new Error(JSON.stringify(violation));
-          for (const node of violation.nodes) {
-            // Remove this exception in B. Accept only the exact, unique light DOM target.
-            const [selector] = node.target;
-            if (node.target.length !== 1 || typeof selector !== 'string')
-              throw new Error(JSON.stringify(node.target));
-            const matches = await language.evaluate((button, css) => {
-              const targets = document.querySelectorAll(css);
-              return targets.length === 1 && targets[0] === button;
-            }, selector);
-            expect(matches, node.html).toBe(true);
-            console.warn('X1', locale, scope, node.failureSummary);
-            info.annotations.push({
-              type: 'X1',
-              description: node.failureSummary,
-            });
-          }
-        }
+        expect.soft(scan.violations).toEqual([]);
         await language.focus();
         await page.keyboard.press('Enter');
         await expect(page.getByRole('menu')).toBeVisible();
@@ -175,4 +153,109 @@ test('preserves canonical genus and falls back to English for untranslated conte
   await expect(page).toHaveURL(/\/ru\/catalog\/Achillesaurus$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(page.getByRole('article')).toContainText(text);
+  await expect(page).toHaveTitle('Achillesaurus — Каталог — DinoWiki');
+});
+
+for (const action of ['new tab', 'prevented', 'slow departure']) {
+  test('pending search with ' + action, async ({ page }) => {
+    await ready(page);
+    const input = page.getByRole('textbox');
+    await input.fill('Aard');
+    await expect(page).toHaveURL(/q=Aard$/);
+    const card = page.getByRole('link', { name: /Aardonyx/ });
+    await expect(card).toBeVisible();
+    await pauseSearchClock(page);
+    await input.fill('Tyranno');
+    if (action === 'slow departure') {
+      const release = Promise.withResolvers<void>();
+      const started = page.waitForRequest('**/catalog/Aardonyx*');
+      await page.route('**/catalog/Aardonyx*', async (route) => {
+        await release.promise;
+        await route.continue();
+      });
+      try {
+        await card.press('Enter');
+        await started;
+        await page.clock.runFor(500);
+        expect(new URL(page.url()).search).toBe('?q=Aard');
+      } finally {
+        release.resolve();
+        await page.clock.resume();
+      }
+      await expect(page).toHaveURL(/\/Aardonyx$/);
+      await page.goBack();
+      await expect(input).toHaveValue('Aard');
+      await expect(page).toHaveURL(/q=Aard$/);
+      await page.goForward();
+      await expect(page).toHaveURL(/\/Aardonyx$/);
+      return;
+    }
+    if (action === 'new tab') {
+      const popup = page.context().waitForEvent('page', { timeout: 5000 });
+      await card.click({ modifiers: ['ControlOrMeta'] });
+      const other = await popup;
+      await expect(other).toHaveURL(/\/Aardonyx$/);
+      await other.close();
+    } else {
+      await card.evaluate((el) =>
+        el.addEventListener('click', (e) => e.preventDefault(), { once: true })
+      );
+      await card.click();
+    }
+    await page.clock.runFor(299);
+    expect(new URL(page.url()).search).toBe('?q=Aard');
+    await page.clock.runFor(1);
+    expect(new URL(page.url()).search).toBe('?q=Tyranno');
+    await page.clock.resume();
+    await expect(input).toHaveValue('Tyranno');
+    await expect(
+      page.getByRole('link', { name: /Tyrannosaurus/ }).first()
+    ).toBeVisible();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/en\/catalog$/);
+    await page.goForward();
+    await expect(input).toHaveValue('Tyranno');
+  });
+}
+
+for (const locale of ['en', 'ru'] as const) {
+  const labels = locale === 'en' ? en.Shell : ru.Shell;
+  test('localized tab titles in ' + locale, async ({ page }) => {
+    const home = '/' + locale;
+    const catalog = home + '/catalog';
+    const record = catalog + '/Aardonyx';
+    const title = labels.catalog + ' — DinoWiki';
+    for (const [path, expected] of [
+      [record, 'Aardonyx — ' + title],
+      [catalog, title],
+      [home, labels.home + ' — DinoWiki'],
+    ] as const) {
+      await ready(page, path);
+      await expect.soft(page).toHaveTitle(expected, { timeout: 1500 });
+    }
+    await page.getByRole('link', { name: labels.catalog, exact: true }).click();
+    await expect(page).toHaveTitle(title);
+    await page.getByRole('link', { name: /Aardonyx/ }).click();
+    await expect(page).toHaveTitle('Aardonyx — ' + title);
+    await page.goBack();
+    await expect(page).toHaveTitle(title);
+    await page.goForward();
+    await expect(page).toHaveTitle('Aardonyx — ' + title);
+  });
+}
+
+test('keeps a pending search when clicking the current catalog URL', async ({
+  page,
+}) => {
+  await ready(page);
+  await pauseSearchClock(page);
+  await page.getByRole('textbox').fill('Tyranno');
+  await page.getByRole('link', { name: 'Catalogue', exact: true }).click();
+  await page.clock.runFor(300);
+  expect(new URL(page.url()).search).toBe('?q=Tyranno');
+  await page.clock.resume();
+  await expect(
+    page.getByRole('link', { name: /Tyrannosaurus/ }).first()
+  ).toBeVisible();
+  await expect(page.getByRole('textbox')).toHaveValue('Tyranno');
 });

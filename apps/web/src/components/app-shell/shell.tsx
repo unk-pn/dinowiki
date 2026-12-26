@@ -2,7 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { Link } from '@/i18n/navigation';
+import { announceNavigation, Link } from '@/i18n/navigation';
 import {
   BookOpen,
   CalendarDays,
@@ -156,6 +156,10 @@ export function Shell({
     closeTarget.current = 'content';
     flushSync(() => setOpen(false));
   }
+  function navigateFromShell() {
+    announceNavigation();
+    closeForNavigation();
+  }
   function followPreviewAnchor(event: MouseEvent<HTMLDivElement>) {
     if (
       !preview ||
@@ -257,7 +261,11 @@ export function Shell({
                   <Link
                     href={href.slice(locale.length + 1) || '/'}
                     {...props}
-                    onNavigate={closeForNavigation}
+                    onNavigate={() => {
+                      if (href === location.pathname + location.search)
+                        closeForNavigation();
+                      else navigateFromShell();
+                    }}
                   >
                     {content}
                   </Link>
@@ -270,6 +278,7 @@ export function Shell({
     );
   }
   function settings(topbar = false) {
+    const language = locale === 'ru' ? 'Русский' : 'English';
     return (
       <div
         className={
@@ -286,12 +295,12 @@ export function Shell({
             <Button
               variant="ghost"
               className={topbar ? 'max-w-full' : undefined}
-              aria-label={t('language')}
+              aria-label={language + ' — ' + t('language')}
               title={t('language')}
             >
               <Globe size={20} aria-hidden="true" />
               <span className={topbar ? 'min-w-0 truncate' : undefined}>
-                {locale === 'ru' ? 'Русский' : 'English'}
+                {language}
               </span>
             </Button>
           </DropdownMenu.Trigger>
@@ -339,6 +348,7 @@ export function Shell({
             <div ref={desktop} className="shell-topbar">
               <Link
                 ref={desktopBrand}
+                onNavigate={announceNavigation}
                 href="/"
                 className="ui-l inline-flex min-h-11 min-w-0 items-center gap-2 justify-self-start rounded-sm font-semibold wrap-anywhere"
               >
@@ -361,7 +371,11 @@ export function Shell({
                   <Menu aria-hidden="true" />
                 </Button>
               </Dialog.Trigger>
-              <Link href="/" className="ui-l rounded-sm font-semibold">
+              <Link
+                href="/"
+                onNavigate={announceNavigation}
+                className="ui-l rounded-sm font-semibold"
+              >
                 DinoWiki
               </Link>
             </div>
@@ -396,7 +410,7 @@ export function Shell({
                 </Dialog.Title>
                 <Link
                   href="/"
-                  onNavigate={closeForNavigation}
+                  onNavigate={navigateFromShell}
                   className="ui-l rounded-sm font-semibold"
                 >
                   DinoWiki

@@ -24,6 +24,13 @@ async function Preview({ locale }: { locale: PaleoLanguage }) {
   );
 }
 
+export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations({ locale, namespace: 'Shell' });
+  return { title: t('home') + ' — DinoWiki' };
+}
+
 export default async function PreviewPage({ params }: PageProps<'/[locale]'>) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -37,7 +44,7 @@ export default async function PreviewPage({ params }: PageProps<'/[locale]'>) {
       <Suspense
         fallback={
           <p role="status" className="text-sm text-muted-foreground">
-            {t('loading')}
+            {t('loading', { genus })}
           </p>
         }
       >

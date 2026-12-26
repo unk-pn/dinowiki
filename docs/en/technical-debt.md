@@ -58,6 +58,8 @@ Consider full scientific species names, common abbreviations, alternative names,
 These items remain open until the indicated regression checks pass. Finding IDs refer to the audit-code-conventions report.
 
 - [ ] D1 — reject malformed success bodies before Query caches them. Verify all four clients, retry counts and HTTP status preservation.
-- [ ] R1 — keep pending search input working when a card opens in another tab. Test modified clicks during debounce and actual navigation away.
-- [ ] X1 — include the visible locale in the language button's accessible name. Check both locales in the desktop header and mobile drawer with axe and voice control.
-- [ ] R2 and X2 — align preview loading and error messages with the requested genus and distinguish page titles across routes. Verify both locales, refresh failures and history.
+- [x] R1 — pending search survives a new tab, a prevented click and same-URL navigation. Confirmed departure, delayed routing and history in Chromium.
+- [x] R2 — loading and 404 name the requested genus in both locales. A failed refresh retains the description.
+- [x] X1 — verified both name fragments and the selected axe rules in the header and drawer in EN/RU. Removed the exception.
+- [x] X2 — localized titles distinguish public routes and preserve the canonical genus across locale and history changes.
+- [ ] B — verify native Safari, physical touch, browser zoom at 200%, screen reader announcements and voice control by visible language name. See the correct-web-interactions verification report for the emulated coverage.

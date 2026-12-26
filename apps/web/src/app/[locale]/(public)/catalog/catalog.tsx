@@ -7,7 +7,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip';
-import { Link } from '@/i18n/navigation';
+import { Link, navigationStart, announceNavigation } from '@/i18n/navigation';
 import { getGenusImagery } from '@/lib/genus-imagery';
 import { paleoQueries } from '@/lib/paleo-queries';
 import type { ListGeneraResponse, PaleoLanguage } from '@dinowiki/contracts';
@@ -99,22 +99,22 @@ export function Catalog({
         positions.set(entry.current, scrollY);
       }
     }
-    function leave(event: MouseEvent) {
-      if (event.target instanceof Element && event.target.closest('a[href]')) {
-        clearTimeout(timer.current);
-        editing.current = false;
-        save();
-      }
+    function leave() {
+      save();
+      clearTimeout(timer.current);
+      editing.current = false;
     }
     sync();
     addEventListener('popstate', sync);
     addEventListener('scroll', save, { passive: true });
-    document.addEventListener('click', leave, true);
+    addEventListener(navigationStart, leave);
+    addEventListener('pagehide', leave);
     return () => {
       clearTimeout(timer.current);
       removeEventListener('popstate', sync);
       removeEventListener('scroll', save);
-      document.removeEventListener('click', leave, true);
+      removeEventListener(navigationStart, leave);
+      removeEventListener('pagehide', leave);
     };
   }, [path]);
 
@@ -156,25 +156,29 @@ export function Catalog({
     motion.current = reason === 'page' ? { kind: 'page' } : null;
     setParams(next);
   }
-  function apply(value: string) {
+  function apply(value: string, replace = editing.current) {
     clearTimeout(timer.current);
     if (location.pathname !== path) return;
     const q = value.trim().normalize('NFC');
     if (q === currentParams().q) return;
-    navigate({ q, page: 1 }, editing.current, 'search');
+    navigate({ q, page: 1 }, replace, 'search');
     editing.current = true;
   }
   function change(value: string) {
     if (motion.current?.kind === 'page') motion.current = null;
     setDraft(value);
     clearTimeout(timer.current);
-    if (!composing.current) timer.current = setTimeout(() => apply(value), 300);
+    if (composing.current) return;
+    // A card can take focus before this edit commits, even when it opens elsewhere.
+    const replace = editing.current;
+    timer.current = setTimeout(() => apply(value, replace), 300);
   }
   function paginate(
     event: ReactMouseEvent<HTMLAnchorElement>,
     next: CatalogParams
   ) {
     if (
+      event.defaultPrevented ||
       event.button !== 0 ||
       event.metaKey ||
       event.ctrlKey ||
@@ -338,6 +342,7 @@ export function Catalog({
                     <li key={item.genus}>
                       <Link
                         href={'/catalog/' + encodeURIComponent(item.genus)}
+                        onNavigate={announceNavigation}
                         className="catalog-card catalog-cell"
                       >
                         <span className="catalog-card-media">

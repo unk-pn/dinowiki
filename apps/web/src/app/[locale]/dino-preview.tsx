@@ -27,7 +27,7 @@ export function DinoPreview({
   if (isPending) {
     return (
       <p role="status" className="text-sm text-muted-foreground">
-        {t('loading')}
+        {t('loading', { genus })}
       </p>
     );
   }
@@ -62,7 +62,7 @@ export function DinoPreview({
           />
           {error instanceof PaleoConfigurationError
             ? t('errors.configuration')
-            : t(`errors.${errorKey}`)}
+            : t(`errors.${errorKey}`, { genus })}
         </p>
       )}
       <Button

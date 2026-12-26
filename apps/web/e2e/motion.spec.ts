@@ -59,6 +59,13 @@ for (const mode of ['normal', 'reduce', 'disabled']) {
       await page.setViewportSize({ width: 320, height: 800 });
       await expect(menu).toBeFocused();
       await menu.tap();
+      const language = dialog.getByRole('button', {
+        name: 'English — Language',
+      });
+      await language.tap();
+      await expect(page.getByRole('menu')).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(language).toBeFocused();
       await dialog.getByRole('link', { name: 'Home', exact: true }).tap();
       await expect(page.getByRole('main')).toBeFocused();
       await expect(page).toHaveURL(/\/en$/);
