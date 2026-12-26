@@ -52,3 +52,12 @@ Visual review is complete. Task 4.1 remains open in the [archived task list](../
 **Status — backlog for a separate OpenSpec change.** Local catalog search currently matches a genus's canonical name and display name. For example, `Rex`, `Рекс`, `T. rex`, and `T-Rex` do not find `Tyrannosaurus`.
 
 Consider full scientific species names, common abbreviations, alternative names, and transliteration. Define query normalization and relevance ranking. Test both locales across multiple genera and species while keeping each result addressable by the canonical genus key. Use shared rules for this behavior.
+
+## Open migration risks at 2880e8e
+
+These items remain open until the indicated regression checks pass. Finding IDs refer to the audit-code-conventions report.
+
+- [ ] D1 — reject malformed success bodies before Query caches them. Verify all four clients, retry counts and HTTP status preservation.
+- [ ] R1 — keep pending search input working when a card opens in another tab. Test modified clicks during debounce and actual navigation away.
+- [ ] X1 — include the visible locale in the language button's accessible name. Check both locales in the desktop header and mobile drawer with axe and voice control.
+- [ ] R2 and X2 — align preview loading and error messages with the requested genus and distinguish page titles across routes. Verify both locales, refresh failures and history.
