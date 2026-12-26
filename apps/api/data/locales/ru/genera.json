@@ -1351,6 +1351,3002 @@
       }
     }
   },
+  "Adratiklit": {
+    "displayName": {
+      "text": "Адратиклит",
+      "sourceHash": "bca8e05ca90a1d31597bf7ffd69e7bb7b91709374a71c19583673b2fe1eb3eaf",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Adratiklit («горная ящерица») — род стегозавров подсемейства Dacentrurinae, названный Мейдмент и коллегами в 2020 году. Он жил с батского по келловейский век средней юры на территории современного Марокко. Его остатки найдены в формации Эль-Мерс III (El Mers III). Единственный вид — Adratiklit boulahfa. Род описан по спинному позвонку. Adratiklit был четвероногим растительноядным динозавром. Длину его тела оценивают примерно в 7 м.",
+      "sourceHash": "2470459d98c3871a9a9eedc84627d4e7969ce500b2a0f51203a9450470560766",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От берберских (амазигских) слов adrar («гора») и tiklit («ящерица»). Название означает «горная ящерица».",
+      "sourceHash": "1d51c97f8db7adbd63358b74cd61053968011eff2ac41879c1d1a027a9984d4c",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "3d8da102208d12a461b34ebf130dcd581621de274e5c13fa4ef25e1fb64f6976": {
+        "text": "На дорсальной стороне презигапофиза спинных позвонков позади суставной фасетки расположен небольшой треугольный шероховатый выступ.",
+        "sourceHash": "3d8da102208d12a461b34ebf130dcd581621de274e5c13fa4ef25e1fb64f6976",
+        "status": "machine-translated"
+      },
+      "fb3d62a6a82698f2ec22a49a2b5185f1fe3f5415533ab800503e825f1751dfc4": {
+        "text": "У спинных позвонков передние центропарапофизарные пластинки по обе стороны от неврального канала вытянуты вперёд и образуют шероховатые выступы.",
+        "sourceHash": "fb3d62a6a82698f2ec22a49a2b5185f1fe3f5415533ab800503e825f1751dfc4",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Adratiklit boulahfa": {
+        "etymology": {
+          "text": "Вид назван по местности Булахфа (Boulahfa) близ Булемана в Марокко, где, по имеющимся сообщениям, нашли этот экземпляр.",
+          "sourceHash": "a3458812c21afb7a6f1fb51cca5d9791832f500cd05a2423d55b4c8d0470378f",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Булахфа (Boulahfa)",
+            "sourceHash": "539a68b83f6b8bf1ce63e021e1377749d1d63bcff569007646248c47de171529",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Спинной позвонок.",
+            "sourceHash": "a70a1b8dde817265dc73afec7df1d83545ab18f58d89ab5eac4d4a9fcd25e05d",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Adynomosaurus": {
+    "displayName": {
+      "text": "Адиномозавр",
+      "sourceHash": "6162f55a1fb81e0253831e2553b64c13bb7058826549c692d3547b6315fa2268",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Adynomosaurus — род орнитопод подсемейства Lambeosaurinae, названный Прието-Маркесом и коллегами в 2019 году. Он жил в маастрихтском веке позднего мела на территории современной Испании. Его остатки найдены в формации Конкес (Conques). Единственный вид — Adynomosaurus arcanus. Род описан по левой лопатке. Adynomosaurus был факультативно двуногим растительноядным динозавром.",
+      "sourceHash": "9acad5e4af7d17d86b1490109cb896a680482e3867f22a40b9a6aa6a78bf4745",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "По версии Open Paleo, название образовано от греческих adynamos («слабый», «бессильный») и sauros («ящерица») и указывает на слабо развитую мускулатуру плеча.",
+      "sourceHash": "bb8fe352a0daf389bcf083bfb5ac2b852ef43a3312afec1020effe1b32821cc4",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "3fd2867a12e76885e945570c1e898ffd7232ba17aee7d625c51e51c342243fbf": {
+        "text": "Лопатка с низкой лопастью. Максимальная высота дистальной части лопасти составляет менее 75 % высоты проксимального конца лопатки, измеренной от дорсального края акромиального отростка до вентральной вершины суставной впадины.",
+        "sourceHash": "3fd2867a12e76885e945570c1e898ffd7232ba17aee7d625c51e51c342243fbf",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Adynomosaurus arcanus": {
+        "etymology": {
+          "text": "От латинского arcanus («тайный», «сокрытый»). Название указывает на то, как редко в Южно-Центральном Пиренейском бассейне находят элементы скелета этого и других гадрозаврид, по которым можно определить их таксономическую принадлежность.",
+          "sourceHash": "de3c51845a208bda10bd90daf3964a60ced41e4d56a516530f83fa089aec8e6e",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Коста-де-лес-Соланес (Costa de les Solanes), близ деревни Бастурс",
+            "sourceHash": "849cc84d76e88541f75123ba0b065953814d8af92b88b9391ec2144ea58045ee",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Левая лопатка.",
+            "sourceHash": "09d306a27e25698edd774855f4c315ee77d1b7ebda6b67390958f9bf03d68cf3",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Aegyptosaurus": {
+    "displayName": {
+      "text": "Египтозавр",
+      "sourceHash": "ed11f41584fb3f3ad4aa279e021775b2da56eb83edc6919e933b84616e5c23fa",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Aegyptosaurus — род завропод из группы Titanosauria, названный Штромером в 1932 году. Он жил в сеноманском веке позднего мела на территории современного Египта. Его остатки найдены в формации Бахария. Единственный вид — Aegyptosaurus baharijensis. Aegyptosaurus был четвероногим растительноядным динозавром. Длину его тела оценивают примерно в 15 м.",
+      "sourceHash": "af5209fbbbe1b21d2d64b76d1b4325a5962a35ad9ee481dd66d2349c4eca8748",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От латинского Aegyptus («Египет») и греческого sauros («ящерица»). Название означает «ящерица Египта» и указывает на то, что остатки нашли в Египте.",
+      "sourceHash": "b2f28c5f284ba2aab1a2ba332ed509a3be30e7d80969dc83f3d8adf1e49e0668",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "578c56545cd6ece6cb153b1ac637e60e5a07bc0de44f0863ce1f724945873228": {
+        "text": "Тело позвонка из средней части хвоста короткое, процельное, его высота превышает ширину. Невральная дуга и толстый рудиментарный поперечный отросток расположены только на передней половине тела позвонка. Над невральным каналом впереди невральной дуги поверхность вогнутая.",
+        "sourceHash": "578c56545cd6ece6cb153b1ac637e60e5a07bc0de44f0863ce1f724945873228",
+        "status": "machine-translated"
+      },
+      "88aea4a1a311331e0e451559a7daf316a008c9b7ad8f71e7694e971c6be0e0d2": {
+        "text": "Плечевая кость сравнительно тонкая. Её верхний конец слегка расширен медиально. Спереди дельтовидный гребень заканчивается на средней линии диафиза, а не вдоль его наружного края.",
+        "sourceHash": "88aea4a1a311331e0e451559a7daf316a008c9b7ad8f71e7694e971c6be0e0d2",
+        "status": "machine-translated"
+      },
+      "c943005568323ad5832993ed8c8c09ff31045ac233ee8c983696ff74f6288dfa": {
+        "text": "Локтевая кость сравнительно тонкая. Верхний конец без сильного утолщения или расширения, без вогнутости с медиальной стороны. Контур нижнего конца овальный, с углом на медиальной стороне.",
+        "sourceHash": "c943005568323ad5832993ed8c8c09ff31045ac233ee8c983696ff74f6288dfa",
+        "status": "machine-translated"
+      },
+      "3b88e7722095a8664f1c638422a3e3b69027cb03ef7d186ebb6da6564ebebd46": {
+        "text": "Слабо развитый IV вертел бедренной кости расположен в верхней трети её длины. Внизу рядом с латеральным мыщелком находится широкая поверхность, обращённая назад.",
+        "sourceHash": "3b88e7722095a8664f1c638422a3e3b69027cb03ef7d186ebb6da6564ebebd46",
+        "status": "machine-translated"
+      },
+      "a9fa8beb7c940ae5aca19a229132eb4f07d42a3efb20714af064b3fe84ea4585": {
+        "text": "На лопатке нет гребней. Прямой передний край стержня и выпуклый передний край расширения образуют тупой угол. Угол между осью стержня и осью, вдоль которой измеряют ширину лопатки, умеренно острый.",
+        "sourceHash": "a9fa8beb7c940ae5aca19a229132eb4f07d42a3efb20714af064b3fe84ea4585",
+        "status": "machine-translated"
+      },
+      "94bfb3ec09e7981448467549a9fc28ce1421ed10d07361cbbbda52adfb1564a1": {
+        "text": "Большеберцовая кость сравнительно тонкая. Её проксимальный конец умеренно расширен, очертания близки к полукруглым. Кнемиальный гребень (crista cnemialis), по-видимому, слабо выражен.",
+        "sourceHash": "94bfb3ec09e7981448467549a9fc28ce1421ed10d07361cbbbda52adfb1564a1",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Aegyptosaurus baharijensis": {
+        "etymology": {
+          "text": "Вид назван по египетской формации Бахария, в отложениях которой нашли типовой экземпляр.",
+          "sourceHash": "3b0aa621beb3d3ab70375f32bc7e24ba713af69c003c1c725c210aab68e79f5d",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Гебель-эль-Дист (Gebel el Dist)",
+            "sourceHash": "8e4312efb7838da1d3f21a12033f31137c8a0a8fa5e0f038a7fdb69fa7a4e673",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "В серой гипсоносной глине вместе найдены остатки одной особи. Сохранились тела трёх позвонков (одного спинного и двух хвостовых), левая лопатка, плечевая кость, две локтевые, две лучевые и две бедренные кости, а также левая большеберцовая кость.",
+            "sourceHash": "211a82c7dded2037f8a414ff9c249a93629623881f8ae29fd6c8f5f6377c69af",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Aeolosaurus": {
+    "displayName": {
+      "text": "Эолозавр",
+      "sourceHash": "f71128d404c1cc7afd943f3915a0f3b783cc14f201cf393cf1763cfd775e34e1",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Aeolosaurus — род завропод трибы Aeolosaurini, названный Пауэллом в 1987 году. Он жил с кампанского по маастрихтский век позднего мела на территории современной Аргентины. Его остатки найдены в формациях Ангостура-Колорада и Лаго-Колуэ-Уапи. Род включает 2 вида, типовой вид — Aeolosaurus rionegrinus. Aeolosaurus был четвероногим растительноядным динозавром. Оценочная длина тела составляет от 14 до 18,1 м.",
+      "sourceHash": "189684d1273619417e0a3a97bdf124bba2564bfcb95ce8ae9071f52447aed101",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "Название образовано от имени Эола, греческого бога ветров, и греческого слова sauros («ящерица»). Означает «ящерица Эола».",
+      "sourceHash": "d3c1d44e1f339e9fe9ef2c79bc69335f2697ea0b14f75d9085fe57f27dd5f4ea",
+      "status": "machine-translated"
+    },
+    "species": {
+      "Aeolosaurus rionegrinus": {
+        "etymology": {
+          "text": "Вид назван по аргентинской провинции Рио-Негро, где нашли голотип.",
+          "sourceHash": "ac1cee9658858ad0eae3c99b5d031f6d01c9aa42237706d2f52c69e1bdbfd68a",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Каса-де-Пьедра, эстансия Макинчао (Casa de Piedra, Estancia Maquinchao)",
+            "sourceHash": "c2014df7ba113990d26e3055d48789a0c407eb92b82770633c33b37f6891c003",
+            "status": "machine-translated"
+          }
+        }
+      },
+      "Aeolosaurus colhuehuapensis": {
+        "etymology": {
+          "text": "Название указывает на озеро Колуэ-Уапи (Lago Colhué Huapi) на юге центральной части провинции Чубут, где нашли этот экземпляр.",
+          "sourceHash": "e940e421298405732a266eb1f3ee3bd271a3fc0e1751c846878bf7770db0951b",
+          "status": "machine-translated"
+        },
+        "diagnostic_features": {
+          "120042fdd20f25f00bb487257be7327652885a869ce7ad8f43b18dd08ed70e5f": {
+            "text": "У самых передних хвостовых позвонков между поперечным отростком и основанием остистого отростка расположена глубокая, хорошо выраженная ямка.",
+            "sourceHash": "120042fdd20f25f00bb487257be7327652885a869ce7ad8f43b18dd08ed70e5f",
+            "status": "machine-translated"
+          },
+          "a32fb13bc3b199a7e83eeb4c91e9b975616964ee028701aef961cdbe5eaadf21": {
+            "text": "Тонкая инфраспинопрезигапофизарная пластинка соединяет основание преспинальной пластинки с нижним краем суставной фасетки презигапофиза. В результате по обе стороны от преспинальной пластинки образуется по ямке.",
+            "sourceHash": "a32fb13bc3b199a7e83eeb4c91e9b975616964ee028701aef961cdbe5eaadf21",
+            "status": "machine-translated"
+          },
+          "bfa9cad4c73210c10b957877a057ee5206a5570c071b46979319f559358d31a3": {
+            "text": "По всей длине хвостового отдела позвоночника задний суставной мыщелок занимает центральное положение (у A. rionegrinus он смещён дорсально).",
+            "sourceHash": "bfa9cad4c73210c10b957877a057ee5206a5570c071b46979319f559358d31a3",
+            "status": "machine-translated"
+          },
+          "5caa736833c0468f7fca3441f0cb44287c2e82edfc4732f34313e219a102f105": {
+            "text": "Презигапофизы позвонков средней части хвоста несколько короче, чем у A. rionegrinus.",
+            "sourceHash": "5caa736833c0468f7fca3441f0cb44287c2e82edfc4732f34313e219a102f105",
+            "status": "machine-translated"
+          },
+          "f51d1a01417132cf324cf18fac6d57d33d9cb0846a0d9cde2b8640629c5b7217": {
+            "text": "Постзигапофизы направлены латеровентрально и расположены под бо́льшим углом к сагиттальной плоскости (у A. rionegrinus они почти параллельны ей).",
+            "sourceHash": "f51d1a01417132cf324cf18fac6d57d33d9cb0846a0d9cde2b8640629c5b7217",
+            "status": "machine-translated"
+          }
+        },
+        "location": {
+          "locality": {
+            "text": "Остров, выступивший из воды в юго-восточной части озера Колуэ-Уапи (Lago Colhué Huapi)",
+            "sourceHash": "7745b094438c40fd72a729be397cced3fcd83693451ffed17f5621a2a440c64a",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Часть хвостового отдела позвоночника, включающая 21 хвостовой позвонок и семь гемальных дуг в естественном сочленении.",
+            "sourceHash": "5f6d7474e1ea14e2b909db331955a7a4629c1ce0174417f00fe924dd726b9bf4",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Aepisaurus": {
+    "displayName": {
+      "text": "Эпизавр",
+      "sourceHash": "549745663908373c762424df141339d640d970bc93b4b5f6fe04616b86e10063",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Aepisaurus («высокая ящерица») — род завропод, названный Жерве в 1852 году. Он жил в альбском веке раннего мела на территории современной Франции. Единственный вид — Aepisaurus elephantinus. Род описан по плечевой кости из зелёных песчаников горы Мон-Ванту в департаменте Воклюз. Кость нашли близ деревни Бедуэн. Aepisaurus был четвероногим растительноядным динозавром.",
+      "sourceHash": "5f771b24fb32f998ccdea49bf76205ac1b3ed7368f4c579f89d061aa3f3fbb68",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От греческих aipeinos («высокий», «возвышенный») и sauros («ящерица»). Название означает «высокая ящерица».",
+      "sourceHash": "7f1de6d31211e6e88261deaedfdac2925e4a58939ce108f791a8fcef8cc963d3",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "e7bc8a1a20b0154e43e9dbaef3907ec70caeabb51b8dea688cab64440bf8dd24": {
+        "text": "Плечевая кость рептилии по размерам приближается к плечевой кости слона. По данным Open Paleo, общая длина составляет 0,090 м, ширина на уровне бугров — 0,33 м, в середине — 0,15 м, на уровне мыщелков — 0,25 м.",
+        "sourceHash": "e7bc8a1a20b0154e43e9dbaef3907ec70caeabb51b8dea688cab64440bf8dd24",
+        "status": "machine-translated"
+      },
+      "a882aa4a46c5474927585c8de1fa579774396556ae867512169abcd7c84f7e6c": {
+        "text": "Форма и строение плечевой кости указывают на гигантскую рептилию, сходную с варанами и игуанами, но отличную от ящеров, описанных Мантеллом из вельдских отложений.",
+        "sourceHash": "a882aa4a46c5474927585c8de1fa579774396556ae867512169abcd7c84f7e6c",
+        "status": "machine-translated"
+      },
+      "8eec0d9e90a84c34f50f5d0355444699fa6ef26190879d2add4976654ba0d6ea": {
+        "text": "По форме плечевая кость ближе к плечевым костям игуан и варанов, чем к плечевым костям представителей любой другой известной группы, хотя есть некоторые отличия от обеих групп.",
+        "sourceHash": "8eec0d9e90a84c34f50f5d0355444699fa6ef26190879d2add4976654ba0d6ea",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Aepisaurus elephantinus": {
+        "etymology": {
+          "text": "От латинского elephantinus («слоноподобный»). Вероятно, название указывает на крупные размеры плечевой кости, по которой описан род.",
+          "sourceHash": "896ff5135bfbb34d8db4f2a4100750bf5623a276d7b752d654700bc8231b57f1",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Близ Бедуэна (Bédoin), гора Мон-Ванту",
+            "sourceHash": "1d68134bffd5ed601ed13b9cb51ec23e5a7f55da5c40646aa43df65fc88886c5",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Плечевая кость из зелёных песчаников горы Мон-Ванту в департаменте Воклюз, найденная близ деревни Бедуэн.",
+            "sourceHash": "b875c6266e9194efecd8d223dfb36945cfe755e01a65e5a4015ec05228ff09cb",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Aepyornithomimus": {
+    "displayName": {
+      "text": "Эпиорнитомим",
+      "sourceHash": "03e71ca4bc40ba82d0fe8a23895471b8e7ab83cf5ba0a173beeacb98b34d3e8b",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Aepyornithomimus («подражатель эпиорниса») — род теропод семейства Ornithomimidae, названный Чинзоригом и коллегами в 2017 году. Он жил в кампанском веке позднего мела на территории современной Монголии. Его остатки найдены в формации Джадохта (Djadokhta). Единственный вид — Aepyornithomimus tugrikinensis. Род описан по левой стопе в естественном сочленении с таранной костью, целой пяточной костью и III дистальной костью предплюсны. Aepyornithomimus был двуногим растительноядным динозавром. Длину его тела оценивают примерно в 3 м.",
+      "sourceHash": "5ccfa71bd7086655f32ec36a4c9ec23ac526b13554ddf880a54a382f1b79e2f6",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "По версии Open Paleo, название образовано от родового имени вымершей птицы эпиорниса (Aepyornis) и греческого mimos («подражатель»). Означает «подражатель эпиорниса».",
+      "sourceHash": "c8ab983aa77310a7ea73943a0fa1083e3bb0c3ab8439c859a11f903c2a477af8",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "cf9e61e78c05c2a186728d1ed8c38de516d5a4e48a4a6c21c419302c8c244002": {
+        "text": "На заднем крае III дистальной кости предплюсны две неодинаково выраженные выемки. Медиальная выемка глубже латеральной.",
+        "sourceHash": "cf9e61e78c05c2a186728d1ed8c38de516d5a4e48a4a6c21c419302c8c244002",
+        "status": "machine-translated"
+      },
+      "95697c6c1977dbfe66a181c40660c63c9763a406d305120599ff1b6fb6163600": {
+        "text": "При взгляде с дорсальной стороны массивная дистальная суставная головка II плюсневой кости почти равна по ширине дистальному суставному концу III плюсневой кости.",
+        "sourceHash": "95697c6c1977dbfe66a181c40660c63c9763a406d305120599ff1b6fb6163600",
+        "status": "machine-translated"
+      },
+      "0a2372c0290cabe2d9a36b6512a00eb39f557396fc40d5a5a9019ecb51f2631d": {
+        "text": "Необычно изогнутая линия контакта проксимальных концов II и IV плюсневых костей (у всех остальных орнитомимозавров она прямая).",
+        "sourceHash": "0a2372c0290cabe2d9a36b6512a00eb39f557396fc40d5a5a9019ecb51f2631d",
+        "status": "machine-translated"
+      },
+      "c83564948a5655c2ffc3d8ef5499cc41bda3b1fd721903c411939479ebfe7716": {
+        "text": "IV палец удлинён по сравнению с IV пальцем эволюционно продвинутых орнитомимозавров. Каждая следующая фаланга узкая в медиолатеральном направлении.",
+        "sourceHash": "c83564948a5655c2ffc3d8ef5499cc41bda3b1fd721903c411939479ebfe7716",
+        "status": "machine-translated"
+      },
+      "d74671a730b436c62cac6b7bd175e9379228877a2a7fa3399c0e8c3550e69147": {
+        "text": "Медиальный мыщелок фаланги IV-1 наклонён латерально примерно на 35°, сильнее, чем у любого другого известного орнитомимозавра.",
+        "sourceHash": "d74671a730b436c62cac6b7bd175e9379228877a2a7fa3399c0e8c3550e69147",
+        "status": "machine-translated"
+      },
+      "a9fdb04f242ab66ec8b05b228402d4a853e5f3b8b3c45040f583b7253790ac63": {
+        "text": "Проксимовентральный гребень фаланги II-1 образует плавный закруглённый изгиб (у других орнитомимозавров он прямой).",
+        "sourceHash": "a9fdb04f242ab66ec8b05b228402d4a853e5f3b8b3c45040f583b7253790ac63",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Aepyornithomimus tugrikinensis": {
+        "etymology": {
+          "text": "Вид назван по местонахождению Тугрикийн-Ширэ (Tögrögin Shiree) в формации Джадохта в Монголии, где нашли голотип.",
+          "sourceHash": "c61f5b993d240bd7bda167db239c50160361d655a89821b63d8710a1a418a4f2",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Центральный сайр (Central Sayr)",
+            "sourceHash": "16f4bbc03b15db2e1708ebd786d2f2068920b7a08013dac913de1c494eb0204f",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Левая стопа в естественном сочленении с таранной костью (восходящий отросток отсутствует), целой пяточной костью и III дистальной костью предплюсны.",
+            "sourceHash": "912f5e48268034157fc38f5ce28f0bbb21098375dff0a7699ada0fb4783315b3",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Aerosteon": {
+    "displayName": {
+      "text": "Аэростеон",
+      "sourceHash": "bb9f867a58e5312baed7e8f53bc53efaf9580274f3fffa3786fc958ae361bfba",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Aerosteon — род теропод семейства Megaraptoridae, названный Серено и коллегами в 2008 году. По данным Open Paleo, он жил в кампанском веке позднего мела на территории современной Аргентины, а его остатки происходят из формации Анаклето. Единственный вид — Aerosteon riocoloradensis. Aerosteon был двуногим хищником. Оценочная длина тела составляет от 6 до 10 м.",
+      "sourceHash": "246d6c5772f9c92624c5d5fc8535c1794ca4636bfb9795ada7270473c86bc2e1",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От греческих aer («воздух») и osteon («кость»). Название указывает на заполненные воздухом кости.",
+      "sourceHash": "d7553b02ea5709463a8172cf03c9f3a2175761c143c1f259c1c12c7debe50217",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "46c39d310b631ce3006bd4af0ef4602124d9314e647743f20010378fe5008bbf": {
+        "text": "У предлобной кости вдоль края глазницы проходит очень короткий вентральный отросток.",
+        "sourceHash": "46c39d310b631ce3006bd4af0ef4602124d9314e647743f20010378fe5008bbf",
+        "status": "machine-translated"
+      },
+      "aec065cf6850c5a089c56e3c6b5b852d695b2de34079efe63e094a779e2751b9": {
+        "text": "Увеличенное отверстие квадратной кости целиком расположено в её стержне. Квадратно-скуловая кость не участвует в образовании его краёв.",
+        "sourceHash": "aec065cf6850c5a089c56e3c6b5b852d695b2de34079efe63e094a779e2751b9",
+        "status": "machine-translated"
+      },
+      "5944a9b189f6fe847ede9c1453ccf3fd6774d99c886d9149f214f5e9ee1f580b": {
+        "text": "Крупный барабанный дивертикул (воздухоносная полость) глубоко проникает в стержень квадратной кости над суставным мыщелком.",
+        "sourceHash": "5944a9b189f6fe847ede9c1453ccf3fd6774d99c886d9149f214f5e9ee1f580b",
+        "status": "machine-translated"
+      },
+      "f24bdb12100e0d58f6bfd9c7dfe10e6eca25a0ed86148a147893b249edf71e46": {
+        "text": "Срединная воздухоносная полость вилочки открывается на её задней поверхности щелевидным пневматическим отверстием.",
+        "sourceHash": "f24bdb12100e0d58f6bfd9c7dfe10e6eca25a0ed86148a147893b249edf71e46",
+        "status": "machine-translated"
+      },
+      "6581d80d78ce7a89aaf1f68c16e409765d0831405462b2e3b7d86174b4f80423": {
+        "text": "Медиальные элементы гастралий срослись по средней линии, где имеются передний и задний выступы.",
+        "sourceHash": "6581d80d78ce7a89aaf1f68c16e409765d0831405462b2e3b7d86174b4f80423",
+        "status": "machine-translated"
+      },
+      "76202b1e83f7467851b0a4f305372957f75d78fdfa0aaf416e7957661dc44dbd": {
+        "text": "В поперечном отростке последнего спинного позвонка проходит пневматический канал. Остистый отросток наклонён вперёд и вверх.",
+        "sourceHash": "76202b1e83f7467851b0a4f305372957f75d78fdfa0aaf416e7957661dc44dbd",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Aerosteon riocoloradensis": {
+        "etymology": {
+          "text": "Название указывает на то, что остатки нашли примерно в 1 км к северу от реки Рио-Колорадо в аргентинской провинции Мендоса.",
+          "sourceHash": "02357e9cb552f49ef9ab541e304b20a407a599d2c43e8a348df7517b8b5826e2",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Каньядон-Амарильо (Cañadon Amarillo)",
+            "sourceHash": "137632233a818abc8ad019d960763c5038edf4879a969a31e039b002fd2164c6",
+            "status": "machine-translated"
+          },
+          "notes": {
+            "text": "Серено и коллеги (2008) указывают формацию Анаклето. По данным Порфири и коллег (2018), остатки происходят «либо из формации Плоттьер, охватывающей верхнюю часть коньякского и самые низы сантонского яруса… либо из нижнекампанской формации Анаклето». Ибирику и коллеги (2025) считают стратиграфическое положение находки неопределённым.",
+            "sourceHash": "1557bf8a44fe4ad81500b44c4f650224b3a66c5bb8c53d04e5fdb4b1ccf7043d",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Разрозненные кости, найденные на площади 11 м². Среди находок одна коронка зуба верхнечелюстной или зубной кости, элементы черепа, часть позвоночника, шейные и спинные рёбра, гастралии, вилочка, левый скапулокоракоид, левая подвздошная кость, правая и левая лобковые кости.",
+            "sourceHash": "dcf81208635b4291fd1642cfea8cab87315df53a872dd87ed634372d184a0f1e",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Afromimus": {
+    "displayName": {
+      "text": "Афромим",
+      "sourceHash": "b9a6f11c49119ebf51f69c43e47bf2132ec91fc1b7426eec2fdd8accf341a105",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Afromimus («подражатель Африки») — род теропод из группы Ceratosauria, названный Серено в 2017 году. Точное положение рода внутри Ceratosauria не установлено. Он жил в альбском веке раннего мела на территории современного Нигера. Его остатки найдены в формации Эльраз (Elrhaz). Единственный вид — Afromimus tenerensis. В Open Paleo Afromimus описан как двуногий растительноядный динозавр. Длину его тела оценивают примерно в 4,14 м. Некоторые вопросы классификации рода остаются спорными.",
+      "sourceHash": "e4d896deaa6c27454e495ea3ace9afc23e1f910319a03676f957fa34781287b0",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "Первоначально Afromimus описали как базального орнитомимозавра (Sereno, 2017), но последующие анализы отвергли такое положение и отнесли его к цератозаврам. Черрони и коллеги (2019) отнесли его к Abelisauroidea, возможно, к семейству Noasauridae. Признаки, которые первоначально сочли характерными для орнитомимозавров, они истолковали как признаки цератозавров. По результатам анализа Хендрикса и коллег (2024), Afromimus входит в семейство Berthasauridae, сестринскую группу Abelisauroidea. Фрагментарность материала не позволяет уверенно отнести род к какой-либо из подгрупп Abelisauroidea, поэтому в Open Paleo его положение указано лишь до уровня Ceratosauria.",
+        "sourceHash": "13f37af5a4f83fb7b63cbb136702c1bf71f8a56e790333332a06ab9eeb17b511",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "Название образовано от слова Africa («Африка») и греческого mimos («подражатель»). Означает «подражатель Африки».",
+      "sourceHash": "a6977daaf28064579c5c3161fd79d7c3e130cf233ba91e3d101b7812b20dd44d",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "15c03f847fceaa98c387ff4a488ed1ac2e892edcf9d5108a7f2f7e2ab7d52cfa": {
+        "text": "На заднелатеральной стороне проксимальной части диафиза большеберцовой кости дистальнее латерального мыщелка виден крупный эллиптический след прикрепления.",
+        "sourceHash": "15c03f847fceaa98c387ff4a488ed1ac2e892edcf9d5108a7f2f7e2ab7d52cfa",
+        "status": "machine-translated"
+      },
+      "a46f99bb89b900664374e69d3ca0138271d9941e2fc4356381cf0a78656bc9f7": {
+        "text": "На малоберцовой кости позади большеберцового гребня расположена шероховатая поверхность прикрепления.",
+        "sourceHash": "a46f99bb89b900664374e69d3ca0138271d9941e2fc4356381cf0a78656bc9f7",
+        "status": "machine-translated"
+      },
+      "efc13226aefcbfb81afe9e36246509b38ac83d5d154314a6b576d1a6016c2505": {
+        "text": "На переднемедиальной стороне диафиза малоберцовой кости вентральнее переднего вертела проходит желоб.",
+        "sourceHash": "efc13226aefcbfb81afe9e36246509b38ac83d5d154314a6b576d1a6016c2505",
+        "status": "machine-translated"
+      },
+      "16780fa36213e9c4da1448e1e504462e52e091a9e075171c6035ab920c5d5e14": {
+        "text": "У позвонков средней части хвоста несуставные поверхности пре- и постзигапофизов шероховатые, а суставные фасетки зигапофизов приподняты.",
+        "sourceHash": "16780fa36213e9c4da1448e1e504462e52e091a9e075171c6035ab920c5d5e14",
+        "status": "machine-translated"
+      },
+      "33e5840e64814f11052a0b984632b2d28ebf417fdb8c5932b36ca9eb692e87c9": {
+        "text": "У передних шевронов ножки срослись. Их переднезадняя длина составляет менее половины поперечной ширины.",
+        "sourceHash": "33e5840e64814f11052a0b984632b2d28ebf417fdb8c5932b36ca9eb692e87c9",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Afromimus tenerensis": {
+        "etymology": {
+          "text": "От французского Ténéré (название пустыни Тенере) и латинского суффикса -ensis («из»). Название означает «из пустыни Тенере».",
+          "sourceHash": "a27bbf4350c7ba0dffbb4d2a00c7361fa921674487f839ea6b88ea82a585d89b",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Гадуфауа (Gadoufaoua)",
+            "sourceHash": "036cb25a97c4fa2c10d77d01526cfedb39abb5e8c88b36eee10f2574a47de0f9",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Фрагмент спинного ребра, семь неполных позвонков из средней и дистальной частей хвоста, два неполных шеврона, бо́льшая часть правой большеберцовой и правой малоберцовой костей, сросшиеся проксимальные кости предплюсны и три неполные фаланги пальцев стопы, включая когтевую.",
+            "sourceHash": "bc32ff69d0bfe4fbf1a29e21f18aab1183d2983645bb40117329ecf0984ae597",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Afrovenator": {
+    "displayName": {
+      "text": "Афровенатор",
+      "sourceHash": "d577b42bc19baa79439cafc18559ec848a11f79cbe4fbf98700790e5f84fb094",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Afrovenator («африканский охотник») — род теропод подсемейства Afrovenatorinae, названный Серено и коллегами в 1994 году. Он жил с батского века средней юры по оксфордский век поздней юры на территории современного Нигера. Его остатки найдены в формации Тиурарен (Tiourarén). Единственный вид — Afrovenator abakensis. Род описан по сравнительно полному скелету, включающему череп, позвонки, переднюю конечность, тазовый пояс и заднюю конечность. Прежде типовой экземпляр числился в каталоге Чикагского университета под номером UC OBA 1. Afrovenator был двуногим хищником. Длину его тела оценивают примерно в 9 м.",
+      "sourceHash": "818d864f2ee7f61c000aaaacaf3171ad0e345ced51e4dfecf7688ca93272af3e",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От латинских Afro («Африка») и venator («охотник»). Название означает «африканский охотник».",
+      "sourceHash": "bdc61a233a4c81f5506a4413bba3fb636a2b84f64eecd2a84016c12a03d2127e",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "6895f30c79a3e0ccbef5deaff2aba359f00c04d6ee1695e4942150a3a1602a0a": {
+        "text": "На верхнечелюстной кости передний край предглазничной ямки имеет форму лопасти.",
+        "sourceHash": "6895f30c79a3e0ccbef5deaff2aba359f00c04d6ee1695e4942150a3a1602a0a",
+        "status": "machine-translated"
+      },
+      "c14c7f532d8f1f8d581557c573df2061c6bbcd9baa9ef2d7ae7e220558064964": {
+        "text": "Остистый отросток третьего шейного позвонка низкий, прямоугольный.",
+        "sourceHash": "c14c7f532d8f1f8d581557c573df2061c6bbcd9baa9ef2d7ae7e220558064964",
+        "status": "machine-translated"
+      },
+      "78882262ac711b482cf7577c269142d387c1a263aa7829732bf5da11024cad21": {
+        "text": "Полулунная кость запястья сильно уплощена.",
+        "sourceHash": "78882262ac711b482cf7577c269142d387c1a263aa7829732bf5da11024cad21",
+        "status": "machine-translated"
+      },
+      "ca4139ec13f98493ea0773fcab8856f6f97a1e87a8c0eebcd262324292b9e39b": {
+        "text": "На I пястной кости имеется широкий выступ для сочленения со II пястной костью.",
+        "sourceHash": "ca4139ec13f98493ea0773fcab8856f6f97a1e87a8c0eebcd262324292b9e39b",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Afrovenator abakensis": {
+        "etymology": {
+          "text": "От слова Abaka из туарегского названия местности Ин-Абака (In Abaka), где нашли голотип, и латинского суффикса -ensis, указывающего на происхождение из определённого места.",
+          "sourceHash": "3baed92e156aed3577cde7b3b1c8bb4f6d26df937bc736a0c8812d727d2df4b2",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Ин-Абака (In Abaka)",
+            "sourceHash": "7118b823002a38b3e524ab16a07c2d9227ca5a3853d6aa4f401d3e4cc8795145",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Сравнительно полный скелет, включающий череп, позвонки, переднюю конечность, тазовый пояс и заднюю конечность.",
+            "sourceHash": "00c0f46c46778bf414bb88b4af288112f391692f753be3e22e5eb1df71e1e38a",
+            "status": "machine-translated"
+          },
+          "former_ids": {
+            "[\"UC OBA 1\",\"MNBH TIG1\"]": {
+              "notes": {
+                "text": "В первоописании сказано, что голотип «временно внесён в каталог Чикагского университета под номером UC OBA 1». Каррано и коллеги (2012) приводят обозначение «MNN TIG1 (= UC OBA 1)». MNN — прежний код учреждения, ныне обозначаемого как MNBH.",
+                "sourceHash": "a639671dd3ab8e3ebc6b42762f41509f0cf91c5f58be07027ec000a7c22683f1",
+                "status": "machine-translated"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "Agathaumas": {
+    "displayName": {
+      "text": "Агатавм",
+      "sourceHash": "db41558168c8db257f58922e8ddec0e49ef155ad71a0be6fedba7f9620ca4a05",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Agathaumas («великое чудо») — род цератопсов семейства Ceratopsidae, названный Коупом в 1872 году. Положение рода внутри семейства не установлено. Сейчас его название считают сомнительным (nomen dubium). Agathaumas жил в маастрихтском веке позднего мела на территории современных США. Его остатки найдены в формации Ланс. Единственный вид — Agathaumas sylvestris. Род описан по шестнадцати позвонкам, обеим подвздошным и другим костям таза, костям конечностей, рёбрам и другим остаткам, которые не удалось определить. Agathaumas был четвероногим растительноядным динозавром.",
+      "sourceHash": "02a44d2a916599c00bce701dca178e02cc6ae3559e47964f732d9c79187352fa",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От древнегреческих αγαν (agan, «много») и θαυμα (thauma, «чудо»). Коуп дал роду название, означающее «великое чудо», из-за крупных размеров типового материала.",
+      "sourceHash": "b9ab3c8860cef22693ff8228cfb627820ea167f7ee40ff083abd1550c2d871cf",
+      "status": "machine-translated"
+    },
+    "species": {
+      "Agathaumas sylvestris": {
+        "etymology": {
+          "text": "От латинского sylvestris («лесной», «дикий»). Коуп (1872) вложил в видовое название из двух слов смысл «удивительный обитатель леса». Он имел в виду огромные размеры животного и лесную среду его обитания, о которой свидетельствуют ископаемые остатки растений из тех же слоёв.",
+          "sourceHash": "6e5db8c0d248d16f14acfd5a75f07dc69d11d325e05b72c5f9d90137afd54227",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Станция Блэк-Бьютс (Black Buttes Station), близ угольных шахт Холлвилла (Hallville Coal Mines)",
+            "sourceHash": "74405825b765f4747a44d8128ff296a787c4c6e2c8aa0a2fde78c1f1780a0dc9",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Шестнадцать позвонков (включая крестец, спинные и хвостовые позвонки), обе подвздошные и другие кости таза (с одной стороны они почти полностью сохранились), кости конечностей, рёбра и другие остатки, которые не удалось определить.",
+            "sourceHash": "3300bc8e397ae730e24d948842df6eb4326a91723bdbeb3f5382d281288f9520",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Agilisaurus": {
+    "displayName": {
+      "text": "Агилизавр",
+      "sourceHash": "b1f313d23b36d26e7cddf75ebd065bce6d1531519d1e1826d87661c996ac663a",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Agilisaurus («проворная ящерица») — род динозавров из группы Neornithischia. По данным Open Paleo, название роду дал Пэн в 1992 году. Agilisaurus жил с байосского века средней юры по оксфордский век поздней юры на территории современного Китая. Его остатки найдены в формации Шасимяо. Единственный вид — Agilisaurus louderbacki. Род описан по почти полному скелету, у которого отсутствуют лишь части левой передней и левой задней конечностей. Agilisaurus был двуногим растительноядным динозавром. Оценочная длина тела составляет от 1,2 до 1,7 м.",
+      "sourceHash": "32bb3581691e29b14fcc61056b3bc13e528bb9e7ac725b7ea8480c5e81a78b1d",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От латинского agilis («проворный») и греческого sauros («ящерица»). Название означает «проворная ящерица».",
+      "sourceHash": "cba2dfb5eee1be290992d876401822449af9fdb5591bac0b72ed6ba4d656623c",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "219705086d568feaad5392afe4925ce2ebf2c84832afff94b14b361890ba34cb": {
+        "text": "В средней части теменная кость сильно сужена.",
+        "sourceHash": "219705086d568feaad5392afe4925ce2ebf2c84832afff94b14b361890ba34cb",
+        "status": "machine-translated"
+      },
+      "d368714a07e3179d398c52aaa3129554a77cb42b0c234adeb1b06a5c6d519a46": {
+        "text": "Носовая кость длинная, с продольным углублением вдоль срединного шва.",
+        "sourceHash": "d368714a07e3179d398c52aaa3129554a77cb42b0c234adeb1b06a5c6d519a46",
+        "status": "machine-translated"
+      },
+      "1f05bc6f62cf94fd106b2b1198da4643c99ec973daa9fba57623153e6cf24e6f": {
+        "text": "Задний отросток предчелюстной кости не соприкасается со слёзной костью.",
+        "sourceHash": "1f05bc6f62cf94fd106b2b1198da4643c99ec973daa9fba57623153e6cf24e6f",
+        "status": "machine-translated"
+      },
+      "cf24bf5b45b8cfcd8c8a11a64a2aab512b3a8aa71cea494f340697353030f590": {
+        "text": "Хорошо развитая пальпебральная кость задним концом упирается в латеральную поверхность заглазничной кости и разделяет глазницу на верхнее и нижнее отверстия.",
+        "sourceHash": "cf24bf5b45b8cfcd8c8a11a64a2aab512b3a8aa71cea494f340697353030f590",
+        "status": "machine-translated"
+      },
+      "d8827163b7a3f520a5744dc089f17c4f36ce6872c570a2eda2fa30121577aba3": {
+        "text": "На латеральной поверхности диафиза бедренной кости дистальнее четвёртого вертела имеется эллиптическое отверстие.",
+        "sourceHash": "d8827163b7a3f520a5744dc089f17c4f36ce6872c570a2eda2fa30121577aba3",
+        "status": "machine-translated"
+      },
+      "ee73538c9b183247bbd08dc5930cfdf021b3f750f40f92b48becb0f44d84a8d3": {
+        "text": "Запирательный отросток седалищной кости расположен в проксимальной трети её стержня.",
+        "sourceHash": "ee73538c9b183247bbd08dc5930cfdf021b3f750f40f92b48becb0f44d84a8d3",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Agilisaurus louderbacki": {
+        "etymology": {
+          "text": "Вид назван в память об американском геологе докторе Джордже Д. Лаудербэке (George D. Louderback), который в 1915 году первым из учёных обнаружил ископаемые остатки динозавров в Сычуаньской котловине.",
+          "sourceHash": "0f34e6744b7f174b8c59cbbcd5439c9244f23d434f32953f036f062adf473d42",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Дашаньпу (Dashanpu)",
+            "sourceHash": "9ab384d705fa3218a8eb6270f426d556353f6fc88c29837c282302af78b48d85",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Почти полный скелет, у которого отсутствуют лишь части левой передней и левой задней конечностей.",
+            "sourceHash": "6541fcd2c0c28549a9e45c62f89537d85fd2303aa504d05593623f851c493268",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Agrosaurus": {
+    "displayName": {
+      "text": "Агрозавр",
+      "sourceHash": "037827c40c51cea5d04aea093b1d0042fda38462dfd43668c619544f5798cb0d",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Agrosaurus («полевая ящерица») — род завроподоморф с неясным систематическим положением, названный Сили в 1891 году. Сейчас его название считают сомнительным (nomen dubium). Agrosaurus жил в рэтском веке позднего триаса на территории современной Великобритании. Единственный вид — Agrosaurus macgillivrayi. Род описан по целой левой большеберцовой кости, проксимальному концу правой большеберцовой кости, фрагменту малоберцовой кости и двум сжатым с боков когтевым фалангам во вмещающей породе. Agrosaurus был двуногим растительноядным динозавром. Длину его тела оценивают примерно в 3 м.",
+      "sourceHash": "86189fa51287783ee15ac520ab236dd35265503bfbd52c0285e01264a89a5b2b",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От греческих agros («поле») и sauros («ящерица»). Название означает «полевая ящерица».",
+      "sourceHash": "6b39ac0797262135e6d99688e2c20103447bbe8a3bccb438e89ac9bcde537489",
+      "status": "machine-translated"
+    },
+    "species": {
+      "Agrosaurus macgillivrayi": {
+        "etymology": {
+          "text": "Вид назван в честь Джона Макгилливрея (John MacGillivray), шотландского натуралиста с корабля HMS Fly. По версии Open Paleo, он собрал материал, отнесённый к этому виду.",
+          "sourceHash": "f4820b9ff571891c8fd0fa2ca1f171d88b025a6fb71c2e7bc3f64e5a7f4fb2a2",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Дердем-Даун (Durdham Down), Клифтон, Бристоль",
+            "sourceHash": "ee6cb5a8176d7536d1cc8c9a8553489e6ff802311fa1c328f8f78bc355526da0",
+            "status": "machine-translated"
+          },
+          "notes": {
+            "text": "Из двух опубликованных версий о месте находки здесь приведена более поздняя. В первоописании указано другое место. По словам Гальтона (2007), материал давно связывали с выходящим поблизости на поверхность магнезиальным конгломератом (Magnesian Conglomerate), хотя происхождение находки из этих отложений не доказано. Вейзхампел и коллеги (2004) не называют стратиграфическое подразделение, а в качестве места находки указывают лишь Эйвон (Avon).",
+            "sourceHash": "37c6b95e9103e6fffdf7664f1e6aa5c2189bec17be752689a3042e466df7b593",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Целая левая большеберцовая кость, проксимальный конец правой большеберцовой кости, фрагмент малоберцовой кости и две сжатые с боков когтевые фаланги во вмещающей породе.",
+            "sourceHash": "0dad461b8533a17fb5a6bd1eebeadaa26dcfb956202fac6fb44d702f796e0b42",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Agujaceratops": {
+    "displayName": {
+      "text": "Агухацератопс",
+      "sourceHash": "d253af2fa842ff461443f193a5583e2c18523d8dbc60a0c7251f1e8901dc0bd4",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Agujaceratops («рогатая морда из Агухи») — род цератопсов подсемейства Chasmosaurinae, названный Лукасом и коллегами в 2006 году. Он жил в кампанском веке позднего мела на территории современных США. Его остатки найдены в формации Агуха (Aguja). Род включает 2 вида. Типовой вид Agujaceratops mariscalensis первоначально получил название Chasmosaurus mariscalensis. Леман и коллеги заново описали его в 2016 году. Agujaceratops был четвероногим растительноядным динозавром. Длину его тела оценивают примерно в 4,3 м.",
+      "sourceHash": "c4e6ebec091a7fe50b039d36adb4f407dac26f49d8f551dfee031de1c56807dc",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "Название образовано от названия формации Агуха (Aguja), где нашли остатки, и греческих слов keras («рог») и ops («лицо»). Означает «рогатая морда из Агухи».",
+      "sourceHash": "510f123382497d31a6028bd9e165e79f0d79af63a116ab5ded1b54d55d78497b",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "6906bed683d5be7f2d7ffe2dc82bd96f7877123a1f8bab42826b5867c1b8cc37": {
+        "text": "Переднемедиальные отростки носовых костей вклиниваются между предчелюстными костями и тянутся вперёд вдоль перемычки между наружными носовыми отверстиями.",
+        "sourceHash": "6906bed683d5be7f2d7ffe2dc82bd96f7877123a1f8bab42826b5867c1b8cc37",
+        "status": "machine-translated"
+      },
+      "483d31c8c0c65e4d319a0713dfe001e0e7565e59617d17bd5b5a3a1749d9c9bd": {
+        "text": "Септальный выступ предчелюстных костей тянется вдоль всего заднего края носовой распорки.",
+        "sourceHash": "483d31c8c0c65e4d319a0713dfe001e0e7565e59617d17bd5b5a3a1749d9c9bd",
+        "status": "machine-translated"
+      },
+      "d6e2409a7d1c0e80e6cf47b3038bfd6e03f1152a363e46d4199f32eca4acd3d6": {
+        "text": "Имеется дополнительное предглазничное окно.",
+        "sourceHash": "d6e2409a7d1c0e80e6cf47b3038bfd6e03f1152a363e46d4199f32eca4acd3d6",
+        "status": "machine-translated"
+      },
+      "b2be3f4ac7ce1fbe3d1a3b23c5cab569444fb610c573ae6ed8eb78de6ae065ca": {
+        "text": "Костные стержни заглазничных рогов изогнуты назад.",
+        "sourceHash": "b2be3f4ac7ce1fbe3d1a3b23c5cab569444fb610c573ae6ed8eb78de6ae065ca",
+        "status": "machine-translated"
+      },
+      "a3240dafd74e8fc5e8eacaf21b0ec9d994fe9f13f0eb4487ab13a75bb30b4a77": {
+        "text": "В рогах нет пазух.",
+        "sourceHash": "a3240dafd74e8fc5e8eacaf21b0ec9d994fe9f13f0eb4487ab13a75bb30b4a77",
+        "status": "machine-translated"
+      },
+      "d23a5458b94cf2bac707c36ae0b81fb9ff7a667cfd562d1e7d0de50d492a44dc": {
+        "text": "Задний конец чешуйчатой кости заметно изогнут дорсально.",
+        "sourceHash": "d23a5458b94cf2bac707c36ae0b81fb9ff7a667cfd562d1e7d0de50d492a44dc",
+        "status": "machine-translated"
+      },
+      "5988059a3dc632630f49cf35fa45369dfa062d37585171efec8b8048f57b1655": {
+        "text": "Латеральная ветвь теменной кости прерывается, и часть латерального края теменного окна образована чешуйчатой костью.",
+        "sourceHash": "5988059a3dc632630f49cf35fa45369dfa062d37585171efec8b8048f57b1655",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Agujaceratops mariscalensis": {
+        "etymology": {
+          "text": "Вид назван по местности Марискаль (Mariscal) в национальном парке Биг-Бенд в Техасе, где нашли голотип.",
+          "sourceHash": "293e1c53c72a4b94c1ba4f83a40e5abf2014a11edc16bdaa12a287221d32f31b",
+          "status": "machine-translated"
+        },
+        "diagnostic_features": {
+          "0f3b2ad9d4495fff0973e33f31e84483b3c58c6ac83a325d6c120fd854292b0f": {
+            "text": "Чешуйчатая кость сравнительно короткая (у A. mavericus она удлинённая).",
+            "sourceHash": "0f3b2ad9d4495fff0973e33f31e84483b3c58c6ac83a325d6c120fd854292b0f",
+            "status": "machine-translated"
+          },
+          "0c437b546f1b64b10b26290bc268ae0b1e9fb170e34e7661d0166a6ad1b43d0a": {
+            "text": "Шесть эписквамозалий или соответствующих мест их прикрепления на чешуйчатой кости (у A. mavericus до 10).",
+            "sourceHash": "0c437b546f1b64b10b26290bc268ae0b1e9fb170e34e7661d0166a6ad1b43d0a",
+            "status": "machine-translated"
+          },
+          "2a9bd051988c7459de3e98843a740e3a42a713bf4f305848d20b5423e25b2c43": {
+            "text": "Эписквамозалии крупные, треугольные (у A. mavericus мелкие, эллиптические).",
+            "sourceHash": "2a9bd051988c7459de3e98843a740e3a42a713bf4f305848d20b5423e25b2c43",
+            "status": "machine-translated"
+          },
+          "70b7009457ab40ebe49d604c04ffeed46b4dc0a8f3ddc44b4c2bd624a5fb1f30": {
+            "text": "У костных стержней заглазничных рогов относительно их длины велика окружность основания и сильно выражено сужение к вершине.",
+            "sourceHash": "70b7009457ab40ebe49d604c04ffeed46b4dc0a8f3ddc44b4c2bd624a5fb1f30",
+            "status": "machine-translated"
+          }
+        },
+        "location": {
+          "locality": {
+            "text": "WPA-1",
+            "sourceHash": "13881993f464f81e9942be582b87904efd3c33d981661f599a7ef82290172963",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Мозговая коробка, костный стержень левого надглазничного рога, левая верхнечелюстная и правая зубная кости. Материал собран в верхней части формации.",
+            "sourceHash": "7006e15ffcc0b8baee9ddb0cbde4bdfac289f828b5b47b2f7e528a65b4a9538d",
+            "status": "machine-translated"
+          }
+        }
+      },
+      "Agujaceratops mavericus": {
+        "etymology": {
+          "text": "От английского maverick («неклеймёное животное на вольном выпасе» или «одиночка, идущий против общего мнения»). Название отсылает к дороге Олд-Маверик-Роуд (Old Maverick Road), близ которой нашли голотип.",
+          "sourceHash": "595d92ba205018da83aca49d2a5cacbd4bcf0ac73972bcfa90115cab35c213ac",
+          "status": "machine-translated"
+        },
+        "diagnostic_features": {
+          "d1328aae3b9bc61a91874e3d52ef57f303f1d39df01508f63e0c23abc173a3ec": {
+            "text": "Чешуйчатая кость сравнительно удлинённая (отношение ширины к длине около 0,36, у A. mariscalensis — 0,44–0,55).",
+            "sourceHash": "d1328aae3b9bc61a91874e3d52ef57f303f1d39df01508f63e0c23abc173a3ec",
+            "status": "machine-translated"
+          },
+          "141501ef399f6d41ba9afd7455b105438419d3a39b5667c517aa6769ab2268cd": {
+            "text": "До 10 эписквамозалий или соответствующих волнообразных изгибов края чешуйчатой кости (у A. mariscalensis их шесть).",
+            "sourceHash": "141501ef399f6d41ba9afd7455b105438419d3a39b5667c517aa6769ab2268cd",
+            "status": "machine-translated"
+          },
+          "39820e537d50603a8f55beb1f6f60a9b9de155c532305cd325988eda1be1fceb": {
+            "text": "Эписквамозалии мелкие, в поперечном сечении эллиптические (у A. mariscalensis крупные, треугольные).",
+            "sourceHash": "39820e537d50603a8f55beb1f6f60a9b9de155c532305cd325988eda1be1fceb",
+            "status": "machine-translated"
+          },
+          "13c76f7006cebc5e54e0664166638869b604e61431c580bcbdc28a702ea8c708": {
+            "text": "У костных стержней заглазничных рогов относительно их длины мала окружность основания и слабо выражено сужение к вершине.",
+            "sourceHash": "13c76f7006cebc5e54e0664166638869b604e61431c580bcbdc28a702ea8c708",
+            "status": "machine-translated"
+          }
+        },
+        "location": {
+          "locality": {
+            "text": "Гора Ратлснейк (Rattlesnake Mountain)",
+            "sourceHash": "b26b21ebe79a3f1e766716f010c549ea77f84985eda4c131839481fb9e4e719e",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Почти полный череп с разъединёнными костями («экземпляр с горы Ратлснейк», Rattlesnake Mt exemplar). Сохранились целый костный стержень правого заглазничного рога и чешуйчатая кость. Теменная кость не сохранилась.",
+            "sourceHash": "40d93f0568d15bba7f80f5712666124b0f4ef851345ee59676e1309d02d3087f",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Agustinia": {
+    "displayName": {
+      "text": "Агустиния",
+      "sourceHash": "ce5b55759f63b396a34572d0ed5a7bdea6cd9a8d6c1c81a7617094fddfbca66d",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Agustinia — род завропод семейства Rebbachisauridae, названный Бонапарте в 1999 году. Agustinia жила в альбском веке раннего мела на территории современной Аргентины. Её остатки найдены в формации Лоан-Кура (Lohan Cura). Единственный вид — Agustinia ligabuei. Беллардини и коллеги заново описали этот вид в 2022 году. Agustinia была четвероногим растительноядным динозавром. Длину её тела оценивают примерно в 15 м. Некоторые вопросы классификации рода остаются спорными.",
+      "sourceHash": "1133d0f3eea476050c1e503bf4453e88b30b46ca06f7d94e4f5bca84c3f35bf1",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "Родственные связи Agustinia спорны. В анализах, посвящённых реббахизавридам, род попадает в семейство Rebbachisauridae, но занимает в нём разное положение. По результатам Беллардини и коллег (2022), Agustinia была базальным представителем семейства. В анализе Лерсо и коллег (2025b) с неявным взвешиванием признаков она оказалась эволюционно продвинутым представителем семейства из подсемейства Nigersaurinae. Положение этой операционной таксономической единицы нестабильно, и в нескольких анализах её исключали из консенсусного дерева (Lerzo и коллеги, 2025a, 2025b). Более ранние оценки расходились ещё сильнее. Д’Эмик и коллеги (2009) не обнаружили диагностических признаков, по которым род можно было бы отнести к Diplodocoidea или Titanosauria, и считали его неозавроподой с неясными родственными связями. Маннион и коллеги (2013) истолковали предполагаемые остеодермы как сместившиеся рёбра и седалищные кости и предварительно отнесли род к Somphospondyli без более точного определения.",
+        "sourceHash": "51ce17ad64c005fa4824dd0df609d866ad86ad34854b15d497115789ac9c06f6",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "Род назван в честь Агустина Мартинелли (Agustin Martinelli), студента, который обнаружил скелет и участвовал в раскопках в составе экспедиции Аргентинского музея естественных наук (Museo Argentino de Ciencias Naturales).",
+      "sourceHash": "394d53fe79e90407c681a515f8019c24c6f00438471472dfc9074e4747ba877a",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "3d28beb7706417073aa644879352352a8c5910cf4f8bc4e0ef49ec7527900d4c": {
+        "text": "На остистых отростках задних спинных, крестцовых и передних хвостовых позвонков имеются глубокие эллиптические спинопрезигапофизарные и спинопостзигапофизарные ямки, расширенные в дорсовентральном направлении. Со стороны вершины отростка ямки замыкают дорсолатеральные края, расширенные в поперечном и переднезаднем направлениях.",
+        "sourceHash": "3d28beb7706417073aa644879352352a8c5910cf4f8bc4e0ef49ec7527900d4c",
+        "status": "machine-translated"
+      },
+      "5fb26afd72bfdf74e0110aea8db0d898547b935539e8e865bf36e5c89314cbac": {
+        "text": "У самых задних позвонков переднего отдела хвоста латеральные пластинки расходятся дорсально и при взгляде сбоку образуют фигуру в виде буквы V (или Y).",
+        "sourceHash": "5fb26afd72bfdf74e0110aea8db0d898547b935539e8e865bf36e5c89314cbac",
+        "status": "machine-translated"
+      },
+      "dc0d110252b903e4bb787291e4e640e5c65873d27b90de3a867ecdf0a5b0192b": {
+        "text": "В проксимальной половине I плюсневой кости на её передней и задней поверхностях расположены хорошо выраженные пластинки, вытянутые в проксимодистальном направлении.",
+        "sourceHash": "dc0d110252b903e4bb787291e4e640e5c65873d27b90de3a867ecdf0a5b0192b",
+        "status": "machine-translated"
+      }
+    },
+    "synonyms": {
+      "[\"Augustia\",\"preoccupied\"]": {
+        "reason": {
+          "text": "Название уже было занято родом Augustia из отряда чешуекрылых (Lepidoptera).",
+          "sourceHash": "3069b98909f0bcd4a6e02a82c8630a030f32e7744affee11a5f5ba3dee859f7c",
+          "status": "machine-translated"
+        }
+      }
+    },
+    "species": {
+      "Agustinia ligabuei": {
+        "etymology": {
+          "text": "Вид назван в честь доктора Джанкарло Лигабуэ (Giancarlo Ligabue) из Венеции, мецената, который поддержал экспедицию 1997 года в Патагонию.",
+          "sourceHash": "d11c85911dd314c4c5269767b0eb71c94180fa66ea70750e9f050743f95da44e",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Серро-де-лос-Леонес (Cerro de los Leones)",
+            "sourceHash": "2c24ef894fbf5690022acd94a272f26f4cb0fbc0897fb22f670169090cbf9fe8",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Посткраниальный скелет, частично в естественном сочленении. Сохранились остистые отростки спинных, крестцовых и хвостовых позвонков (к ним недавно отнесли ещё два фрагмента), шейное ребро, спинные рёбра, фрагмент подвздошной кости, большеберцовая и малоберцовая кости, плюсневые кости.",
+            "sourceHash": "0ff130f38451dd82cc5b95efdb8763bc6ab974d676e1fda55789fdadafc05c23",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Ahshislepelta": {
+    "displayName": {
+      "text": "Ахшислепельта",
+      "sourceHash": "6350894063cbea2c78583c637eacd6cbd714ba26f68a613e8f6b2b8ccc96a7f0",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Ahshislepelta («щит из Ах-Ши-Сле-Па-Уош») — род анкилозавров с неясным систематическим положением. Название дали Бёрнс и Салливан в 2011 году. Эти динозавры жили в кампанском веке позднего мела на территории современных США. Их остатки известны из формации Киртленд. Единственный вид — Ahshislepelta minor. Ahshislepelta был четвероногим растительноядным динозавром. Длину его тела оценивают примерно в 4,8 м. Некоторые аспекты классификации рода спорны.",
+      "sourceHash": "fb89a86f6a656e618e5ee33cb66c764c1aea5d2c654b85211b0be3218597c252",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "К какому семейству относится Ahshislepelta, остаётся спорным. По результатам анализов Арбор и Карри (2015), а также Кузьмина и коллег (2020), это один из наиболее базальных представителей Ankylosauridae. Ривера-Сильва и коллеги (2018) определили его как сестринский таксон Niobrarasaurus в составе Nodosauridae, а Ригетти и коллеги (2022) отнесли к Nodosaurinae. Уирсма и Ирмис (2018), а также Сото-Акунья и коллеги (2024) исключили род из полученных деревьев из-за его нестабильного положения.",
+        "sourceHash": "36cd908ef6aabc0736d8a9efc097d25d2548c46fe932ad6f0d05a680bda3f28b",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "Название «щит из Ах-Ши-Сле-Па-Уош» образовано от названия места находки ископаемых остатков, Ах-Ши-Сле-Па-Уош (Ah-shi-sle-pah Wash), и греческого pelta («щит»).",
+      "sourceHash": "ac6161dc550735456be61a7eee2d6f818ee8982c98a1f45dddbd7819d160267f",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "0530b28b60ad2d1044bf212fdcef568a94bbc325343a278f6bd2834b90cfd458": {
+        "text": "Акромиальный отросток лопатки нависает в дорсолатеральном направлении на расстояние, достигающее 25 % дорсовентральной ширины лопатки. Это заметно больше, чем у других исследованных анкилозаврид (8–21 %).",
+        "sourceHash": "0530b28b60ad2d1044bf212fdcef568a94bbc325343a278f6bd2834b90cfd458",
+        "status": "machine-translated"
+      },
+      "8940ae77815de431aa093d507e60c6a82f1bb5f3cda4cec2e11d46ce5a07e64c": {
+        "text": "Поверхность остеодерм шероховатая, с равномерно распределёнными ямками.",
+        "sourceHash": "8940ae77815de431aa093d507e60c6a82f1bb5f3cda4cec2e11d46ce5a07e64c",
+        "status": "machine-translated"
+      },
+      "6d9358bfe91ff4fcaf5131395343272f4c10ab24882104edab3feddd29fd6516": {
+        "text": "Сосудисто-нервные борозды образуют редкую сеть на поверхности остеодерм.",
+        "sourceHash": "6d9358bfe91ff4fcaf5131395343272f4c10ab24882104edab3feddd29fd6516",
+        "status": "machine-translated"
+      },
+      "a5d46eb65a6e5b205b9ed95bea1285cab894d2e29aa4338665987270e5122c57": {
+        "text": "Сосудисто-нервные отверстия уходят в толщу костной ткани остеодермы перпендикулярно поверхности или под косым углом.",
+        "sourceHash": "a5d46eb65a6e5b205b9ed95bea1285cab894d2e29aa4338665987270e5122c57",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Ahshislepelta minor": {
+        "etymology": {
+          "text": "От латинского minor («меньший»). Название указывает на небольшие размеры взрослых особей Ahshislepelta по сравнению с другими североамериканскими анкилозавридами.",
+          "sourceHash": "e88be9b9b6e48a56bfefcf86864b3d64889b717b283919258da2e6dfeabb1acb",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Южная сторона сухого русла Ах-Ши-Сле-Па-Уош (Ah-shi-sle-pah Wash)",
+            "sourceHash": "984547cff29bae61d63d0e8f2fd732109f99885c20fc6a20078fc88b03cd8bda",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Части левого скапулокоракоида, плечевой кости и проксимального отдела лучевой кости, часть правого скапулокоракоида, фрагменты шейных и/или спинных позвонков, целые остеодермы грудного отдела и их фрагменты, другие неопределимые фрагменты посткраниального скелета.",
+            "sourceHash": "fe0caef21a286d677ebf58279240875b398ce151291a0db993a16ae4b070aa22",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Ahshislesaurus": {
+    "displayName": {
+      "text": "Ахшислезавр",
+      "sourceHash": "04972158e62157c117b3f4a6adf5927b242c2d677992a39bab5476dba19f3649",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Ahshislesaurus — род орнитопод подсемейства Saurolophinae, названный Далманом и коллегами в 2025 году. Эти динозавры жили в кампанском веке позднего мела на территории современных США. Их остатки известны из формации Киртленд. Единственный вид — Ahshislesaurus wimani. Род описан по неполному черепу с сохранившейся задней частью крыши черепа, правой скуловой, левой зубной и правой надугловой костям, а также второму (осевому), третьему и четвёртому шейным позвонкам. Ahshislesaurus был факультативно двуногим растительноядным динозавром. Длину его тела оценивают примерно в 11 м.",
+      "sourceHash": "de24801d4379d4267933f63ba4a815005c4669019fb7f96e0db3208f96dfe6d3",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "Название образовано от названия охраняемой природной территории Ах-Ши-Сле-Па (Ah-shi-sle-pah Wilderness) в Нью-Мексико и древнегреческого sauros («ящер»). Топоним передаёт звучание выражения áshįįh łibá на языке навахо («соль, она серая»).",
+      "sourceHash": "dfa6d013a424880e4d7342531106fc90b488aeafddce2f9b00c3efff774dcb79",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "ca802944aebd3a7e7f40d30949e2f98f8f7821ba189246f1ad832f6f0f8af8d7": {
+        "text": "Квадратная кость массивная, на всём протяжении широкая в переднезаднем направлении.",
+        "sourceHash": "ca802944aebd3a7e7f40d30949e2f98f8f7821ba189246f1ad832f6f0f8af8d7",
+        "status": "machine-translated"
+      },
+      "0d97246df1d9c19715bfa7d325d7bab0464c10f79f8b89e9b5cdf0d0680d1c47": {
+        "text": "Дорсальный конец квадратной кости загнут назад, поэтому её головка расположена постеродорсально.",
+        "sourceHash": "0d97246df1d9c19715bfa7d325d7bab0464c10f79f8b89e9b5cdf0d0680d1c47",
+        "status": "machine-translated"
+      },
+      "17e8a7cef1772f334dbf912b1bebcefaff9338fbe30f3285a69e873fff5e6f4c": {
+        "text": "Квадратно-скуловая пластинка скуловой кости удлинённая, с почти одинаковой переднезадней шириной на всём протяжении.",
+        "sourceHash": "17e8a7cef1772f334dbf912b1bebcefaff9338fbe30f3285a69e873fff5e6f4c",
+        "status": "machine-translated"
+      },
+      "c094742ea29c23ba0a69e1f8715a00fcd683d56d19a53e76d709de4830606380": {
+        "text": "Задний отросток скуловой кости заметно выпуклый и широкий. Он не сужается к концу, как у большинства других гадрозаврид.",
+        "sourceHash": "c094742ea29c23ba0a69e1f8715a00fcd683d56d19a53e76d709de4830606380",
+        "status": "machine-translated"
+      },
+      "d692288e22eba5176b545e9c83277f872a88fa83d614b8951e3d026558051b1f": {
+        "text": "Передний конец зубной кости высокий в дорсовентральном направлении, тогда как у большинства других гадрозаврид он низкий.",
+        "sourceHash": "d692288e22eba5176b545e9c83277f872a88fa83d614b8951e3d026558051b1f",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Ahshislesaurus wimani": {
+        "etymology": {
+          "text": "Вид назван в честь Карла Вимана (1867–1944), первого в Швеции профессора палеонтологии. Он работал в Уппсальском университете и изучал ископаемых позвоночных бассейна Сан-Хуан.",
+          "sourceHash": "b14024a1850d2b1c6c2ec524648cfc5117d9c967a0e0acb669c60f59a33225bf",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Охраняемая природная территория Ах-Ши-Сле-Па (Ah-shi-sle-pah Wilderness)",
+            "sourceHash": "ea2819ec60aa9fc18915b79e12c9e1ef7642c1173ae9db0dd55ec94641519012",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Неполный череп с сохранившейся задней частью крыши черепа (предлобные, лобные, заглазничные, чешуйчатые и квадратные кости, теменная кость, мозговая коробка), правая скуловая, левая зубная и правая надугловая кости, второй (осевой), третий и четвёртый шейные позвонки.",
+            "sourceHash": "28f91cff1e5249f57d632d4acb0a265f51eb89d0df3a888996605d0afb21b596",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Ahvaytum": {
+    "displayName": {
+      "text": "Авэйтум",
+      "sourceHash": "c42df13ad2f0a05a87f1728731dd83b55ea2206d83ca194479a974ab4fa5ac39",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Ahvaytum («давным-давно») — род завроподоморф, названный Лавлейсом и коллегами в 2025 году. Эти динозавры жили в карнийском веке позднего триаса на территории современных США. Их остатки известны из формации Попо-Эйджи. Единственный вид — Ahvaytum bahndooiveche. Род описан по изолированной левой таранной кости. Ahvaytum был двуногим растительноядным динозавром.",
+      "sourceHash": "84e73d26adaacfe57448e89816c50012cc097e21545293ca13bcf9af8107c837",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От шошонского An va·tum («давным-давно»). Название указывает на древность экземпляра.",
+      "sourceHash": "cbc9761101ab8f435f069738bb770b77b104b4d4ee098c2096ec3666bbb0dad8",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "779589904f0cfd297327b3d1952d9d5376eab4418c4d4bcc8609987d38c2b037": {
+        "text": "На медиальной поверхности таранной кости имеется ямка, открытая с дистальной стороны (аутапоморфия среди динозавров).",
+        "sourceHash": "779589904f0cfd297327b3d1952d9d5376eab4418c4d4bcc8609987d38c2b037",
+        "status": "machine-translated"
+      },
+      "a2860b1e1667e474b1aa6e97b64db69c545ab6e01ef65475d1761db5af9d7ff6": {
+        "text": "Суставная фасетка для большеберцовой кости не заходит на переднемедиальный угол таранной кости.",
+        "sourceHash": "a2860b1e1667e474b1aa6e97b64db69c545ab6e01ef65475d1761db5af9d7ff6",
+        "status": "machine-translated"
+      },
+      "0f1c39f35f7bc6ad3ec9ae6a4ccfe650acf34ab42740f640ac5485a435ac4e19": {
+        "text": "На латеродистальном крае таранной кости имеется неглубокая вырезка.",
+        "sourceHash": "0f1c39f35f7bc6ad3ec9ae6a4ccfe650acf34ab42740f640ac5485a435ac4e19",
+        "status": "machine-translated"
+      },
+      "993129c31e37bfe8864fb3f2ca54484fda8220b91f380e63668dca595ea4e567": {
+        "text": "Заднелатеральный гребень между передним восходящим и заднелатеральным отростками выше заднелатерального отростка.",
+        "sourceHash": "993129c31e37bfe8864fb3f2ca54484fda8220b91f380e63668dca595ea4e567",
+        "status": "machine-translated"
+      },
+      "ea3af48977ecc64365ed447b743b080498ca74e1386ba4ecfceb7f629e1de1b6": {
+        "text": "Таранная кость относительно широкая. Отношение ширины к длине составляет 0,53. Сравнительно широкая суставная фасетка для малоберцовой кости занимает более четверти поперечной ширины кости.",
+        "sourceHash": "ea3af48977ecc64365ed447b743b080498ca74e1386ba4ecfceb7f629e1de1b6",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Ahvaytum bahndooiveche": {
+        "etymology": {
+          "text": "По версии Open Paleo, видовое название образовано сочетанием шошонского ban·döi·ve·che («молодой красавец воды», местное название саламандр) и шошонского слова со значением «динозавр».",
+          "sourceHash": "24f18f01e9375fd5151254e54c6fad3f1ffdd7bbf8a436a61bfd40075decdeb9",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Garrett's Surprise",
+            "sourceHash": "7fbc707d6dec9b7a448d178735296c8269096dd1b0056c8e146ac7ef3202fc43",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Изолированная левая таранная кость.",
+            "sourceHash": "733d80b8e8495d7e844ec8794270a3d3bf09fbaee6ffc4dcc441d451acaccabf",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Ajkaceratops": {
+    "displayName": {
+      "text": "Айкацератопс",
+      "sourceHash": "63be25f9a15248a5bc36f0eb2aa536061bddadbfa9819c1127dcd6609090ddb6",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Ajkaceratops («рогатая морда») — род цератопсов с неясным систематическим положением. Название дали Эши и коллеги в 2010 году. Эти динозавры жили в сантонском веке позднего мела на территории современной Венгрии. Их остатки известны из формации Чехбанья (Csehbánya). Единственный вид — Ajkaceratops kozmai. Род описан по сросшимся предчелюстным и ростральной костям с фрагментами верхнечелюстных костей. Ajkaceratops был двуногим растительноядным динозавром. Длину его тела оценивают примерно в 1 м. Некоторые аспекты классификации рода спорны.",
+      "sourceHash": "12f56db086b63daff97df1dc1f39f030478526acf39153bd99edbd9c3a27e437",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "Ajkaceratops kozmai — необычный европейский птицетазовый динозавр, о родственных связях которого идут споры. Авторы переописания (Чепиньский и Мадзя, 2024) отнесли его к цератопсам лишь предположительно (?Ceratopsia). Они отметили, что такое положение зависит от того, считать ли передний элемент морды ростральной костью, и что этот динозавр, возможно, вообще не относится к цератопсам. В основном анализе Бертоццо и коллег (2025) он остался в составе Ceratopsia. Только при альтернативной кодировке признаков переднего элемента морды он оказался за пределами этой группы, среди базальных орнитопод, как сестринский таксон Changmiania. Мейдмент и коллеги (2026) изучили гораздо более полный череп, отнесённый к этому виду, и вновь определили его как цератопса, близкого к Ceratopsoidea.",
+        "sourceHash": "dbbcfcfb021de8bd56fe58547ea1796ea3c2856b25b9b36322fb1afab55d4c29",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "Название образовано от названия венгерского города Айка (Ajka), близ которого сделана находка, и греческого keratops («рогатая морда»).",
+      "sourceHash": "7f1884134c981681c906f7253bb10c6d5338db1163c0a3abeb8bce681cb12928",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "84ca87e8af68f45220a3e5fb73f44afa8e168a465fcedc32875d24f4e42afb11": {
+        "text": "Между предчелюстной и верхнечелюстной костями имеется крупное овальное дополнительное окно. Носовая кость не участвует в образовании его края.",
+        "sourceHash": "84ca87e8af68f45220a3e5fb73f44afa8e168a465fcedc32875d24f4e42afb11",
+        "status": "machine-translated"
+      },
+      "3fe52a0d2e07628d30abacc7fc8c6c96c8b6b772ddde6e2b0c2fa6f23aa374fa": {
+        "text": "Участок предчелюстной кости вентральнее наружного носового отверстия и дополнительного окна имеет небольшую дорсовентральную высоту по сравнению с его рострокаудальной длиной.",
+        "sourceHash": "3fe52a0d2e07628d30abacc7fc8c6c96c8b6b772ddde6e2b0c2fa6f23aa374fa",
+        "status": "machine-translated"
+      },
+      "d884c0769cac7e9655e11e5a78411ff9abbf6f96d8c0d6eff7e77950766bf967": {
+        "text": "Каудолатеральный отросток предчелюстной кости изогнут по всей длине и в задней части становится почти горизонтальным.",
+        "sourceHash": "d884c0769cac7e9655e11e5a78411ff9abbf6f96d8c0d6eff7e77950766bf967",
+        "status": "machine-translated"
+      },
+      "4ace6c81e11ca1b29d3ba88c7376df5df16f060bc1759ee6dd13f1e58473807f": {
+        "text": "Щёчные края предзубной кости острые, без скоса.",
+        "sourceHash": "4ace6c81e11ca1b29d3ba88c7376df5df16f060bc1759ee6dd13f1e58473807f",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Ajkaceratops kozmai": {
+        "etymology": {
+          "text": "Вид назван в честь Кароя Козмы (Karoly Kozma).",
+          "sourceHash": "4a2a3b12de783fc15172b037aa73db7f1636d4134b1ccc476b9773ed67605467",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Рудник Ихаркут (Iharkút), горы Баконь",
+            "sourceHash": "5b9ad8b8bcb43d832fb3507e12987da2bbd29bfbadd37ae50ef1a838dbc8131b",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Сросшиеся предчелюстные и ростральная кости с фрагментами верхнечелюстных костей.",
+            "sourceHash": "28733ae22d040a55b606fb69b964d41c44c118afd88460fe8d7d1e7c38473fe1",
+            "status": "machine-translated"
+          }
+        }
+      }
+    },
+    "notable_specimens": {
+      "[\"MTM 2025.1.1\"]": {
+        "significance": {
+          "text": "У этого отнесённого к роду экземпляра череп сохранился гораздо полнее, чем у фрагментарного голотипа. Описание строения черепа, опубликованное в 2026 году, подкрепило отнесение Ajkaceratops к цератопсам. В более ранних работах его рассматривали как птицетазового динозавра с неясными родственными связями.",
+          "sourceHash": "c469469cfc4c6c7b267346fc91eec303b04e824c20f8c51b0dc677644823d880",
+          "status": "machine-translated"
+        }
+      }
+    }
+  },
+  "Ajnabia": {
+    "displayName": {
+      "text": "Аджнабия",
+      "sourceHash": "f60ed63f49bda063ef63184afbc95b1e3bacb5670845f4b39d15b19fb4f5fd47",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Ajnabia — род орнитопод подсемейства Lambeosaurinae, названный Лонгричем и коллегами в 2021 году. Эти динозавры жили в маастрихтском веке позднего мела на территории современного Марокко. Их остатки известны из фосфатных отложений бассейна Улед-Абдун. Единственный вид — Ajnabia odysseus. Род описан по части левой верхнечелюстной кости с зубами, фрагментам правой верхнечелюстной кости и части левой зубной кости. Ajnabia был факультативно двуногим растительноядным динозавром. Длину его тела оценивают примерно в 3,5 м.",
+      "sourceHash": "2325df4adfc8aaba21e719e78b499b0e9ef8d48db147849418f5786350743478",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От арабского ajnabia («незнакомка», «чужестранка»). Название отражает неожиданное для исследователей присутствие гадрозавров в Африке.",
+      "sourceHash": "9891872ab73dba610f062e74b668789017cded2c4f4065962a3d7b84be265c2e",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "1547bb4b8dba23813e19ff95e3d6959eee24ed3d5ad47e0f8761a2fb0956e439": {
+        "text": "Среди сосудисто-нервных отверстий верхнечелюстной кости выделяются сильно увеличенное отверстие под сочленением со скуловой костью и расположенное ещё ниже дополнительное отверстие меньшего размера.",
+        "sourceHash": "1547bb4b8dba23813e19ff95e3d6959eee24ed3d5ad47e0f8761a2fb0956e439",
+        "status": "machine-translated"
+      },
+      "9d408f158658c3e89e424b502c25a8935ffd669cbc3641074ba88e2e77bf400c": {
+        "text": "Эктоптеригоидный гребень расположен в вентральной части верхнечелюстной кости и слабо наклонён относительно зубоносного отростка. Он образует массивный округлый губовидный выступ большой дорсовентральной толщины.",
+        "sourceHash": "9d408f158658c3e89e424b502c25a8935ffd669cbc3641074ba88e2e77bf400c",
+        "status": "machine-translated"
+      },
+      "d4f395de089ca5e81c1e37c95037ae9f3aba72520d12ef855b8e46c7e70c7c5d": {
+        "text": "Передняя часть эктоптеригоидного гребня редуцирована и не доходит до сочленения со скуловой костью.",
+        "sourceHash": "d4f395de089ca5e81c1e37c95037ae9f3aba72520d12ef855b8e46c7e70c7c5d",
+        "status": "machine-translated"
+      },
+      "36ef2d4e8d6d5b664b35fe831ad519ec0442cd1073b2d94ff2159ef82e170b24": {
+        "text": "Вершины коронок верхнечелюстных зубов загнуты медиально, срединный гребень смещён назад, дополнительные гребни отсутствуют, зубчики сильно редуцированы.",
+        "sourceHash": "36ef2d4e8d6d5b664b35fe831ad519ec0442cd1073b2d94ff2159ef82e170b24",
+        "status": "machine-translated"
+      },
+      "fda914669d131c2cbfe05d32d42c79896c671e02ca4bfb45619701d193a6dc39": {
+        "text": "Предчелюстной отросток верхнечелюстной кости резко загнут вниз.",
+        "sourceHash": "fda914669d131c2cbfe05d32d42c79896c671e02ca4bfb45619701d193a6dc39",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Ajnabia odysseus": {
+        "etymology": {
+          "text": "Вид назван в честь древнегреческого героя и легендарного мореплавателя Одиссея. Название отсылает к предполагаемому переселению предков этого гадрозавра в Африку через океан.",
+          "sourceHash": "cf6726e6ccc9b3d621ee47a426d0cf1a67029b403d2cc01160392d8a10391fd8",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Сиди-Шеннан (Sidi Chennane)",
+            "sourceHash": "e88dea87306164e9c01eefefe6d2e31ebeadc71662037dbb25aa52da4befd101",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Часть левой верхнечелюстной кости с зубами, фрагменты правой верхнечелюстной кости и часть левой зубной кости.",
+            "sourceHash": "a4e2f43067645184391a175eac9e9b4cc6c183f4757df86e35d34d1f53f594f2",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Akainacephalus": {
+    "displayName": {
+      "text": "Акайнацефал",
+      "sourceHash": "6a77469059614be317cd6edcfdfe4ffccec8ce5c388c8165a98526edcb3877cb",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Akainacephalus («шипастая голова») — род анкилозавров подсемейства Ankylosaurinae, названный Уирсмой и Ирмисом в 2018 году. Эти динозавры жили в кампанском веке позднего мела на территории современных США. Их остатки известны из формации Кайпаровиц. Единственный вид — Akainacephalus johnsoni. Akainacephalus был четвероногим растительноядным динозавром. Длину его тела оценивают примерно в 3,8 м.",
+      "sourceHash": "c41a97f47b8eb642c3fb01347b2ae47091a03d83a35070489f04454d2c9a1cac",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От греческих akaina («колючка», «шип») и kephale («голова»). Название означает «шипастая голова».",
+      "sourceHash": "e6884b6fdef668b4db4459aef2cc5c6875275168d8b7eb65ea92e3d8fa94465a",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "68d0f317bcafdb0da81c25891918135255eb16b8c2b319bce2686c186dce500b": {
+        "text": "Массивные надглазничные бугры образуют высокую, отклонённую назад пластинку. Она выступает в стороны над глазницами и охватывает переднедорсальный и задний края глазницы.",
+        "sourceHash": "68d0f317bcafdb0da81c25891918135255eb16b8c2b319bce2686c186dce500b",
+        "status": "machine-translated"
+      },
+      "944759967e8f4318c782cdb115b22a409fd37bfa8ff5e5d31e79e3ad63ab3355": {
+        "text": "Треугольные рога квадратно-скуловых костей выступают почти вертикально.",
+        "sourceHash": "944759967e8f4318c782cdb115b22a409fd37bfa8ff5e5d31e79e3ad63ab3355",
+        "status": "machine-translated"
+      },
+      "89d053ca9c0d4ed64e0d667ce0e83614568ab1643f0191a7efe8ed99a28290cf": {
+        "text": "В центре лобной кости расположен крупный плоский шестиугольный щиток (caputegulum).",
+        "sourceHash": "89d053ca9c0d4ed64e0d667ce0e83614568ab1643f0191a7efe8ed99a28290cf",
+        "status": "machine-translated"
+      },
+      "f1117e3e52ea5448de790dd0d45756d3cd644f1aa4620d6e97c7b801032543ae": {
+        "text": "В лобно-носовой области пирамидальные и конические щитки (caputegulae) расположены симметрично, близко друг к другу.",
+        "sourceHash": "f1117e3e52ea5448de790dd0d45756d3cd644f1aa4620d6e97c7b801032543ae",
+        "status": "machine-translated"
+      },
+      "110af30a0e0471ec16ee829828d11bb559c94906f23ae23bd6a7e58375784c8b": {
+        "text": "По средней линии носовой области проходит отчётливый ряд конических щитков (caputegulae), симметрично разделяющий дорсолатеральные щитки.",
+        "sourceHash": "110af30a0e0471ec16ee829828d11bb559c94906f23ae23bd6a7e58375784c8b",
+        "status": "machine-translated"
+      },
+      "879b0b552547000399e276c123d25f38f2856ddba0981a53a2449e20c84234eb": {
+        "text": "Отверстие основной затылочной кости расположено кпереди и дорсальнее затылочного мыщелка.",
+        "sourceHash": "879b0b552547000399e276c123d25f38f2856ddba0981a53a2449e20c84234eb",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Akainacephalus johnsoni": {
+        "etymology": {
+          "text": "Вид назван в честь Рэнди Джонсона, препаратора-волонтёра Музея естественной истории Юты, который препарировал череп и нижние челюсти голотипа.",
+          "sourceHash": "ab725817e4e612065e040ebb43b3f3e48d036ffd8f9898e932fd0922d72e3e5e",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Карьер HMG",
+            "sourceHash": "9899c144042f1fda722ba7132512557a7e8286ddc4c2e1df11feb87f745d2dd6",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Неполный скелет. Сохранились целый череп, обе половины нижней челюсти, предзубная кость, спинные, спинно-крестцовые, крестцовые, хвостово-крестцовые и хвостовые позвонки, спинные рёбра, целая хвостовая булава, обе лопатки, левый коракоид, правая плечевая и правая локтевая кости, часть левой подвздошной кости, левые бедренная, большеберцовая и малоберцовая кости, фаланга, два неполных шейных полукольца из остеодерм и 17 остеодерм.",
+            "sourceHash": "35370b71562418a11893d42904099ca69e6a49d4b47e2205a4d4f0e06aeb796e",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Alamosaurus": {
+    "displayName": {
+      "text": "Аламозавр",
+      "sourceHash": "d8408f9eb71940deed35a630bf3f6fe7e7aba890a0cc260e2fb472355e49eec9",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Alamosaurus («ящер из Охо-Аламо») — род завропод семейства Saltasauridae, названный Гилмором в 1922 году. Положение рода внутри семейства неясно. Эти динозавры жили в маастрихтском веке позднего мела на территории современных США. Их остатки известны из формации Охо-Аламо. Единственный вид — Alamosaurus sanjuanensis. Род описан по почти полной левой лопатке. Alamosaurus был четвероногим растительноядным динозавром. Длину его тела оценивают примерно в 21 м. Некоторые аспекты классификации рода спорны.",
+      "sourceHash": "91a2b1addf317c541cdb17af22979e5092e8f6b05166ffd5fc78b621b53b548b",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "Род отнесён к Saltasauridae без уточнения положения внутри семейства (incertae sedis). Точное положение Alamosaurus долгое время остаётся неясным. В одной из ранних работ Леман (2002) выявил у него мозаику признаков титанозавров и смог определить его лишь как продвинутого титанозавра. Результаты более поздних исследований расходятся. Наварро и коллеги (2022) поместили его в подсемейство Saltasaurinae как сестринский таксон Baurutitan. Сантуччи и Филиппи (2022) объединили его с лавразийскими титанозаврами, близкими к Saltasaurinae. Серда и коллеги (2021) выявили родство с южноамериканскими формами и близость к Pellegrinisaurus. При некоторых определениях Saltasauridae все эти варианты укладываются в границы семейства. До разрешения вопроса род оставлен в составе Saltasauridae. Отдельно обсуждают состав рода. Пол (2025) утверждал, что позднемаастрихтский материал из Юты отличается от раннемаастрихтского типового материала из Нью-Мексико. Он назначил USNM 15560 голотипом нового рода Utetitan и предложил ограничить распространение Alamosaurus sanjuanensis типовым горизонтом в Нью-Мексико. Выделение нового рода основано на качественных признаках лопатки и седалищной кости. Кладистический анализ в его поддержку не представлен. В последующих работах, учтённых в релизе, это разделение не приняли. USNM 15560 по-прежнему отнесён к A. sanjuanensis вслед за Гилмором (1946).",
+        "sourceHash": "02d48df8eaf6ec1ff33b874401905f8acd597f3f5e0e4f5c11f649ec66197cdf",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "Название «ящер из Охо-Аламо» образовано от названия геологической формации Охо-Аламо и греческого sauros («ящер»).",
+      "sourceHash": "5427cd156e81862440ba0d8871310e70565886c8a57cbca9d3bfa322a91e9425",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "b558c7acd92bddd64cf6427f4932007dd608d50de1153c8999b9b53745832954": {
+        "text": "Пластинка лопатки постепенно расширяется снизу вверх к верхнему концу. Передний край не расширен, а у верхнего конца нет характерного для других завропод резкого расширения по обоим краям.",
+        "sourceHash": "b558c7acd92bddd64cf6427f4932007dd608d50de1153c8999b9b53745832954",
+        "status": "machine-translated"
+      },
+      "6dce7906f27f1b8c81364061b51119af0ff3d36dc948e8fb09724f5b3a1fdf79": {
+        "text": "Ость лопатки проходит под углом около 90° к продольной оси кости. У Diplodocus и Amphicoelias этот угол острый.",
+        "sourceHash": "6dce7906f27f1b8c81364061b51119af0ff3d36dc948e8fb09724f5b3a1fdf79",
+        "status": "machine-translated"
+      },
+      "ae17039f03a04f8dffb5d3d9afa1e7e2abb4b6112db30307819cc36409d7cdc8": {
+        "text": "Над гребнем лопатки отсутствует верхняя ямка, характерная для многих завропод.",
+        "sourceHash": "ae17039f03a04f8dffb5d3d9afa1e7e2abb4b6112db30307819cc36409d7cdc8",
+        "status": "machine-translated"
+      },
+      "ec41679677f6fbde58105f41c54c62025b13cf7ccb9278af891a30c97253e2bc": {
+        "text": "Седалищная кость чрезвычайно короткая. У неё нет длинного тонкого заднего отростка, характерного для всех остальных известных седалищных костей завропод.",
+        "sourceHash": "ec41679677f6fbde58105f41c54c62025b13cf7ccb9278af891a30c97253e2bc",
+        "status": "machine-translated"
+      },
+      "869ca2e2b051afc41a9ec4e0aba611ddc5632567ed745772fbe456ee8e1fa597": {
+        "text": "Проксимальный конец седалищной кости имеет необычно большой дорсовентральный диаметр. Суставная поверхность для сочленения с лобковой костью тянется дистально более чем на половину общей длины кости.",
+        "sourceHash": "869ca2e2b051afc41a9ec4e0aba611ddc5632567ed745772fbe456ee8e1fa597",
+        "status": "machine-translated"
+      }
+    },
+    "synonyms": {
+      "[\"Utetitan\",\"possible subjective\"]": {
+        "reason": {
+          "text": "Пол (2025) выделил род по экземпляру USNM 15560 из формации Норт-Хорн. Этот скелет долгое время относили к Alamosaurus sanjuanensis. Основанием послужили качественные признаки лопатки и седалищной кости. Кладистический анализ автор не проводил. В последующих работах, учтённых в релизе, это разделение не приняли.",
+          "sourceHash": "3d7314434d9142770eefffd61fd6a3081b89a1142da2d2eda0f0163a00c72100",
+          "status": "machine-translated"
+        }
+      }
+    },
+    "species": {
+      "Alamosaurus sanjuanensis": {
+        "etymology": {
+          "text": "Вид назван по округу Сан-Хуан в штате Нью-Мексико, где нашли типовой экземпляр.",
+          "sourceHash": "2241dae5d1021fdb2d952f4dc6f5d03e12862593e96903b5434191623d543f07",
+          "status": "machine-translated"
+        },
+        "synonyms": {
+          "[\"Utetitan zellaguymondeweyae\",\"possible subjective\"]": {
+            "reason": {
+              "text": "Вид выделен по экземпляру USNM 15560, который со времён работы Гилмора (1946) относили к Alamosaurus sanjuanensis. В последующих работах, учтённых в релизе, предложенное Полом (2025) разделение не приняли.",
+              "sourceHash": "948a85a296a62268e0f67300ba0d8e766f7f89a4a6a4f80511b4525624b06c95",
+              "status": "machine-translated"
+            }
+          }
+        },
+        "location": {
+          "locality": {
+            "text": "Сухое русло Баррел-Спринг (Barrel Spring Arroyo)",
+            "sourceHash": "50b838874428db651ea4c5e0da8ed64fe46fdfba6c4a3ad0c2f4da6a797d1404",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Почти полная левая лопатка. Наибольшая длина сохранившейся части составляет 155 см, оценочная полная длина — 170 см.",
+            "sourceHash": "f7985605be4df3e38adee6ff9bd5f7f32265dffe02b83372e69324b90177de19",
+            "status": "machine-translated"
+          }
+        }
+      }
+    },
+    "notable_specimens": {
+      "[\"USNM 15560\"]": {
+        "significance": {
+          "text": "Неполный посткраниальный скелет из нижней части формации Норт-Хорн в Юте. По данным Open Paleo, сохранились хвостовые позвонки 1–30, обе грудинные кости, правый скапулокоракоид, передняя конечность, обе седалищные кости и остеодерма. Почти все эти элементы отсутствуют у голотипа, представленного только лопаткой. Пол (2025) назначил этот экземпляр голотипом отдельного рода.",
+          "sourceHash": "27e4e6b5ffd5f82b64a3267b47d80445e5d2baab902b6a38669bc4d432ce853c",
+          "status": "machine-translated"
+        }
+      },
+      "[\"TMM 43621-1\"]": {
+        "significance": {
+          "text": "Наиболее полный из известных экземпляров Alamosaurus. По этому скелету молодой особи из Техаса исследователи смогли обоснованно оценить длину и массу тела представителей рода.",
+          "sourceHash": "f8ad1a42382b0ab5c3e4923694359f1ffb5796e8e011612da9d85866b39016a4",
+          "status": "machine-translated"
+        }
+      },
+      "[\"SMP VP-1625\",\"SMP VP-1850\",\"SMP VP-2104\"]": {
+        "significance": {
+          "text": "Три фрагментарных экземпляра исключительно крупных особей. Они указывают на то, что взрослые Alamosaurus достигали размеров, сопоставимых с размерами крупнейших известных динозавров, таких как Argentinosaurus. Возможно, Alamosaurus был крупнейшим из известных динозавров Северной Америки.",
+          "sourceHash": "d9bf46171c2123bfc4f6f018a2328e277ac9136fa3421e0406247f30edf6f57c",
+          "status": "machine-translated"
+        }
+      }
+    }
+  },
+  "Alaskacephale": {
+    "displayName": {
+      "text": "Аляскацефал",
+      "sourceHash": "a5397aaed62ced7f8ad4f287da6d03669b2963a0378914e7a759dd70b9ac880c",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Alaskacephale — род пахицефалозавров подсемейства Pachycephalosaurinae, названный Салливаном в 2006 году. Эти динозавры жили в маастрихтском веке позднего мела на территории современных США. Их остатки известны из формации Принс-Крик. Единственный вид — Alaskacephale gangloffi. Род описан по почти полной левой чешуйчатой кости. Alaskacephale был двуногим растительноядным динозавром. Длину его тела оценивают примерно в 1,5 м.",
+      "sourceHash": "7ce0e8535371c10d76a2fb979c0f1b0faf92da89e3bfa0ac9ebc1a7d94745acf",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "Название образовано от названия Аляски, где нашли остатки динозавра, и греческого kephale («голова»). Оно указывает на характерный для пахицефалозаврид купол на черепе.",
+      "sourceHash": "b86a1384226bb1f0818e30248f01562f5881243fdaf0f11069ed8ab3bd4b8af6",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "c81184151b87a1cf42222c288166ea62e434697eb1d48121e8d0cde8298fda2a": {
+        "text": "На чешуйчатой кости расположены два расходящихся ряда бугорков, которые сближаются по направлению к средней линии черепа.",
+        "sourceHash": "c81184151b87a1cf42222c288166ea62e434697eb1d48121e8d0cde8298fda2a",
+        "status": "machine-translated"
+      },
+      "cacc22778e4c5f2cab5fe8150ee34652c51571ffe6e9b9372090dd928e1b533a": {
+        "text": "У бугорков чётко очерченные многоугольные основания и выступающие вершины.",
+        "sourceHash": "cacc22778e4c5f2cab5fe8150ee34652c51571ffe6e9b9372090dd928e1b533a",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Alaskacephale gangloffi": {
+        "etymology": {
+          "text": "Вид назван в честь Роланда Ганглоффа, который в 2005 году опубликовал более раннее описание ископаемой чешуйчатой кости.",
+          "sourceHash": "6ec69e5fe4f6c572e041a6a194306d6bc62a4686931c7066c4553d0433be302a",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Западный берег реки Колвилл",
+            "sourceHash": "673dfdf94d2b4f6843296734e5b0fbcef266107702b79ab58c2885836823ced4",
+            "status": "machine-translated"
+          },
+          "notes": {
+            "text": "Голотип нашли в осыпи на берегу у подножия обрывов. Поэтому его положение в разрезе формации установили предположительно по расположенным выше обнажениям. В коренном залегании его не наблюдали. По данным Ганглоффа и коллег (2005), местонахождение расположено в 24 км к юго-востоку от Оушен-Пойнт и в 4 км к югу от слоёв с костями гадрозавров. Оба расстояния измерены по руслу реки.",
+            "sourceHash": "0a2281bcca8693321181de889b2c73a45caac30b59dad20b47f9bc79d82e05d4",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Почти полная левая чешуйчатая кость.",
+            "sourceHash": "5200e838d313b427cd51d4e623068b98aed64aa89b8704416db3c4ca905f457b",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Albalophosaurus": {
+    "displayName": {
+      "text": "Альбалофозавр",
+      "sourceHash": "19aae1f80e3766951e4d294c683ecbcfda75548f1632b52c2f97d8c0ce7f2934",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Albalophosaurus — род птицетазовых динозавров клады Marginocephalia, названный Охаси и Барреттом в 2009 году. Положение рода внутри клады неясно. Эти динозавры жили в барремском веке раннего мела на территории современной Японии. Их остатки известны из формации Кувадзима. Единственный вид — Albalophosaurus yamaguchiorum. Albalophosaurus был двуногим растительноядным динозавром. Длину его тела оценивают примерно в 0,9 м. Некоторые аспекты классификации рода спорны.",
+      "sourceHash": "233f20ffc99b26178677cefd788b5c0036e9e90849d7a7a5ec4a1beb4d0b20ca",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "Albalophosaurus yamaguchiorum известен по фрагментарным остаткам. Его родственные связи неясны. В анализе авторов первоописания вид оказался базальным цератопсом, однако из-за слабой поддержки этого результата они оставили его в составе Cerapoda без уточнения положения (incertae sedis) (Охаси и Барретт, 2009). По данным Ханя и коллег (2012), это базальный представитель Marginocephalia. В анализах Фонсеки и коллег (2024) в зависимости от весов признаков он оказывался то самым ранним пахицефалозавром, то сестринским таксоном Marginocephalia, то самым ранним цератопсом.",
+        "sourceHash": "af5b88c1f7ff4ee70760e53be36d0a722ab9627f0093d45d710848b4f80a5b9c",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "От латинского albus («белый») и греческих lophos («гребень») и sauros («ящер»). Название отсылает к заснеженному гребню горы Хакусан, близ которой сделана находка.",
+      "sourceHash": "e48adfdc748d83fe6c9a7987487630965d7ee7dc3fffc72fc19d69a6b8a77bbf",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "2ca4b9f46bd2e3776ba1d254812b91c529b92994c0ecaf72d7524cf1acba542b": {
+        "text": "В отличие от большинства других птицетазовых, на латеральной поверхности верхнечелюстной кости отсутствуют щёчный гребень и щёчная выемка.",
+        "sourceHash": "2ca4b9f46bd2e3776ba1d254812b91c529b92994c0ecaf72d7524cf1acba542b",
+        "status": "machine-translated"
+      },
+      "bf6c671a6838f1ccc9529956a78db301014ff0bf92057a645e001c6575422600": {
+        "text": "На латеральной поверхности зубной кости имеется исключительно глубокая, чётко выраженная щёчная выемка. С латеральной стороны её ограничивает толстый выступающий гребень.",
+        "sourceHash": "bf6c671a6838f1ccc9529956a78db301014ff0bf92057a645e001c6575422600",
+        "status": "machine-translated"
+      },
+      "9504bc373311156c41056da7a2a2ab8fd3cf0d49d7c90792354b98fab283f69e": {
+        "text": "На губной поверхности коронок верхнечелюстных зубов имеется 10–12 тонких штрихов, идущих от вершины к основанию. У других базальных птицетазовых таких штрихов нет.",
+        "sourceHash": "9504bc373311156c41056da7a2a2ab8fd3cf0d49d7c90792354b98fab283f69e",
+        "status": "machine-translated"
+      },
+      "dd75a226287ea3f8639d7236449ebeeb611cd6d24321c6803628c8efc592727f": {
+        "text": "На коронках верхнечелюстных зубов мощный первичный гребень смещён дистально. Вдоль мезиального и дистального краёв проходят выраженные вторичные гребни. Участки между гребнями слегка вогнуты.",
+        "sourceHash": "dd75a226287ea3f8639d7236449ebeeb611cd6d24321c6803628c8efc592727f",
+        "status": "machine-translated"
+      },
+      "4d97799b5b04a419c2647aaaaadeca0468964e643ac32657d37153549252d299": {
+        "text": "На коронках зубов зубной кости первичный гребень расположен близ центра и у вершины делится на несколько ветвей, каждая из которых несёт краевой зубчик. Остальную поверхность коронки покрывают многочисленные вторичные гребни.",
+        "sourceHash": "4d97799b5b04a419c2647aaaaadeca0468964e643ac32657d37153549252d299",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Albalophosaurus yamaguchiorum": {
+        "etymology": {
+          "text": "Вид назван в честь Итио Ямагути и Микико Ямагути, которые нашли и препарировали множество ископаемых остатков из формации Кувадзима.",
+          "sourceHash": "680d5726a8b24f06fb5c783bd041d0fd945b1f7492228b9ba92dacb9fd2ef39a",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Тоннель на дороге Рейна (Rein Road), район Кувадзима, Хакусан",
+            "sourceHash": "39f234431c5d0b9fe3bcabce1d89c4eff576adfc0e5859048ee85edabb82535a",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Неполный череп. Сохранились левые верхнечелюстная, слёзная и скуловая кости, левая и правая носовые кости, правая лобная, левая пальпебральная и квадратная кости, часть предлобной кости, боковая затылочная кость с задней ушной, основная клиновидная кость, левая зубная кость, зубы верхнечелюстной и зубной костей, а также другие неопределимые фрагменты черепа.",
+            "sourceHash": "7e69fae16c7921c1e50c2d45879c53a92142f499e15f3e44b150166149cee36f",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Albertaceratops": {
+    "displayName": {
+      "text": "Альбертацератопс",
+      "sourceHash": "16fabaf13f34b637c22920e803f886716d059bc35c7a2bcfe4e782679fa6b123",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Albertaceratops («рогатая морда из Альберты») — род цератопсов подсемейства Centrosaurinae, названный Райаном в 2007 году. Эти динозавры жили в кампанском веке позднего мела на территории современной Канады. Их остатки известны из формации Олдмен. Единственный вид — Albertaceratops nesmoi. Albertaceratops был четвероногим растительноядным динозавром. Длину его тела оценивают примерно в 5,8 м.",
+      "sourceHash": "e58677338b06d575de15e8656529d9320c3f6d52386e7bfe7dec953bc1a0bcf4",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "Название «рогатая морда из Альберты» образовано от названия канадской провинции Альберта и греческих keras («рог») и ops («лицо»).",
+      "sourceHash": "f259122d078e9d31d1318ce1374551027ce5e316af90fcc1917f8e126e46f6ae",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "13da05a863814555eab8640fe5c00219685153fd2d5532d39747d926c5a3fd3d": {
+        "text": "На носовых костях имеется низкий толстый удлинённый бугор с длинным основанием. В отличие от других центрозаврин, его части остаются несросшимися до поздних стадий онтогенеза.",
+        "sourceHash": "13da05a863814555eab8640fe5c00219685153fd2d5532d39747d926c5a3fd3d",
+        "status": "machine-translated"
+      },
+      "f9dfad7efa4d336187372cb1fc1791ab3651167497df64f43c859acd032b0697": {
+        "text": "Невидоизменённые костные стержни заглазничных рогов, достигшие взрослых размеров, удлинённые и массивные, с широким основанием, направлены вперёд и в стороны.",
+        "sourceHash": "f9dfad7efa4d336187372cb1fc1791ab3651167497df64f43c859acd032b0697",
+        "status": "machine-translated"
+      },
+      "4ab54fdee6ec46499c2341fdfdc10487b29ffbd95b1eac14c5657c9c0eff1d68": {
+        "text": "От заднебокового края теменных костей отходит пара крупных пахиостотических отростков с широким основанием (отростки P3). Они уплощены в дорсовентральном направлении и изогнуты вперёд.",
+        "sourceHash": "4ab54fdee6ec46499c2341fdfdc10487b29ffbd95b1eac14c5657c9c0eff1d68",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Albertaceratops nesmoi": {
+        "etymology": {
+          "text": "Вид назван в честь Сесила Несмо, владельца ранчо из Мэниберриса (Альберта), который помогал искателям окаменелостей в этом районе.",
+          "sourceHash": "c6b00ed87012abf0434cc93cf4d4620ce09c0536082caa352c875b59d6344c9e",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Пастбищный резерват Пинхорн (Pinhorn Grazing Reserve)",
+            "sourceHash": "8238d7809d9f3a2adc48532ce0eeeeaa683c284a9cd778ac9aab4ee23138a3ca",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Почти полный череп. Элементы посткраниального скелета не найдены.",
+            "sourceHash": "45d2265f6d89a6eaa44ee9a8c51f14a28ed4a2abe41c300977351e9e22f71cd1",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Albertadromeus": {
+    "displayName": {
+      "text": "Альбертадромей",
+      "sourceHash": "dd00dae26d32fca8b0e0431142424d1a66d6d6c1b42023d3d64eaae0da42fe52",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Albertadromeus («бегун из Альберты») — род птицетазовых динозавров подсемейства Orodrominae, названный Брауном и коллегами в 2013 году. Эти динозавры жили в кампанском веке позднего мела на территории современной Канады. Их остатки известны из формации Олдмен. Единственный вид — Albertadromeus syntarsus. Albertadromeus был двуногим растительноядным динозавром. Длину его тела оценивают примерно в 1,3 м.",
+      "sourceHash": "eab3c4d2524ba4925145955bcfd6b59e6f3058abfa13adee319c0bd239548fdf",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "Название «бегун из Альберты» образовано от названия канадской провинции Альберта и греческого dromeus («бегун»).",
+      "sourceHash": "7f7ef401b93879fd6dcff7b2760bde599d35db4bb907e204f6a0b250c2f12bf6",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "e40fa389b9c730bb4a1fde1c4587bb574a569994ae0b560d8a6ab79c655be13b": {
+        "text": "Дистальная часть малоберцовой кости редуцирована до тонкой костной пластинки, сросшейся с передней поверхностью большеберцовой кости на протяжении дистальной трети её длины.",
+        "sourceHash": "e40fa389b9c730bb4a1fde1c4587bb574a569994ae0b560d8a6ab79c655be13b",
+        "status": "machine-translated"
+      },
+      "a819ec2ec66d9a455ba820a752cbc0962e2b764d725615d0aaa567e7268c2f94": {
+        "text": "Выраженный кнемиальный гребень выступает как в переднелатеральном, так и в дорсальном направлении. Из-за этого верхний край проксимального конца большеберцовой кости наклонён назад.",
+        "sourceHash": "a819ec2ec66d9a455ba820a752cbc0962e2b764d725615d0aaa567e7268c2f94",
+        "status": "machine-translated"
+      },
+      "8ad2b8c32ce90514836ef8f740031df8c1c49844848e36d43f55728c49eb8781": {
+        "text": "Латеральный мыщелок проксимального конца большеберцовой кости сильно выступает и отчётливо разделён на две лопасти.",
+        "sourceHash": "8ad2b8c32ce90514836ef8f740031df8c1c49844848e36d43f55728c49eb8781",
+        "status": "machine-translated"
+      },
+      "efcc862cf5b038243c25dac4ecf25c2f74edb79d61fafef387320b2ccafbe568": {
+        "text": "У большеберцовой и бедренной костей плотное кортикальное вещество, а губчатое вещество редуцировано. На поперечном срезе видна полость, как у теропод.",
+        "sourceHash": "efcc862cf5b038243c25dac4ecf25c2f74edb79d61fafef387320b2ccafbe568",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Albertadromeus syntarsus": {
+        "etymology": {
+          "text": "От греческих syn («вместе») и tarsos («голеностоп»). Название означает «сросшийся голеностоп» и указывает на то, что дистальная часть малоберцовой кости редуцирована и срослась с дистальной частью большеберцовой кости.",
+          "sourceHash": "d03daf5e4c737500d9b731ed746f5595c7fc60f8473f29bb385bb659c17f47ba",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Канал-Крик (Canal Creek)",
+            "sourceHash": "7938395b7b7c9b816f8bedd80a914f966f0ce4fe7af571cec7838e24454c0c0c",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Элементы посткраниального скелета, найденные вместе. Изолированное шейное ребро, два спинных позвонка в естественном сочленении, изолированный хвостовой позвонок, окостеневшие сухожилия, левые большеберцовая и малоберцовая кости, фрагмент правой малоберцовой кости, фрагментарно сохранившиеся плюсневая кость и когтевая фаланга.",
+            "sourceHash": "95b53d078f0a5489573b6f5a5591b8c9fca97390992a711b643c7b705634d287",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Albertavenator": {
+    "displayName": {
+      "text": "Альбертавенатор",
+      "sourceHash": "37faeac0fefe8cfc8eba25e20480470b40442cb60ecf830eb2210ddb4dbc41dd",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Albertavenator («охотник из Альберты») — род теропод подсемейства Troodontinae, названный Эвансом и коллегами в 2017 году. По данным Open Paleo, эти динозавры жили с кампанского по маастрихтский век позднего мела на территории современной Канады. Их остатки известны из формации Хорсшу-Каньон. Единственный вид — Albertavenator curriei. Род описан по неполной левой лобной кости без заглазничного отростка. Albertavenator был двуногим хищником. Длину его тела оценивают примерно в 2,5 м. Некоторые аспекты классификации рода спорны.",
+      "sourceHash": "88cbbc965921bd3e0a8ae38a9268300ad8df57131c09f110e2b2f94c2bc99111",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "Albertavenator curriei описан по материалу лобной кости, который прежде относили к Troodon. По результатам филогенетического анализа это продвинутый представитель Troodontinae. Ривера-Сильва и коллеги (2026) включили его вместе с Xenovenator в новую трибу Troodontini. В Open Paleo эту трибу не выделяют как отдельный узел дерева. Вид отнесён к Troodontinae.",
+        "sourceHash": "1d903810bfda571dba38d1b06b9890e02efeb5661d4668fcad574af0fc3d89c5",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "Название «охотник из Альберты» образовано от названия канадской провинции Альберта и латинского venator («охотник»).",
+      "sourceHash": "73ddc9efd6812ea37160c092eb81962d71e623b591b158b86a78d379bee0da97",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "08e300a63d84922e25fc9c03e24b10882e3412ac921b8b8798039279223f7716": {
+        "text": "Главное надглазничное отверстие спереди ограничено участком контакта со слёзной костью. У всех остальных троодонтид оно целиком окружено лобной костью.",
+        "sourceHash": "08e300a63d84922e25fc9c03e24b10882e3412ac921b8b8798039279223f7716",
+        "status": "machine-translated"
+      },
+      "181d1d0d08cfb9567961f507a703c96f459642b29ee1aea71b81766ad5d534d8": {
+        "text": "Наружная (эктокраниальная) поверхность лобной кости относительно короче, чем у всех известных троодонтид. Отношение длины к ширине меньше 1,3.",
+        "sourceHash": "181d1d0d08cfb9567961f507a703c96f459642b29ee1aea71b81766ad5d534d8",
+        "status": "machine-translated"
+      },
+      "3204b1d70142cdc4c8ad9d20586768be898033243605db11ead99ea5e5e39008": {
+        "text": "В области лобно-теменного контакта увеличенный языковидный выступ лобной кости тянется медиально и в значительной степени перекрывает латеральную часть межлобного (переднего) отростка теменной кости.",
+        "sourceHash": "3204b1d70142cdc4c8ad9d20586768be898033243605db11ead99ea5e5e39008",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Albertavenator curriei": {
+        "etymology": {
+          "text": "Вид назван в честь Филипа Дж. Карри, который много работал над позднемеловыми тероподами Альберты. Его исследования сходства троодонтид и птиц способствовали изучению клады Paraves.",
+          "sourceHash": "b36d978a9c3c52d08969706e9ee51c9614784796db2ac77dcef69c88f1ef47ed",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "В 25 м к северо-востоку от костеносного слоя Блерио-Ферри (Bleriot Ferry)",
+            "sourceHash": "b919109183c46f17f6b472a0d3b1fd3ad73a601265f9644839de9200191e6dfb",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Неполная левая лобная кость без заглазничного отростка.",
+            "sourceHash": "d19456d7ab4925f5f201e51bd202ab19020ce62439a375bb10fa60b634862e9f",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Albertonykus": {
+    "displayName": {
+      "text": "Альбертоник",
+      "sourceHash": "03ae79c60b4faad5768e5f30477c04ea60b5cd471415f054a053215a1b967db8",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Albertonykus («коготь из Альберты») — род теропод семейства Alvarezsauridae, названный Лонгричем и Карри в 2009 году. Эти динозавры жили в маастрихтском веке позднего мела на территории современной Канады. Их остатки известны из формации Хорсшу-Каньон. Единственный вид — Albertonykus borealis. Род описан по левой локтевой кости. Albertonykus был двуногим хищником. Длину его тела оценивают примерно в 1,1 м.",
+      "sourceHash": "151d4b694d405b172d86bb53bd85aef287a9795bd8280385a615ec1dd6281272",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "Название «коготь из Альберты» образовано от названия канадской провинции Альберта и греческого onyx (родительный падеж onykos) со значением «коготь».",
+      "sourceHash": "1466a49ac5257a9b3d11c0625631d9cfd1235d7c4951e2ee1cb9ab7cc19bb7e3",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "5fed8ab94dc2afca495e837a5ffaa196f6cf49557e826b355af0f689a5174dae": {
+        "text": "Локтевая кость чрезвычайно широкая. Её максимальная ширина составляет 35 % длины.",
+        "sourceHash": "5fed8ab94dc2afca495e837a5ffaa196f6cf49557e826b355af0f689a5174dae",
+        "status": "machine-translated"
+      },
+      "edc2770bbf48cb7b002861f1557311c604265cd622f16b481fab8e1ddc5a5873": {
+        "text": "На медиальном крае локтевой кости расположен отчётливый бугорок. У других альваресзавров он отсутствует или слабо выражен и имеет вид небольшого гребня.",
+        "sourceHash": "edc2770bbf48cb7b002861f1557311c604265cd622f16b481fab8e1ddc5a5873",
+        "status": "machine-translated"
+      },
+      "c64910a4f26648858c0f80518796590da2578f0696a164d9326f2bb01fadf41e": {
+        "text": "На когтевой фаланге I пальца кисти имеются Y-образные боковые борозды, отсутствующие у азиатских и южноамериканских альваресзавров.",
+        "sourceHash": "c64910a4f26648858c0f80518796590da2578f0696a164d9326f2bb01fadf41e",
+        "status": "machine-translated"
+      },
+      "4b3808f2aba875fc1a4b6fbd353c72a67674914d2cc6ace39a368d7a6a0e2185": {
+        "text": "Вентральная борозда когтевой фаланги I пальца кисти тянется проксимально до уровня вентральных отверстий, то есть дальше, чем у Mononykus.",
+        "sourceHash": "4b3808f2aba875fc1a4b6fbd353c72a67674914d2cc6ace39a368d7a6a0e2185",
+        "status": "machine-translated"
+      },
+      "4813a8a39e57573323cc8d6734107a78bacf3afdfcc5e8e5fbbfa3759d2c2bed": {
+        "text": "На теле III плюсневой кости имеется острый продольный вентральный киль, дорсальная поверхность плоская и не расширена. У азиатских таксонов вентральная поверхность округлая, а дорсальная расширена.",
+        "sourceHash": "4813a8a39e57573323cc8d6734107a78bacf3afdfcc5e8e5fbbfa3759d2c2bed",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Albertonykus borealis": {
+        "etymology": {
+          "text": "Название означает «север» и указывает на северное положение места находки в канадской провинции Альберта.",
+          "sourceHash": "49edf987408fa22994503f4137e439452c6fc47abce5fbd9ae320abbc6a28ea6",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Слой с костями Albertosaurus (Albertosaurus Bonebed), Драй-Айленд-Баффало-Джамп (Dry Island Buffalo Jump)",
+            "sourceHash": "aae30c37416250f52dc78caef99ae4446c9e0617fd8d09f238b44ec119854b0c",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Левая локтевая кость.",
+            "sourceHash": "63003d4626ba6c885fb988ad1f145a657e2b5477101b94b6b90997a55900fd18",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Albertosaurus": {
+    "displayName": {
+      "text": "Альбертозавр",
+      "sourceHash": "212221d55508a2cfe70f23140ae9e822d5d1fef05334b71bcf70102bbd8570bb",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Albertosaurus («ящер из Альберты») — род теропод подсемейства Albertosaurinae, названный Осборном в 1905 году. Он жил с кампанского по маастрихтский век позднего мела на территории современной Канады. Его остатки найдены в формации Хорсшу-Каньон (Horseshoe Canyon). Единственный вид — Albertosaurus sarcophagus. Albertosaurus был двуногим хищником. Оценочная длина тела составляет от 8 до 10 м.",
+      "sourceHash": "4b4cf8b3868ab52e1578cf928bcad2c52809093c8834c8ec687e5d90e0a05c9a",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "Название образовано от названия канадской провинции Альберта и греческого sauros («ящер»). Оно означает «ящер из Альберты».",
+      "sourceHash": "cce4a6650868247c7e430c33d5e0b92471b293b2be4b07a2eea3d7ba23e031d9",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "c9dfca279b52e17a629001f5d6aef1f869e8145d6f5c292d1d4d45e3cf3c2df5": {
+        "text": "На ветви нижней челюсти между зубами нет треугольных костных пластинок.",
+        "sourceHash": "c9dfca279b52e17a629001f5d6aef1f869e8145d6f5c292d1d4d45e3cf3c2df5",
+        "status": "machine-translated"
+      },
+      "e531ed6e203d1203df566de1de8e7b488393a000e63ce7b83bbf015edf50ba4f": {
+        "text": "Число передних зубов с усечённой коронкой сократилось до одной пары мелких зубов.",
+        "sourceHash": "e531ed6e203d1203df566de1de8e7b488393a000e63ce7b83bbf015edf50ba4f",
+        "status": "machine-translated"
+      },
+      "56d6db680c2d5d5c23c0e909202884ce590b40a9b316e74888a00a1f149e6ed9": {
+        "text": "На нижней челюсти 15 зубов, в том числе один мелкий передний зуб, усечённый сзади.",
+        "sourceHash": "56d6db680c2d5d5c23c0e909202884ce590b40a9b316e74888a00a1f149e6ed9",
+        "status": "machine-translated"
+      },
+      "abc7885523a7a2745f6b04d70fdedc8873cc86842e545cb81e7a6d1f4d492222": {
+        "text": "Перегородки между альвеолами зубов нижней челюсти редуцированы. Основные альвеолярные борозды расположены на внутренней поверхности наружной стенки зубной кости. На альвеолярной пластинке борозды развиты слабо или отсутствуют.",
+        "sourceHash": "abc7885523a7a2745f6b04d70fdedc8873cc86842e545cb81e7a6d1f4d492222",
+        "status": "machine-translated"
+      },
+      "f726f44d1abc3f182d01332f4fa0f1039ed577881cf0ddc7194fc9db6709077c": {
+        "text": "В черепе два предглазничных отверстия. В нижней челюсти, согласно Open Paleo, выделяется самостоятельная кость (presplenial).",
+        "sourceHash": "f726f44d1abc3f182d01332f4fa0f1039ed577881cf0ddc7194fc9db6709077c",
+        "status": "machine-translated"
+      },
+      "b2989446602e5d00a107cd9d988ec2c588e45edc0a8bd7a935acb530a40079c6": {
+        "text": "Зубы сжаты с боков, в поперечном сечении линзовидные, а в верхней части имеют более округлое овальное сечение. У основания они загнуты назад. Оба края зазубрены.",
+        "sourceHash": "b2989446602e5d00a107cd9d988ec2c588e45edc0a8bd7a935acb530a40079c6",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Albertosaurus sarcophagus": {
+        "etymology": {
+          "text": "От греческого sarkophagos («плотоядный»).",
+          "sourceHash": "500fdd40f61308adc26e121c9a2e1c76c964b1c1cb1da4b40b1fae260a7306dc",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Ручей Ни-Хилс (Knee Hills Creek), река Ред-Дир",
+            "sourceHash": "b15191049760a4bf3d93a00f66855c976033ca570e9ca4bafa72a021214ceb40",
+            "status": "machine-translated"
+          },
+          "notes": {
+            "text": "Russell (1970) относит голотип к пачке A нижней части формации Эдмонтон, а паратип CMN 5601 — к пачке B. Таким образом, типовая серия происходит с двух разных стратиграфических уровней. Ни в одной из работ, приведённых для этого таксона, пачки с буквенными обозначениями не сопоставлены с семью пачками, которые Eberth и Braman (2012) выделили взамен прежних и которым дали собственные названия. Костеносный слой с остатками Albertosaurus в Драй-Айленд-Баффало-Джамп действительно залегает в пачке Толман, но эти отнесённые к роду остатки происходят из слоёв значительно выше уровня типового местонахождения.",
+            "sourceHash": "e4c24d8895aae2527860302dce5a56bc7cce287e39bedf7235c01e8ffb980fc4",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Череп (CMN 5600). Котип — череп меньшего размера.",
+            "sourceHash": "07a17e6405e6602b91f51bbb17d1a5fb23eb1616135f35a8f41704a96261e7f7",
+            "status": "machine-translated"
+          }
+        }
+      }
+    },
+    "notable_specimens": {
+      "[\"ROM 807\"]": {
+        "significance": {
+          "text": "Неполный скелет без черепа, первоначально голотип A. arctunguis, позднее отнесённый к A. sarcophagus. Примечателен патологическими изменениями — глубоким отверстием в крыле подвздошной кости и экзостозом на IV плюсневой кости левой стопы. Экземпляр также исследовали на наличие усталостных переломов.",
+          "sourceHash": "348dc2a2fc838cc4b04b68f49147db484b2d6affbbccd18f6adc3ab905c04beb",
+          "status": "machine-translated"
+        }
+      },
+      "[\"TMP 2022.007.0040\"]": {
+        "significance": {
+          "text": "Самый маленький из описанных черепов Albertosaurus, кости которого найдены вместе. Он принадлежал незрелой особи возрастом не менее восьми лет и длиной около 6 м. Незажившие следы зубов на нижней челюсти больше всего соответствуют зубам дромеозаврида. Это первое документированное свидетельство того, что дромеозаврид питался плотью тираннозаврида.",
+          "sourceHash": "bdee9cc634ae82689675046ccf79b55468e118902defece02957095c7f004e7f",
+          "status": "machine-translated"
+        }
+      }
+    }
+  },
+  "Albinykus": {
+    "displayName": {
+      "text": "Альбиникус",
+      "sourceHash": "38f9f55a706fb3e9f193b78140b9e72cbe82a80524b2eb07b0379e2920e03102",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Albinykus — род теропод подсемейства Parvicursorinae, названный Несбиттом и коллегами в 2011 году. Он жил с сантонского по кампанский век позднего мела на территории современной Монголии. Его остатки найдены в формации Жавхлант (Javkhlant). Единственный вид — Albinykus baatar. Albinykus был двуногим хищником. Длину его тела оценивают примерно в 0,8 м.",
+      "sourceHash": "7eabaa004570c782b9e16f2437de200549297ff5c716c51bb53ff33d12c16781",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От монгольского albin («блуждающие огни» — так монгольские шаманы называют световые явления в пустыне Гоби) и греческого onyx («коготь»).",
+      "sourceHash": "f59ca0c96314ea6f899036d733fae49c7e01ef36c94e73e11bc6d302d6f9bba7",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "311056f9559ef1243c6c0c549f5445db887b19313e0e9609b671b2d595c13526": {
+        "text": "Короткая I плюсневая кость с округлым проксимальным концом. У Alvarezsaurus и Patagonykus эта кость неизвестна.",
+        "sourceHash": "311056f9559ef1243c6c0c549f5445db887b19313e0e9609b671b2d595c13526",
+        "status": "machine-translated"
+      },
+      "d18c6b5efdd0732cfc07ba953c69861a630d7ded9776af2585a8f6ac87454a0b": {
+        "text": "На малоберцовой кости хорошо выражен бугорковидный гребень для прикрепления подвздошно-малоберцовой мышцы (m. iliofibularis). Его относительный размер больше, чем у других альваресзаврид.",
+        "sourceHash": "d18c6b5efdd0732cfc07ba953c69861a630d7ded9776af2585a8f6ac87454a0b",
+        "status": "machine-translated"
+      },
+      "3f79faac97836c9ff0d172d0cea2acff40d0298cd7dca7a91da2afbae4ecd705": {
+        "text": "Фаланга IV-4 длиннее каждой из фаланг IV-2 и IV-3.",
+        "sourceHash": "3f79faac97836c9ff0d172d0cea2acff40d0298cd7dca7a91da2afbae4ecd705",
+        "status": "machine-translated"
+      },
+      "d3e82dbb9a205384c623e897269f14f878db384d8a0654a22f28b860acb0d873": {
+        "text": "На передней поверхности восходящего отростка таранной кости проходит глубокая борозда.",
+        "sourceHash": "d3e82dbb9a205384c623e897269f14f878db384d8a0654a22f28b860acb0d873",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Albinykus baatar": {
+        "etymology": {
+          "text": "От монгольского baatar («герой» или «воин»).",
+          "sourceHash": "fdff9c1fd751c8ec6c7d1e5c87ecea7285e5ed008852ee41b7d7edaefd37ffc3",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Хугэнэтжавхлант (Khugenetjavkhlant)",
+            "sourceHash": "91aa4437e7da9834bfd5db5d773965af69323616484dd8566f6f13fd596291a3",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Задние конечности в естественном сочленении. Сохранились части правой подвздошной кости, неполная седалищная кость, фрагменты правой бедренной кости, почти полные правая и левая большеберцовые кости, проксимальные части малоберцовых костей и полностью сохранившиеся правая и левая стопы.",
+            "sourceHash": "1cf275c0049615da46d3c406c2edddf27f039faa27f46a6b0468ac22823e9976",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Alcmonavis": {
+    "displayName": {
+      "text": "Алькмонавис",
+      "sourceHash": "f7c905191cce658e70097d19d0504a0b1ae6a3082db540ccdb7c1d65db8d8068",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Alcmonavis — род динозавров из клады Avialae, названный Раухутом и коллегами в 2019 году. Его систематическое положение точно не установлено. Он жил в титонском веке поздней юры на территории современной Германии. Его остатки найдены в формации Мёрнсхайм (Mörnsheim). Единственный вид — Alcmonavis poeschli. Род описан по почти полному скелету правого крыла, часть костей которого вышла из естественного сочленения. Некоторые вопросы классификации рода остаются спорными.",
+      "sourceHash": "6c0ceb29fb71af55357217ebc81f13052e23c7b406a4e1b5ceb83f2e40f92bd1",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "Самостоятельность рода Alcmonavis оспаривается. Rauhut, Tischlinger и Foth (2019) выделили этот род по изолированному правому крылу из формации Мёрнсхайм. Они выявили отличия от Archaeopteryx и по результатам анализа поместили Alcmonavis ближе к кроновой группе. По мнению O’Connor и Marugán-Lobón (2026), диагностические признаки Alcmonavis объясняются условиями захоронения и сохранности либо индивидуальным развитием, а все известные представители Avialae из Зольнхофена относятся к Archaeopteryx. Foth и Rauhut (2026) приняли часть возражений, но сохранили род, пересмотрев его диагноз. По результатам их анализа экземпляр вновь оказался за пределами рода Archaeopteryx.",
+        "sourceHash": "6367e613e7fee7a1683aafb53f07ae075475cd92feecf2756b0161e6d3f85d1a",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "От Alcmona — древнего кельтского названия реки Альтмюль, протекающей через основную область выходов зольнхофенских известняков, и латинского avis («птица»).",
+      "sourceHash": "f99d73fd971f6a49f1b26cc540d8e86327eb41321769b68c686ca359fe01096d",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "d98a9a754f3b2a9e9237627df3ec43f6f9fc9b4ae26ba9c37b5bfd57c68f3767": {
+        "text": "Проксимальная часть плечевой кости расположена под углом около 38° к её диафизу.",
+        "sourceHash": "d98a9a754f3b2a9e9237627df3ec43f6f9fc9b4ae26ba9c37b5bfd57c68f3767",
+        "status": "machine-translated"
+      },
+      "d2debf04e4267fc343cad0621c466d8372732304671f587883541754176aaf83": {
+        "text": "На дельтопекторальном гребне плечевой кости есть фасетка для прикрепления мышцы m. deltopectoralis.",
+        "sourceHash": "d2debf04e4267fc343cad0621c466d8372732304671f587883541754176aaf83",
+        "status": "machine-translated"
+      },
+      "0a77342224c7ab5d28c88a34b834e3d4fbf2bf29583d643b4a8f86a1cd91e082": {
+        "text": "У локтевой кости одна чётко очерченная овальная вогнутая проксимальная суставная впадина и небольшой латеральный бугорок.",
+        "sourceHash": "0a77342224c7ab5d28c88a34b834e3d4fbf2bf29583d643b4a8f86a1cd91e082",
+        "status": "machine-translated"
+      },
+      "820ce3ca999b7502b512887a3d6b5cfb5dca3ce47f575877a5de2ba4d042664f": {
+        "text": "Лучевая кость тонкая, её диаметр составляет менее 0,5 диаметра локтевой кости.",
+        "sourceHash": "820ce3ca999b7502b512887a3d6b5cfb5dca3ce47f575877a5de2ba4d042664f",
+        "status": "machine-translated"
+      },
+      "0af64313826f28e35a737a03c250c93563348fcc477a1cb5db8ac1635107e86f": {
+        "text": "В проксимальной части лучевой кости расположен крупный гребневидный бугорок для прикрепления двуглавой мышцы плеча.",
+        "sourceHash": "0af64313826f28e35a737a03c250c93563348fcc477a1cb5db8ac1635107e86f",
+        "status": "machine-translated"
+      },
+      "2dce8b92cb2a9d7950ffc5c367c7c3ebfff1f45bf3b59985fe2cad6b8f1a27ae": {
+        "text": "На когтевых фалангах кисти вблизи суставной поверхности расположены сильно развитые бугорки для прикрепления сгибателей, расширенные в ладонном и поперечном направлениях.",
+        "sourceHash": "2dce8b92cb2a9d7950ffc5c367c7c3ebfff1f45bf3b59985fe2cad6b8f1a27ae",
+        "status": "machine-translated"
+      },
+      "3034ced05db5000b950e15d330f453815b7d557ed77e3a532af5be42b901e4cf": {
+        "text": "Дорсальный край когтевой фаланги I пальца кисти дугообразно поднимается выше проксимальной суставной поверхности.",
+        "sourceHash": "3034ced05db5000b950e15d330f453815b7d557ed77e3a532af5be42b901e4cf",
+        "status": "machine-translated"
+      },
+      "e378ca5008f14e6e7c5e14091386549464c80376c8b239dc451e0286e36cabbd": {
+        "text": "Дорсальный край когтевой фаланги II пальца кисти находится на одном уровне с проксимальной суставной поверхностью.",
+        "sourceHash": "e378ca5008f14e6e7c5e14091386549464c80376c8b239dc451e0286e36cabbd",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Alcmonavis poeschli": {
+        "etymology": {
+          "text": "Вид назван в честь Роланда Пёшля (Roland Pöschl), который руководит раскопками на Шаудиберге и нашёл этот экземпляр.",
+          "sourceHash": "da6ea9fc7f40dd7135ab1044358c089268c667e09332f3adb22159c50da5a422",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Старый карьер Шёпфель (Schöpfel), Шаудиберг, Мюльхайм",
+            "sourceHash": "80fc66c07cf373c8c8a24e80e9ea189767b3be311ffd55a8e5b271d84f5e2f15",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Почти полный скелет правого крыла, часть костей которого вышла из естественного сочленения.",
+            "sourceHash": "e1ae7579aa09de161a4acf7d16a766632b043a1aefcb6ec911dc038bbf923bb7",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Alcovasaurus": {
+    "displayName": {
+      "text": "Альковазавр",
+      "sourceHash": "5d678b1cef31eb4700c3abea719c62d92deff22b01df50cb5dc370c1658842a3",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Alcovasaurus — род стегозавров семейства Stegosauridae, названный Гальтоном и Карпентером в 2016 году. Положение рода внутри семейства точно не установлено. Он жил с кимериджского по титонский век поздней юры на территории современных США. Его остатки найдены в формации Моррисон. Единственный вид — Alcovasaurus longispinus, первоначально названный Stegosaurus longispinus. Alcovasaurus был четвероногим растительноядным динозавром. Длину его тела оценивают примерно в 6,5 м.",
+      "sourceHash": "4ef8c26b392d76990a7b7c59d75ed4f1a33e39d8c232b232b6c510968bf3acdf",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "Род назван по населённому пункту Алкова (Вайоминг), где был обнаружен голотип.",
+      "sourceHash": "c51edf6616f0694df0502778f1a38e524f9cc9d77d63af2584f95976d3e904df",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "e959828dadc4df2b23a315e9b03ed82ee7b00219c1ed31d6a89ea11b8f858f90": {
+        "text": "Поперечные отростки есть на всех хвостовых позвонках вплоть до дистальных.",
+        "sourceHash": "e959828dadc4df2b23a315e9b03ed82ee7b00219c1ed31d6a89ea11b8f858f90",
+        "status": "machine-translated"
+      },
+      "bf0b48d77101d9a54106720633eaf682ee2d80e70dd72ef3bb30115ca43c2bac": {
+        "text": "Тела дистальных хвостовых позвонков короткие в переднезаднем направлении, их высота превышает длину.",
+        "sourceHash": "bf0b48d77101d9a54106720633eaf682ee2d80e70dd72ef3bb30115ca43c2bac",
+        "status": "machine-translated"
+      },
+      "3143d381edb4bf4a69ca14a716f85c46ce7871cef48770789137f9475da156b2": {
+        "text": "Суставная поверхность мыщелков бедренной кости почти целиком расположена на её дистальной поверхности.",
+        "sourceHash": "3143d381edb4bf4a69ca14a716f85c46ce7871cef48770789137f9475da156b2",
+        "status": "machine-translated"
+      },
+      "3a43ecfd89d8f28e425bafa412338219055ac48e9d47d9a72fc2b8bd94ef2fa2": {
+        "text": "В дистальной части хвоста две пары сильно удлинённых кожных костных шипов (около 90 % длины бедренной кости) с почти равными по размеру основаниями и тонкими стержнями.",
+        "sourceHash": "3a43ecfd89d8f28e425bafa412338219055ac48e9d47d9a72fc2b8bd94ef2fa2",
+        "status": "machine-translated"
+      },
+      "fcf354673a11153a9dc8ff22e18737ab37c34c6bd349348191dfd12a75d11839": {
+        "text": "Кожные костные шипы задней пары на хвосте наиболее широки примерно на уровне 25 % длины. Над основанием имеется перехват.",
+        "sourceHash": "fcf354673a11153a9dc8ff22e18737ab37c34c6bd349348191dfd12a75d11839",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Alcovasaurus longispinus": {
+        "etymology": {
+          "text": "От латинских longus («длинный») и spina («шип»). Название указывает на удлинённые хвостовые шипы.",
+          "sourceHash": "f2136236164c0d381eeac01e3b86ef932612621e99856863043ddfce65e99ea5",
+          "status": "machine-translated"
+        },
+        "synonyms": {
+          "[\"Natronasaurus longispinus\",\"nomen nudum\"]": {
+            "reason": {
+              "text": "Роман Уланский (2014) предложил это название для «Stegosaurus» longispinus Gilmore, 1914 в самостоятельно выпущенной электронной публикации. Независимая организация не архивировала эту публикацию, у неё не было ISSN. На этом основании в Open Paleo название считают недействительным со ссылкой на статью 8.5.3 МКЗН. Galton и Carpenter (2016) предложили для того же материала действительное родовое название Alcovasaurus взамен прежнего.",
+              "sourceHash": "56fbe01ad4bc176c54efca912c812cea0dcc962be60278fbc24b123d178b20db",
+              "status": "machine-translated"
+            }
+          }
+        },
+        "location": {
+          "locality": {
+            "text": "Карьер Рида (Reed’s Stegosaurus Quarry), примерно в 1,5 мили к востоку от Алковы",
+            "sourceHash": "c9f7ac6cc099a290397a43e379548942e8193aa0f3827ffe0a50d547aa0c76fd",
+            "status": "machine-translated"
+          },
+          "notes": {
+            "text": "Карьер находился примерно в 2,4 км к востоку от Алковы, у водохранилища Алкова в округе Натрона. Вновь найти карьер не удалось — «попытки сотрудников UW установить его местоположение не увенчались успехом» (Galton и Carpenter, 2016, с. 186). Положение карьера в разрезе определили по фотографиям. Согласно личному сообщению, судя по снимкам, карьер находился «относительно высоко в разрезе формации Моррисон», на уровне, «эквивалентном верхней части пачки Браши-Бейсин на плато Колорадо» (с. 186). В формальном описании указано «неизвестное местонахождение в верхней части отложений, эквивалентных пачке Браши-Бейсин формации Моррисон (верхняя юра, кимериджский и титонский ярусы)» (с. 189). Sánchez-Fenollosa и Cobos (2025) указывают для вида «кимериджский и титонский ярусы, формация Моррисон, США» (с. 182).",
+            "sourceHash": "b37e446554991247b741194e7f9d1f2b8b67356eed27d26702984f4ce1ec9905",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Правая бедренная кость и слепки задней пары кожных костных шипов хвоста. В 1920-х годах вода разрушила бо́льшую часть исходного экземпляра.",
+            "sourceHash": "5f2fe92eec13a80d507398f9ce67cb34007a5208fd85aa545b275be9cd8f2d69",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Alectrosaurus": {
+    "displayName": {
+      "text": "Алектрозавр",
+      "sourceHash": "6102c42467a62621a02410c612bf60ca3fb34c8061b9b856c4d40e2eb91fb4a6",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Alectrosaurus («одинокий ящер») — род теропод надсемейства Tyrannosauroidea, названный Гилмором в 1933 году. Он жил с коньякского по маастрихтский век позднего мела на территории современного Китая. Его остатки найдены в формации Ирэн-Дабасу (Iren Dabasu). Единственный вид — Alectrosaurus olseni. Мейдер и Брэдли переописали его в 1989 году. Alectrosaurus был двуногим хищником. Оценочная длина тела составляет от 5 до 6 м.",
+      "sourceHash": "27be5a34927224c8fcb2fd3936b3380ecf71a0f21b980b76f7d9e3dbda5f8ec6",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От греческих alektros («без пары» или «неженатый», отсюда «одинокий») и sauros («ящер»). Название означает «одинокий ящер».",
+      "sourceHash": "a8041c9bdcac0ce0b905f6586dcca84ab78adab139511e026dcc5d8a6e8edf65",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "29a3d855151d74356f4e1bd55db2db34131dffdc2b02b62b9d45b6023110452a": {
+        "text": "Отношение длины III пальца стопы к длине III плюсневой кости меньше, чем у большинства других тираннозавров.",
+        "sourceHash": "29a3d855151d74356f4e1bd55db2db34131dffdc2b02b62b9d45b6023110452a",
+        "status": "machine-translated"
+      },
+      "b0457f970665caa092ee0fb4863d16b82f78b0b804ab54f830db99155b808097": {
+        "text": "Задний край дистального мыщелка III плюсневой кости очерчен отчётливым выступом. Из-за этого с медиальной стороны дистальная суставная поверхность не переходит плавно в диафиз, как у Albertosaurus, Tyrannosaurus и Struthiomimus.",
+        "sourceHash": "b0457f970665caa092ee0fb4863d16b82f78b0b804ab54f830db99155b808097",
+        "status": "machine-translated"
+      },
+      "7c70ec5010990856caff896bf64271c6c7fde8e18ba967f7c8af1b7feb98ad72": {
+        "text": "Бугорки для прикрепления сгибателей на III и IV пальцах стопы относительно крупнее, чем у Albertosaurus. Они выступают назад почти вровень с вентральным краем суставной фасетки.",
+        "sourceHash": "7c70ec5010990856caff896bf64271c6c7fde8e18ba967f7c8af1b7feb98ad72",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Alectrosaurus olseni": {
+        "etymology": {
+          "text": "Вид назван в честь Джорджа Олсена, помощника палеонтолога, который в 1923 году нашёл в Монголии первые экземпляры этого динозавра.",
+          "sourceHash": "a49c029915bbc64976ef6b9b52e98e4e87f8fc051d8c8f6aaa3d577e7b5a7a44",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Участок 136, Ирэн-Дабасу (Iren Dabasu)",
+            "sourceHash": "5b2315758d8535d587dbf1390827bf94ec49dff356573ed0cb18245d9e74f4a6",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Почти полная правая задняя конечность, включающая бедренную, большеберцовую, малоберцовую, таранную и пяточную кости и стопу. Под тем же номером зарегистрированы две когтевые фаланги кисти. Их принадлежность сомнительна, поэтому в составе экземпляра их оставляют лишь условно.",
+            "sourceHash": "12e49a3d741feb1fa147f0af3154cb1f335cc184c264ed2b3f0229d9d906c2a9",
+            "status": "machine-translated"
+          },
+          "notes": {
+            "text": "Gilmore (1933) описал вид по двум котипам, AMNH 6368 и AMNH 6554, найденным на участках примерно в 30 м друг от друга. Mader и Bradley (1989) установили, что остатки передней конечности AMNH 6368 не принадлежат представителю Tyrannosauroidea, и назначили лектотипом заднюю конечность AMNH 6554.",
+            "sourceHash": "a859c0bbbf937599f5cc385d00233b4eee173d4166b4b19da916c6263fd79bf9",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Aletopelta": {
+    "displayName": {
+      "text": "Алетопельта",
+      "sourceHash": "9f7f7debd865c37ab22308864c52384ca2df7e5fcd7d0d56cee015818b733c96",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Aletopelta («странствующий щит») — род анкилозавров семейства Ankylosauridae, названный Фордом и Киркландом в 2001 году. Он жил в кампанском веке позднего мела на территории современных США. Его остатки найдены в формации Пойнт-Лома. Единственный вид — Aletopelta coombsi. Aletopelta была четвероногим растительноядным динозавром. Оценочная длина тела составляет от 5 до 6 м.",
+      "sourceHash": "571f8a0a1d2970e6560379b6a5a3f2247a084ed3e9071a55e33fe0799d434d4d",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От греческих aletes («странник») и pelte («щит»). Название означает «странствующий щит» и указывает на дрейф террейна Полуостровных хребтов (Peninsular Ranges) к северу. Вместе с террейном экземпляр переместился из района напротив центральной части Мексики.",
+      "sourceHash": "d0f6baf79c992f5029a44bb06ae6eb0b97f5b769811223d02bd50d25c9751fc8",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "8ec0d5fada41657e8e131df9099e45c77f741529c44e7ef8288b63125a19b32b": {
+        "text": "Ширина зубов превышает их высоту. Коронки сжаты в губно-язычном направлении и шире, чем выше.",
+        "sourceHash": "8ec0d5fada41657e8e131df9099e45c77f741529c44e7ef8288b63125a19b32b",
+        "status": "machine-translated"
+      },
+      "8d052bfd6b9051ff8719600ca18d6562091a4dab98df7dd446279e7020015eb4": {
+        "text": "Бедренная кость значительно длиннее большеберцовой и малоберцовой. Отношение длины большеберцовой кости к длине бедренной составляет от 0,63 до 0,67.",
+        "sourceHash": "8d052bfd6b9051ff8719600ca18d6562091a4dab98df7dd446279e7020015eb4",
+        "status": "machine-translated"
+      },
+      "4f10593ec4d962b3fa10829143467f73dcbf179bd4e8911ddd5439513e762016": {
+        "text": "В стопе три плюсневые кости.",
+        "sourceHash": "4f10593ec4d962b3fa10829143467f73dcbf179bd4e8911ddd5439513e762016",
+        "status": "machine-translated"
+      },
+      "d636005de4a905844686e4cf8b12e6868a2d5749be29665d471e720a1d7e9a95": {
+        "text": "Подвздошные кости покрыты мозаикой многоугольных щитков с невысокими вершинами. Щитки соединены швами.",
+        "sourceHash": "d636005de4a905844686e4cf8b12e6868a2d5749be29665d471e720a1d7e9a95",
+        "status": "machine-translated"
+      },
+      "74f1f3390ed8a44ebf9cd451cda349fbe23adbed8ec9d639a5ab2467574375eb": {
+        "text": "В плечевой области расположен массивный шип с коротким остриём и плоским основанием без скоса.",
+        "sourceHash": "74f1f3390ed8a44ebf9cd451cda349fbe23adbed8ec9d639a5ab2467574375eb",
+        "status": "machine-translated"
+      },
+      "4241b83a509deab0e6bf7f1c944f8d3c09e4410e2f0f94d9cf362f8925220db4": {
+        "text": "Полые треугольные хвостовые щитки асимметричны в дорсовентральном направлении. Площадь дорсальной поверхности значительно больше площади вентральной.",
+        "sourceHash": "4241b83a509deab0e6bf7f1c944f8d3c09e4410e2f0f94d9cf362f8925220db4",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Aletopelta coombsi": {
+        "etymology": {
+          "text": "Вид назван в честь специалиста по палеонтологии позвоночных Уолтера Престона Кумбса-младшего в знак признания его многолетней научной работы.",
+          "sourceHash": "99be791b61979dab5bcda70b457a08b735854820107916a1d99598c449c49c99",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Местонахождение SDNHM 3392, Колледж-бульвар между Эль-Камино-Реал и Паломар-Эрпорт-роуд, Карлсбад",
+            "sourceHash": "679f624809a4da405ca6d8cfd38d316bf43e27b202b2d50014a2ee98cad3a167",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Восемь зубов, фрагменты лопаток, неполные плечевая и локтевая кости, возможный фрагмент правой лучевой кости, части левой и, возможно, правой седалищных костей, бедренные, большеберцовые и малоберцовые кости, четыре или пять неполных позвонков, невральные дуги спинных и крестцовых позвонков, фрагменты рёбер, часть тазового панциря в исходном положении и не менее 60 отдельных пластин панциря.",
+            "sourceHash": "3585536c756ca2511f6cb01f69724d2c2c7476f442bde57f6302a2c972d9d565",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Algoasaurus": {
+    "displayName": {
+      "text": "Алгоазавр",
+      "sourceHash": "79b9e98fbf3b79d3f81562bbca0373d89374bc8f1d4dbee0206c6fb233d4a0d4",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Algoasaurus — род динозавров из клады Eusauropoda, названный Брумом в 1904 году. Он жил с берриасского по валанжинский век раннего мела на территории современной ЮАР. Его остатки найдены в формации Кирквуд. Единственный вид — Algoasaurus bauri. Algoasaurus был четвероногим растительноядным динозавром. Длину его тела оценивают примерно в 9 м.",
+      "sourceHash": "8699e39bb37f7844c599902dd2e933687155ee7949aaf78ffc9cd3f8782dc6c5",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "Название образовано от названия залива Алгоа в ЮАР, вблизи которого нашли остатки этого динозавра, и греческого sauros («ящер»).",
+      "sourceHash": "6a6822cc2e7814982760272c604d39ce10f67994691965dde0140644d97923be",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "a1e38508971af8d7b12a955ad85406961fe7b8bc1ca7b230c03656599fe001a4": {
+        "text": "Четвёртый вертел бедренной кости заметно меньше, чем у Brontosaurus, Diplodocus и Morosaurus, что позволяет предположить менее мощную мускулатуру хвоста.",
+        "sourceHash": "a1e38508971af8d7b12a955ad85406961fe7b8bc1ca7b230c03656599fe001a4",
+        "status": "machine-translated"
+      },
+      "586a7cbacbbf922c51b421a498d79e9c5a85e68be3c2642b6fb7579e57ec3cd5": {
+        "text": "Полную длину бедренной кости оценивают примерно в 500 мм (около трети длины бедренной кости Diplodocus). В самом узком месте её поперечник составляет 120 мм.",
+        "sourceHash": "586a7cbacbbf922c51b421a498d79e9c5a85e68be3c2642b6fb7579e57ec3cd5",
+        "status": "machine-translated"
+      },
+      "ffbb139bc1fb78eb217e9dee1ffe750d61c2de5f948d18bef1162d2f93f4f43a": {
+        "text": "На остистом отростке заднего спинного позвонка пластинки образуют сложную систему, сходную с таковой у задних спинных позвонков Diplodocus.",
+        "sourceHash": "ffbb139bc1fb78eb217e9dee1ffe750d61c2de5f948d18bef1162d2f93f4f43a",
+        "status": "machine-translated"
+      },
+      "a12718f1c6f7c3036ff93ec0b85fa9aa41f4d30c4fb2712a1c2f9551e295a014": {
+        "text": "На телах позвонков имеются характерные углубления (плевроцели), известные у американских форм диплодоцид.",
+        "sourceHash": "a12718f1c6f7c3036ff93ec0b85fa9aa41f4d30c4fb2712a1c2f9551e295a014",
+        "status": "machine-translated"
+      },
+      "43a07a54493ed80bfcad1358c7dea0fa7a7c671ab915a7e165bb56cb90d26592": {
+        "text": "Нижняя половина лопатки по форме напоминает таковую у Brontosaurus. По оценке, наибольшая ширина целой лопатки составляла около 200 мм.",
+        "sourceHash": "43a07a54493ed80bfcad1358c7dea0fa7a7c671ab915a7e165bb56cb90d26592",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Algoasaurus bauri": {
+        "etymology": {
+          "text": "Название дано в честь залива Алгоа в ЮАР, близ которого обнаружили голотип, и незадолго до того скончавшегося американского палеонтолога Георга Баура.",
+          "sourceHash": "ecfb41d2656a7001277fd0e1a0d83bc606135e9c6e61362745e9e34cbc3f669e",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Карьер компании Port Elizabeth Brick and Tile Company, Деспатч (Despatch), близ Эйтенхахе (Uitenhage)",
+            "sourceHash": "2047f2242d6d2bbdd30413fb683cbd07be3fc8e1f1f509a71764461485ad33dd",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Фрагменты шейных, спинных и хвостовых позвонков, бедренная кость, лопатка, части рёбер и когтевая фаланга. Остатки извлечены из глинистой породы.",
+            "sourceHash": "e2ddf8f43446ef837369d44ae64c58d27d48bb2a60938c885f2eb7ee26f8ed08",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Alioramus": {
+    "displayName": {
+      "text": "Алиорам",
+      "sourceHash": "8e87ebab9c0cae6184f18abf26c0f660b0ad0c7c5bcdad422e627141ef9d554d",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Alioramus («иная ветвь») — род теропод подсемейства Tyrannosaurinae, названный Курзановым в 1976 году. Он жил в маастрихтском веке позднего мела на территории современной Монголии. Его остатки найдены в формации Нэмэгэт. Род включает 2 вида. Типовой вид — Alioramus remotus. Род описан по неполному черепу, четырём позвонкам из средней части спинного отдела, проксимальным частям нескольких рёбер, неполным большеберцовой и малоберцовой костям и левой стопе. Alioramus был двуногим хищником. Оценочная длина тела составляет от 5 до 6 м.",
+      "sourceHash": "65f46d59799f58c9fa1a36928889e1e09759ab4de7a6be3d4b804b9258c195e1",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От латинских alio («иной») и ramus («ветвь»). Название означает «иная ветвь» и указывает на обособленное положение рода на филогенетическом дереве тираннозаврид.",
+      "sourceHash": "f2ef5552ff94005057f667f53d58a49007eea10f047d3b6b7f001504bd056665",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "517ceabc78cccd4f2983d4cedb7bc40f27360be925e933480ffc94b43b39c7ec": {
+        "text": "Череп очень низкий и удлинённый. Отношение его длины к высоте составляет около 3,6 (у других тираннозаврид — 2,1–2,5).",
+        "sourceHash": "517ceabc78cccd4f2983d4cedb7bc40f27360be925e933480ffc94b43b39c7ec",
+        "status": "machine-translated"
+      },
+      "4e3f315cf18f83c150117d4a26d662bce972d0ad0036afda04ac271758f65cc2": {
+        "text": "На носовых костях расположены хорошо развитые обособленные гребни высотой около 1–1,5 см.",
+        "sourceHash": "4e3f315cf18f83c150117d4a26d662bce972d0ad0036afda04ac271758f65cc2",
+        "status": "machine-translated"
+      },
+      "4cf2477df8cc3b8a857d6e9f9e3444941a1ec11dbe147cb82c5a3c8b9cfba45a": {
+        "text": "Второе предглазничное окно смещено вперёд и достигает уровня переднего края пятого зуба.",
+        "sourceHash": "4cf2477df8cc3b8a857d6e9f9e3444941a1ec11dbe147cb82c5a3c8b9cfba45a",
+        "status": "machine-translated"
+      },
+      "9e1a40d8e91eb86ddbc4c2477bc6baab4e380a45dff34fe003f495e843220466": {
+        "text": "Зубы многочисленны. На верхнечелюстной кости их 16, на зубной — 18.",
+        "sourceHash": "9e1a40d8e91eb86ddbc4c2477bc6baab4e380a45dff34fe003f495e843220466",
+        "status": "machine-translated"
+      },
+      "67507f32944987ae3afa862389b7501fcbcd79272e5ebc4cf85801b2b0cc75b9": {
+        "text": "Отверстия на губной стороне челюстей расположены в два ряда.",
+        "sourceHash": "67507f32944987ae3afa862389b7501fcbcd79272e5ebc4cf85801b2b0cc75b9",
+        "status": "machine-translated"
+      },
+      "c35c333b22500cfba4f1f6031a6f60d23e907feece701ac115b392f781b01aa4": {
+        "text": "Зубы узкие, овальные в поперечном сечении, слегка сжаты на середине длины.",
+        "sourceHash": "c35c333b22500cfba4f1f6031a6f60d23e907feece701ac115b392f781b01aa4",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Alioramus remotus": {
+        "etymology": {
+          "text": "От латинского remotus («отдалённый»). Советский палеонтолог Сергей Курзанов считал, что этот динозавр сильно отличается от других представителей семейства тираннозаврид.",
+          "sourceHash": "b5580022c271a31d656d5bf820f77b47ac0b6de9ff1dd98675aca1c0fa349990",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Ногоон-Цав (Nogoon Tsav)",
+            "sourceHash": "daaa076b239fd522abc3fa9459155d6cfe0e9e13c1d1a87526eddd0000011db1",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Неполный череп, четыре позвонка из средней части спинного отдела, проксимальные части нескольких рёбер, неполные большеберцовая и малоберцовая кости и левая стопа.",
+            "sourceHash": "592f933d1d30b1a92b319fadb5a4619cb11e7da44f043d72f041b8c699a3534b",
+            "status": "machine-translated"
+          }
+        }
+      },
+      "Alioramus altai": {
+        "etymology": {
+          "text": "Вид назван по Алтаю — горной системе, заметно выделяющейся в рельефе южной Монголии.",
+          "sourceHash": "4de916b0e93473f7e3e8106d3d63e3a4440269318140496f7c3e01e6df980653",
+          "status": "machine-translated"
+        },
+        "diagnostic_features": {
+          "f66b898aacb61838f1993d564c8a5fda72c175e324308782bea260876949670b": {
+            "text": "Позади и выше промаксиллярного окна расположено дополнительное пневматическое окно.",
+            "sourceHash": "f66b898aacb61838f1993d564c8a5fda72c175e324308782bea260876949670b",
+            "status": "machine-translated"
+          },
+          "9ac628f4e916444b9f4d588529096d3b2f846fd9ad1fceeeda8e5c082912db14": {
+            "text": "Максиллярное окно сильно вытянуто. Отношение длины к высоте составляет 1,9.",
+            "sourceHash": "9ac628f4e916444b9f4d588529096d3b2f846fd9ad1fceeeda8e5c082912db14",
+            "status": "machine-translated"
+          },
+          "7b47f05e46b6ec632cd9b7619d20cdb2bb6384c945ed26d618083dfe4dd80395": {
+            "text": "На слёзной кости расположен конический роговой отросток (рог), направленный дорсально.",
+            "sourceHash": "7b47f05e46b6ec632cd9b7619d20cdb2bb6384c945ed26d618083dfe4dd80395",
+            "status": "machine-translated"
+          },
+          "e2278d54ca2fc232aea39598d8af1e7afb99de8aafdb4f51a391bc79c272a513": {
+            "text": "На скуловой кости есть небольшой рог, направленный латерально.",
+            "sourceHash": "e2278d54ca2fc232aea39598d8af1e7afb99de8aafdb4f51a391bc79c272a513",
+            "status": "machine-translated"
+          },
+          "8b5608e246f90488e929508121d081c3fb2f061316f2bc405540b242d83b3737": {
+            "text": "В зубной кости 20 альвеол (у A. remotus — 18).",
+            "sourceHash": "8b5608e246f90488e929508121d081c3fb2f061316f2bc405540b242d83b3737",
+            "status": "machine-translated"
+          },
+          "332f4575bc939d15082bc2819118960b8598ca51b20788706557b9be81588d17": {
+            "text": "Задний край позадивертлужного отростка подвздошной кости выступает назад и вверх.",
+            "sourceHash": "332f4575bc939d15082bc2819118960b8598ca51b20788706557b9be81588d17",
+            "status": "machine-translated"
+          }
+        },
+        "location": {
+          "locality": {
+            "text": "Цаган-Хушу (Tsagaan Khushuu)",
+            "sourceHash": "8a8c9caef0283c9d0e033328987d5b94fb2e0337191ba147b6ec1d4f436de521",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Разрозненные кости черепа, серия шейных позвонков, несколько спинных, крестцовых и хвостовых позвонков, рёбра, шевроны, правая подвздошная кость, обе седалищные и обе бедренные кости, кости правой голени, предплюсны и плюсны правой стопы, а также отдельные кости стопы.",
+            "sourceHash": "20b36412887753702435033c3b2816dfe5be8d46179f907add779c1b232d144d",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Allosaurus": {
+    "displayName": {
+      "text": "Аллозавр",
+      "sourceHash": "a8ee7229fcd67e442dd035576b5152389e7b3749c92b7391ace1df66c35d7c11",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Allosaurus («иной ящер») — род теропод семейства Allosauridae, названный Маршем в 1877 году. Он жил с кимериджского по титонский век поздней юры на территории современных США. Его остатки найдены в формации Моррисон. Род включает 2 вида. Типовой вид — Allosaurus fragilis. Гилмор переописал его в 1920 году. В 2023 году Международная комиссия по зоологической номенклатуре назначила новый типовой экземпляр (решение 2486). Allosaurus был двуногим хищником. Длину его тела оценивают примерно в 8,5 м. Среди известных экземпляров — «Большой Эл» и «Большой Эл II».",
+      "sourceHash": "6990a1e78e8814cfb86d3a975668ec53a2ba6a2e4a230de944f84a1313f33268",
+      "status": "machine-translated"
+    },
+    "etymology": {
+      "text": "От греческих allos («иной» или «другой») и sauros («ящер»). Название означает «иной ящер» и указывает на лёгкость позвонков.",
+      "sourceHash": "962e655b4a02d0651cc343370221dab14c68cb3a01a31b3ae6db3dd0987204ed",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "699795bd783a08e2791e2d1921131ccd77a9d5f8e2f512e3ba37459d0d2b0a28": {
+        "text": "По бокам тел позвонков имеются глубокие выемки, уменьшающие массу позвонков. Из-за этих выемок некоторые тела позвонков имеют форму песочных часов.",
+        "sourceHash": "699795bd783a08e2791e2d1921131ccd77a9d5f8e2f512e3ba37459d0d2b0a28",
+        "status": "machine-translated"
+      },
+      "0142c6115aaaaa5117d2c91bd9ac63d7330022cd60c475ec31418acae0403649": {
+        "text": "Позвонки двояковогнутые, с неглубокими впадинами. Тела позвонков не пневматизированы, но боковые углубления значительно уменьшают их массу.",
+        "sourceHash": "0142c6115aaaaa5117d2c91bd9ac63d7330022cd60c475ec31418acae0403649",
+        "status": "machine-translated"
+      },
+      "7ee290125abbe08214f8d0af44139a9e9750090a91e5dcde7011967be44e7b91": {
+        "text": "Тело переднего хвостового позвонка настолько сильно сужено, что его наименьший поперечный диаметр (38 мм) намного меньше диаметра передней поверхности (90 мм).",
+        "sourceHash": "7ee290125abbe08214f8d0af44139a9e9750090a91e5dcde7011967be44e7b91",
+        "status": "machine-translated"
+      },
+      "99260593662ea1571bcf65e6da091653e9c0bda66f53f8bade278ecfea90c286": {
+        "text": "Кости стопы очень тонкие.",
+        "sourceHash": "99260593662ea1571bcf65e6da091653e9c0bda66f53f8bade278ecfea90c286",
+        "status": "machine-translated"
+      }
+    },
+    "synonyms": {
+      "[\"Antrodemus\",\"junior subjective\"]": {
+        "reason": {
+          "text": "Хотя Antrodemus описан раньше Allosaurus, его типовой материал слишком скуден для постановки диагноза. В Open Paleo приоритет отдан названию Allosaurus, а Antrodemus рассматривается как младший синоним.",
+          "sourceHash": "0f2cfd73c9943b40f98ceb06feb00c3cf3ce148c8c1a08c0533ae31d91e65838",
+          "status": "machine-translated"
+        }
+      },
+      "[\"Wyomingraptor\",\"nomen nudum\"]": {
+        "reason": {
+          "text": "Название придумал анонимный слушатель, позвонивший в радиопередачу Dr. Bob’s Dinofacts. Официальное описание в научной литературе так и не было опубликовано.",
+          "sourceHash": "59c0277df1c7970f15f0b70e00579843f7fc15aad9acb6eca751d0a0267e82d1",
+          "status": "machine-translated"
+        }
+      },
+      "[\"Labrosaurus\",\"junior subjective\"]": {
+        "reason": {
+          "text": "Сейчас типовой материал считают неотличимым от материала Allosaurus.",
+          "sourceHash": "235acb5ea03005327bd55f74e176e199d06e4d616da71c8c4628708eac80da83",
+          "status": "machine-translated"
+        }
+      },
+      "[\"Creosaurus\",\"junior subjective\"]": {
+        "reason": {
+          "text": "Род выделил Марш в 1878 году. Уиллистон (1901) отмечал, что Марш так и не указал достаточных различий между Creosaurus и Allosaurus. Последующие исследования подтвердили синонимию.",
+          "sourceHash": "6ca64b1ed025a70078dc749218a0deefcec5413ab159544783f923b357f0ba7c",
+          "status": "machine-translated"
+        }
+      },
+      "[\"Madsenius\",\"nomen nudum\"]": {
+        "reason": {
+          "text": "Неофициальное название, которое так и не удовлетворило требованиям МКЗН к публикации. Его относят к Allosaurus. Сведения приведены по списку Dinosaur Genera List Ольшевского.",
+          "sourceHash": "a1d988da198f81404c6bea3c3dac9600975f78e29b50a421770622e88102a992",
+          "status": "machine-translated"
+        }
+      }
+    },
+    "species": {
+      "Allosaurus fragilis": {
+        "etymology": {
+          "text": "От латинского fragilis («хрупкий»). Название указывает на особенности строения, придающие позвонкам лёгкость. На них обратил внимание Отниел Чарлз Марш, когда описывал вид в 1877 году.",
+          "sourceHash": "8f00f2669beb9cebb63565d830c83aa058b4b596282068d256226f7f32d09a97",
+          "status": "machine-translated"
+        },
+        "synonyms": {
+          "[\"Epanterias amplexus\",\"junior subjective\"]": {
+            "reason": {
+              "text": "Название основано на экземпляре AMNH 5767. Обычно его считают младшим синонимом Allosaurus fragilis, хотя споры продолжаются. Многие исследователи также считают Epanterias сомнительным названием (nomen dubium) из-за отсутствия диагностических признаков.",
+              "sourceHash": "9635718eb0c9b4d976ec8fcf06813c10e108dd11405a5d4d879ee120e0ff6cae",
+              "status": "machine-translated"
+            }
+          }
+        },
+        "location": {
+          "locality": {
+            "text": "Карьер Фелча № 1 (Felch Quarry 1), Гарден-Парк",
+            "sourceHash": "a81be5c52f632878b8805a40856deeb3723e4faa3158d70a4d90acc1c56f458f",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Почти полный скелет, включающий череп и нижние челюсти, предкрестцовые позвонки, целый крестец, около тридцати хвостовых позвонков, таз, рёбра и все четыре конечности, включая кисти и стопы.",
+            "sourceHash": "0792105ab4e04e1227775b0dd80ac6fc4d36b34025a773f8c7d16bb57d63079e",
+            "status": "machine-translated"
+          }
+        }
+      },
+      "Allosaurus jimmadseni": {
+        "etymology": {
+          "text": "Вид назван в честь Джеймса Х. Мэдсена-младшего за его работу по раскопкам, препарированию и хранению остатков Allosaurus из карьера Кливленд-Ллойд.",
+          "sourceHash": "b1791b9e2241940e6e0d6b6cc9daa7d4c94ef19a689687d862732d2b0a866c8e",
+          "status": "machine-translated"
+        },
+        "diagnostic_features": {
+          "e452669fecf06dd0cbe246b2ba83911aca1848181a9596b594b866222941db5d": {
+            "text": "Вентральный край скуловой кости почти прямой, без выраженного S-образного изгиба, характерного для A. fragilis.",
+            "sourceHash": "e452669fecf06dd0cbe246b2ba83911aca1848181a9596b594b866222941db5d",
+            "status": "machine-translated"
+          },
+          "221cca12ce4afaf23687191013da2897c6ecb5b345751219019fd6a4026e7d28": {
+            "text": "Вдоль латеральных краёв носовых костей проходят парные лезвиевидные гребни, образующие выраженный носослёзный гребень, которого нет у A. fragilis.",
+            "sourceHash": "221cca12ce4afaf23687191013da2897c6ecb5b345751219019fd6a4026e7d28",
+            "status": "machine-translated"
+          },
+          "64bd08380eb8e2a5997b8b7f496d669939e45fc877fc5e62419caedf6191b1cf": {
+            "text": "Медиовентральную стенку предглазничной ямки верхнечелюстной кости пронизывает ряд сосудисто-нервных отверстий.",
+            "sourceHash": "64bd08380eb8e2a5997b8b7f496d669939e45fc877fc5e62419caedf6191b1cf",
+            "status": "machine-translated"
+          },
+          "b5aa335b50964bfa116f343bbaa1378db026668b642e82a448bdc6ffcb4a9392": {
+            "text": "Рога на слёзных костях относительно выше, чем у A. fragilis.",
+            "sourceHash": "b5aa335b50964bfa116f343bbaa1378db026668b642e82a448bdc6ffcb4a9392",
+            "status": "machine-translated"
+          },
+          "43abcee6d6c55329d97066bc79759f65e863bbf9b5f0d7bda97b0401a2a29be8": {
+            "text": "В месте сочленения со скуловой костью задневентральная скуловая ветвь верхнечелюстной кости прямая, тогда как у A. fragilis она заметно отклоняется вентрально.",
+            "sourceHash": "43abcee6d6c55329d97066bc79759f65e863bbf9b5f0d7bda97b0401a2a29be8",
+            "status": "machine-translated"
+          },
+          "070881011f9e5ab6ef17bd9171b30c974d657a69408c613a813f9dce9fc11628": {
+            "text": "Интерцентр второго шейного позвонка повёрнут дорсально. При взгляде сбоку виден его расширенный край.",
+            "sourceHash": "070881011f9e5ab6ef17bd9171b30c974d657a69408c613a813f9dce9fc11628",
+            "status": "machine-translated"
+          }
+        },
+        "location": {
+          "locality": {
+            "text": "Национальный памятник «Динозавр» (местонахождение DNM 116)",
+            "sourceHash": "3b099d6e0922fb3d8eacf11b87996e015561497c49d02c73905a33543adb43b4",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Почти полный скелет в естественном сочленении. Сохранились левая половина черепа с сомкнутой нижней челюстью, позвоночник от шейного до хвостового отдела, рёбра, комплекс гастралий, плечевой пояс и передняя конечность, полный таз, задние конечности и часть стопы.",
+            "sourceHash": "f0794045d6815889d94c2aad136e34bed9a32e7b8fe6b3d5d2795af7897dbb2c",
+            "status": "machine-translated"
+          }
+        }
+      }
+    },
+    "notable_specimens": {
+      "[\"MOR 693\"]": {
+        "significance": {
+          "text": "Один из самых известных экземпляров Allosaurus. Скелет особи, близкой к взрослой стадии, сохранился на 95 %, частично в естественном сочленении. Экземпляр известен тем, что на 19 костях обнаружены переломы или признаки инфекции. Длительная инфекция стопы могла способствовать гибели животного. Позднее экземпляр отнесли к A. jimmadseni.",
+          "sourceHash": "882dd0d3297a9fe0250c6a166d55420ba77e982e3789c693038e65ffd7dc46de",
+          "status": "machine-translated"
+        }
+      },
+      "[\"SMA 0005\"]": {
+        "significance": {
+          "text": "Второй хорошо сохранившийся экземпляр Allosaurus с ранчо Хау. У основания хвоста сохранился отпечаток кожи размером 20 × 20 см с крупными чешуями до 2 см в поперечнике. Однако чешуи напоминают кожный покров завропод, а найденные рядом остатки животных, не относящихся к тероподам, вызывают некоторые сомнения в принадлежности отпечатка.",
+          "sourceHash": "52a8a2736479f27ad4602b09f623c459c7aec099488e8870cf9949f2413f73fa",
+          "status": "machine-translated"
+        }
+      },
+      "[\"AMNH 5753\"]": {
+        "significance": {
+          "text": "Экземпляр нашли в 1879 году, но распаковали только в 1903 году. Тогда выяснилось, что это один из самых полных экземпляров теропод, известных на тот момент. В 1908 году его выставили как первый отдельно стоящий смонтированный скелет теропода. Он известен своей позой — динозавр словно поедает тушу Apatosaurus. Научное описание экземпляра так и не было опубликовано.",
+          "sourceHash": "dda2340b0fa24bf62a3715cd9a20fa7f896d8e056a77b5bd14d4c26c43f35094",
+          "status": "machine-translated"
+        }
+      },
+      "[\"AMNH 680\"]": {
+        "significance": {
+          "text": "Самый крупный экземпляр, достоверно отнесённый к Allosaurus. Длину животного оценивают примерно в 9,7 м, массу — в 2,3–2,7 т. На этот экземпляр опираются при оценке максимальных размеров представителей рода.",
+          "sourceHash": "bdbef81811f1762e4ac023965b5451846adf5d298ad49e12b2bbf929587b7432",
+          "status": "machine-translated"
+        }
+      }
+    },
+    "iczn_cases": {
+      "paul2010a": {
+        "notes": {
+          "text": "Для сохранения сложившегося употребления названия Allosaurus fragilis его неотипом назначен USNM 4734 (решение 2486, дело 3506). Он заменил не имеющий диагностических признаков экземпляр YPM 1930, который в Open Paleo назван первоначальным синтипом.",
+          "sourceHash": "15cd7a64027cff099753ce754c36cf8d8adab7f6071fb7af993c42467f1f4a29",
+          "status": "machine-translated"
+        }
+      }
+    }
+  },
+  "Almas": {
+    "displayName": {
+      "text": "Алмас",
+      "sourceHash": "11673f48c5b0ad057eebd44ee444ce6538f1dd46122d6925df7eb0a75c0f6bd7",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Almas — род теропод семейства Troodontidae, названный Пэем и коллегами в 2017 году. Положение рода внутри семейства точно не установлено. Он жил в кампанском веке позднего мела на территории современной Монголии. Его остатки найдены в формации Джадохта. Единственный вид — Almas ukhaa. Almas был двуногим хищником. Длину его тела оценивают примерно в 0,75 м. Некоторые вопросы классификации рода остаются спорными.",
+      "sourceHash": "5344bc78eac3228729e11d6bab518a944809874b2f114b57af434aabcaa8b237",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "По результатам анализов Pei и коллег (2017, 2022), линия Almas первой отделилась от остальных представителей клады позднемеловых троодонтид. В анализе Hartman и коллег (2019) Almas оказался на один узел ближе к Troodontinae, чем Sinovenatorinae. В некоторых более ранних анализах его относили к Jinfengopteryginae (Turner и коллеги, 2012). До уточнения положения рода его относят к Troodontidae incertae sedis.",
+        "sourceHash": "1dc58d47ad8ecdeb70f91a63f77cb9233fd74fd262e62e79c09146e58d1e3508",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "От монгольского almas — названия существа из монгольского фольклора, похожего на «дикого человека».",
+      "sourceHash": "d12528f0769886b898edf1b3f10005b5750c3a6c25a4f723c7b352c4d04c1399",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "a68e88f843c8c989ede9b4c6ea86e47b6a11ff7e1bc50ab63f868033e00a56c6": {
+        "text": "Фланец крыловидной кости изогнут назад.",
+        "sourceHash": "a68e88f843c8c989ede9b4c6ea86e47b6a11ff7e1bc50ab63f868033e00a56c6",
+        "status": "machine-translated"
+      },
+      "db03914d7d565efe0d11bba3cb504f1610e4bfb5aa3ba68230ce7c2ee83b7a71": {
+        "text": "В передней части зубной кости нет латеральной борозды.",
+        "sourceHash": "db03914d7d565efe0d11bba3cb504f1610e4bfb5aa3ba68230ce7c2ee83b7a71",
+        "status": "machine-translated"
+      },
+      "1a588a5591ac99b9471dfc962fba5cc6a81f6ce494f2905c938debe56477df72": {
+        "text": "В дистальной трети седалищной кости от переднего края запирательного отростка отходит отчётливый шиповидный выступ.",
+        "sourceHash": "1a588a5591ac99b9471dfc962fba5cc6a81f6ce494f2905c938debe56477df72",
+        "status": "machine-translated"
+      },
+      "b562bfbaa3374338e62f1cd45e1c64e8b7d616a828aab4655fb6497521725ee5": {
+        "text": "Длина третьего шеврона более чем втрое превышает длину соответствующего хвостового позвонка.",
+        "sourceHash": "b562bfbaa3374338e62f1cd45e1c64e8b7d616a828aab4655fb6497521725ee5",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Almas ukhaa": {
+        "etymology": {
+          "text": "Вид назван по открытому в 1993 году местонахождению Ухаа-Толгод в Монголии, где нашли голотип.",
+          "sourceHash": "8b03b8c2395e0f31aefdd8b86a852f96ada8a96d3a12cd7b6043850d446093cd",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Ухаа-Толгод (Ukhaa Tolgod)",
+            "sourceHash": "e1800b4043a41e736b2a6d4771cd2fe61faaf89ddbcbecc4d89fa09b7b1efb99",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Почти полный череп с нижней челюстью и неполный посткраниальный скелет в естественном сочленении. Сохранились крестцовые и проксимальные хвостовые позвонки, части тазового пояса и задних конечностей.",
+            "sourceHash": "4565d74fc13bbdfd4ab74b049db72b4abcda86d9990a02bb3e55b4507bab2514",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Alnashetri": {
+    "displayName": {
+      "text": "Альнашетри",
+      "sourceHash": "57434cdc18bfc7969c4b593eb040aa479ce446a9acd354d0b06228ba61d8f7b4",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Alnashetri («стройные бёдра») — род теропод надсемейства Alvarezsauroidea, названный Маковицки и коллегами в 2012 году. Он жил в сеноманском веке позднего мела на территории современной Аргентины. Его остатки найдены в формации Канделерос. Единственный вид — Alnashetri cerropoliciensis. Alnashetri был двуногим хищником. Длину его тела оценивают примерно в 0,6 м. Некоторые вопросы классификации рода остаются спорными.",
+      "sourceHash": "39d39ee2cf49bd5d733a744d0fbb4709e7e768ea3f030914b6f122dce5e57b69",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "Изначально Alnashetri cerropoliciensis описали как базального представителя Alvarezsauridae (Makovicky и коллеги, 2012). В ранних анализах и справочной работе Jones (2026) его относили к семейству Alvarezsauridae, сближая с Patagonykinae. В последних анализах, учтённых в этой версии базы, его положение иное. В исследовании Meso и коллег (2024) и в работе Makovicky и коллег (2026), описавших почти полный экземпляр, он оказался базальным представителем Alvarezsauroidea за пределами семейства Alvarezsauridae.",
+        "sourceHash": "c939ca7c3fd410c3f2c999038193f02a48ec18e95d9b26153eb235f4b72d6105",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "Название происходит из диалекта Günün-a-kunna языка теуэльче и означает «стройные бёдра». Оно указывает на длинные тонкие задние конечности голотипа.",
+      "sourceHash": "3f266a1641259de668a331bb1c007d0df73aff40ea807ab2c3b4d4f4c0f03aad",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "cd85b5527c1aff64c4dafae49d72695523c0c5cb6d152fbe6703532faee066b4": {
+        "text": "В дистальной части большеберцовой кости невысокий гребень отделяет ростральную суставную поверхность от наружной поверхности латеральной лодыжки. Гребень тянется вверх по диафизу большеберцовой кости и заканчивается значительно выше вершины восходящего отростка таранной кости.",
+        "sourceHash": "cd85b5527c1aff64c4dafae49d72695523c0c5cb6d152fbe6703532faee066b4",
+        "status": "machine-translated"
+      },
+      "41e57c02b7ed5fa8fd92891b8e0f00f73afbf6cb476eedbf4d6cf3f4e10c743d": {
+        "text": "На фалангах III-2 и III-3 у основания дистальных суставных полумыщелков от ямок коллатеральных связок в вентральном направлении отходят небольшие вырезки. Они расположены проксимальнее и вентральнее этих ямок.",
+        "sourceHash": "41e57c02b7ed5fa8fd92891b8e0f00f73afbf6cb476eedbf4d6cf3f4e10c743d",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Alnashetri cerropoliciensis": {
+        "etymology": {
+          "text": "Вид назван по соседнему небольшому посёлку Серро-Полисия в Аргентине. С момента открытия местонахождения Ла-Буитрера в 1999 году жители посёлка оказывали большую помощь в полевых работах.",
+          "sourceHash": "41855d1793fcf72142de133c11c8c5c690f889a0f4e05046eea310f1b7968873",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "Ла-Буитрера (Hoyada de los esfenodontes)",
+            "sourceHash": "5d64414e4bfdfd1129e52a9866eb31376a1a1c63bc45d3197d1227bf9afe4d9b",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Часть левой бедренной кости, дистальные части левой и правой большеберцовых костей, правая малоберцовая кость, проксимальные кости предплюсны обеих стоп, почти полная правая плюсна, проксимальные и дистальные части плюсневых костей левой стопы и III палец левой стопы.",
+            "sourceHash": "d46dd5125d3ab7e9d81741c575919013a9d6ca4d9a640671b0f56c0777d4aee0",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Alocodon": {
+    "displayName": {
+      "text": "Алокодон",
+      "sourceHash": "a75a7ca75871122f497d7eab97681694dd65fea9a8ea564a1994432febd5bed5",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Alocodon («бороздчатый зуб») — род птицетазовых динозавров с неопределённым систематическим положением, названный Тулборном в 1973 году. Сейчас это название считается сомнительным (nomen dubium). Alocodon жил с келловейского века средней юры по оксфордский век поздней юры на территории современной Португалии. Его остатки найдены в формации Кабасуш (Cabaços). Единственный вид — Alocodon kuehnei. Род описан по одной коронке щёчного зуба. По данным Open Paleo, её нашли в верхнекелловейских мергелях. Alocodon был двуногим растительноядным динозавром. Некоторые вопросы классификации рода остаются спорными.",
+      "sourceHash": "39eddf4326fbffb9420dfe951ff5b9508a6850390f040b9ca72513c54bbfccdd",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "Alocodon — сомнительное название (nomen dubium), основанное на отдельных зубах из отложений средней и верхней юры Португалии (Weishampel, 1990). Thulborn (1973) описал его как орнитопода семейства Hypsilophodontidae, а затем отнёс к ныне упразднённому семейству Fabrosauridae. Установить родственные связи Alocodon внутри Ornithischia по зубам невозможно.",
+        "sourceHash": "9d5ad57ab0a3bcd7b72e82148e0261e95188b50a900fca7cec272a5d5f59df19",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "От греческих alotrou («борозда») и odous («зуб»). Название означает «бороздчатый зуб» и указывает на рёбрышки и борозды на язычной поверхности коронок щёчных зубов.",
+      "sourceHash": "1f218c413e647ef2262e4ec4baf2cf8808216596f8df3d7ca42dbfaaf160a7d9",
+      "status": "machine-translated"
+    },
+    "species": {
+      "Alocodon kuehnei": {
+        "etymology": {
+          "text": "Вид назван в честь профессора В. Г. Кюне (W. G. Kühne). В ходе работ в Португалии в 1960-х годах он обнаружил комплекс остатков мелких позвоночных в Педрогане (Pedrógão), из которого происходят типовые зубы.",
+          "sourceHash": "6640980a9714382fa6533beeaed7c0d644b360a7b012ad490c717c6e580f3f07",
+          "status": "machine-translated"
+        },
+        "location": {
+          "notes": {
+            "text": "Thulborn (1973) пишет, что «горизонт Педрогана, вероятно, имеет келловейский возраст». Mateus и Milàn (2009) вслед за Azerêdo и коллегами (2002) относят его к оксфордскому ярусу. Carvalho (2020) указывает, что типовое местонахождение приурочено к отложениям Кабасуш на пляже Педроган (Pedrógão).",
+            "sourceHash": "f313659ffdef666d416a91bd5132eea5ef8ca9d5526a33a37993def3f0dff4bd",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Одна коронка щёчного зуба. По данным Open Paleo, она происходит из верхнекелловейских мергелей.",
+            "sourceHash": "9621d195c6cc7f2059453e123e397abab71aa1087a5490e7ea5b848841146aaa",
+            "status": "machine-translated"
+          },
+          "notes": {
+            "text": "Паратипом назначена одна коронка предчелюстного зуба, IPFUB P X 1. Первоначально материал хранился на кафедре палеонтологии Свободного университета Берлина и имел маркировку IPFUB. Теперь он находится в Геологическом музее (Museu Geológico) в Лиссабоне.",
+            "sourceHash": "00299bb69364accaf81ef1f47b0f1ea6965646dec8efc4535353684ab316369f",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
+  "Alpkarakush": {
+    "displayName": {
+      "text": "Алпкаракуш",
+      "sourceHash": "f0943a3b866dba1b1cfe9de44e1839dcdc0a141fca1be1a1f0ab68a2defb1417",
+      "status": "machine-translated"
+    },
+    "description": {
+      "text": "Alpkarakush — род теропод семейства Metriacanthosauridae, названный Раухутом и коллегами в 2024 году. Положение рода внутри семейства точно не установлено. Он жил в келловейском веке средней юры на территории современного Кыргызстана. Его остатки найдены в формации Балабансай. Единственный вид — Alpkarakush kyrgyzicus. Alpkarakush был двуногим хищником. Оценочная длина тела составляет от 7 до 8 м. Некоторые вопросы классификации рода остаются спорными.",
+      "sourceHash": "a60369f01cfcfc705862993edf9f6174164df841e82ceac8f088bbd241a72bad",
+      "status": "machine-translated"
+    },
+    "dispute": {
+      "summary": {
+        "text": "Во всех анализах Alpkarakush kyrgyzicus входит в семейство Metriacanthosauridae, но его положение внутри семейства меняется. В анализе авторов первоописания (Rauhut и коллеги, 2024) при неявном взвешивании признаков он оказался сестринским таксоном Metriacanthosaurinae, а при равных весах признаков вошёл в политомию внутри Metriacanthosaurinae. Пока вопрос о его принадлежности к этому подсемейству не решён, вид с осторожностью относят к Metriacanthosauridae incertae sedis.",
+        "sourceHash": "2a4600f2eee0a2cfb55f16a8ea585bc426b1dbff1bb3a79a50829fee257c0b59",
+        "status": "machine-translated"
+      }
+    },
+    "etymology": {
+      "text": "Род назван в честь Алпкаракуша, мифической могучей птицы из кыргызского эпоса «Манас».",
+      "sourceHash": "8c23e4da87b803fb4b74fee7c92ae7996fe7b9a36a7226ff1a7f08886f82ad6d",
+      "status": "machine-translated"
+    },
+    "diagnostic_features": {
+      "c97ce00bda5c46972721409c54368d93772435982935dffca7db18555408ff52": {
+        "text": "У задних спинных позвонков от центропрезигодиапофизарной ямки назад и медиально идёт канал, ведущий в пневматические камеры невральной дуги.",
+        "sourceHash": "c97ce00bda5c46972721409c54368d93772435982935dffca7db18555408ff52",
+        "status": "machine-translated"
+      },
+      "cf2e4c5ab311f0c75cc152b662222c8f86f816734edfefa21ae459e6e84c6dfc": {
+        "text": "В проксимальной части фаланги II-1 кисти вентральная борозда почти полностью замкнута медиальным и латеральным выступами на вентральной стороне.",
+        "sourceHash": "cf2e4c5ab311f0c75cc152b662222c8f86f816734edfefa21ae459e6e84c6dfc",
+        "status": "machine-translated"
+      },
+      "b86f52c9c4286f32cb455b8de4b0ec2f2d58e757fb7a080887d2d02efccf9d4b": {
+        "text": "Дорсальный край подвздошной кости круто наклонён назад и вниз.",
+        "sourceHash": "b86f52c9c4286f32cb455b8de4b0ec2f2d58e757fb7a080887d2d02efccf9d4b",
+        "status": "machine-translated"
+      },
+      "60bc92693cec22dec9bd02ea6c9e43c6f4393974b495d4c4287fdc038472001c": {
+        "text": "На передней поверхности дистальной части бедренной кости проходит узкая глубокая межмыщелковая борозда.",
+        "sourceHash": "60bc92693cec22dec9bd02ea6c9e43c6f4393974b495d4c4287fdc038472001c",
+        "status": "machine-translated"
+      },
+      "f2da9033779b5c203449bda431baa8cdfdb39ff6813a69163e27ddcc1abe6f37": {
+        "text": "В дистальной части бедренной кости массивный, хорошо развитый гребень медиального надмыщелка значительно смещён в проксимальном направлении относительно дистального конца кости.",
+        "sourceHash": "f2da9033779b5c203449bda431baa8cdfdb39ff6813a69163e27ddcc1abe6f37",
+        "status": "machine-translated"
+      }
+    },
+    "species": {
+      "Alpkarakush kyrgyzicus": {
+        "etymology": {
+          "text": "Вид назван в честь Кыргызской Республики, где были обнаружены ископаемые остатки.",
+          "sourceHash": "9b68b2501c165fd7bd20372bf3ea1c1c75768a8e0188a3d5ff4eddd56d76dbb8",
+          "status": "machine-translated"
+        },
+        "location": {
+          "locality": {
+            "text": "FTU-1, долина Ууру-Сай (Uurusai)",
+            "sourceHash": "97343bbf8375655c37550e73484334ab59209afc973f0e05ecf4d4e589996dcc",
+            "status": "machine-translated"
+          }
+        },
+        "type_specimen": {
+          "material": {
+            "text": "Неполный скелет, включающий обе заглазничные кости, левую квадратно-скуловую кость, спинные и крестцовые позвонки, рёбра, одну обычную и одну когтевую фаланги кисти, часть таза и кости задних конечностей (бедренные и большеберцовые кости, малоберцовую кость, кости предплюсны, II и III плюсневые кости и фаланги пальцев стопы).",
+            "sourceHash": "ba0830db27d366f5beda589e842feca7be9d662d447b38157ae70bb372098fa1",
+            "status": "machine-translated"
+          }
+        }
+      }
+    }
+  },
   "Tyrannosaurus": {
     "displayName": {
       "text": "Тираннозавр",

@@ -1,6 +1,6 @@
 # Issues in the English Open Paleo source
 
-Local Open Paleo export **2026.12.19.2**, schema **0.4.10**. This document records 11 issues from the scientific editorial review. The draft GitHub issues are ready for review. The quoted claims come from the local release and may differ from the current Open Paleo pages.
+Local Open Paleo export **2026.12.19.2**, schema **0.4.10**. This document records 26 issues from the scientific editorial review. Some entries include draft GitHub issues for review. The quoted claims come from the local release and may differ from the current Open Paleo pages.
 
 ## 1. Correct the linguistic origin of the suffix in Abdarainurus
 
@@ -546,3 +546,247 @@ Partial skull, several vertebrae, an ischium, partial limbs, several dermal plat
 **Confidence.** High for the collective usage in museum materials. The term is informal.
 
 **References.** [American Museum of Natural History, collective use of thagomizer](https://www.amnh.org/explore/videos/dinosaurs-and-fossils/11-questions-about-stegosaurus). [U.S. National Park Service, Stegosaurus ungulatus tail description](https://www.npshistory.com/publications/paleontology/mesozoic-life-coloring-book-2025.pdf).
+
+## 12. Check the length of the Aepisaurus humerus
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Aepisaurus / diagnostic_features / e7bc8a1a20b0154e43e9dbaef3907ec70caeabb51b8dea688cab64440bf8dd24`
+
+> Humerus approaching the size of an elephant humerus in a reptile, with total length 0.090 m, width at tuberosities 0.33 m, width at middle 0.15 m, width at condyles 0.25 m.
+
+The export gives a length of 9 cm and a width of 33 cm at the tuberosities. Von Huene reports a length of 90 cm. Check the decimal place against the original measurements before updating the dataset.
+
+**Confidence.** High.
+
+**Proposed wording.** Total length 0.90 m, width at tuberosities 0.33 m, width at middle 0.15 m, width at condyles 0.25 m.
+
+[von Huene (1929), p. 84](https://www.ramfilmfestival.it/UploadDocs/3366_vonHuene_1929a.pdf#page=97) · [Gervais (1852)](https://doi.org/10.5962/bhl.title.39473)
+
+## 13. Clarify the meaning of bahndooiveche
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Ahvaytum / species / Ahvaytum bahndooiveche / etymology`
+
+> From Shoshone 'ban·döi·ve·che' meaning "water's young handsome man" (a regional reference to salamanders) combined with the Shoshone word for 'dinosaur'.
+
+The authors give two senses of one Shoshone expression. They explicitly chose the sense “dinosaur” for the species epithet. The export introduces a second word.
+
+**Confidence.** High.
+
+**Proposed wording.** From Shoshone ban·döi·ve·che, used here in the sense “dinosaur”. Another meaning, “water’s young handsome man”, refers to local salamanders.
+
+[Lovelace et al. (2025), Ahvaytum bahndooiveche, Etymology](https://academic.oup.com/zoolinnean/article/203/1/zlae153/7942678)
+
+## 14. Identify YPM 1930 as the holotype of Allosaurus fragilis
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Allosaurus / iczn_cases / paul2010a / notes`
+
+> Designated USNM 4734 as the neotype of Allosaurus fragilis, conserving usage (Opinion 2486, Case 3506); replaces the non-diagnostic original syntype YPM 1930.
+
+The Commission calls YPM 1930 the holotype. The export calls it a syntype. The neotype number and the decision agree with the Commission’s record.
+
+**Confidence.** High.
+
+**Proposed wording.** Opinion 2486 (Case 3506) conserved usage of Allosaurus by designating USNM 4734 as the neotype of Allosaurus fragilis in place of the non-diagnostic holotype YPM 1930.
+
+[ICZN, Opinion 2486, Case 3506](https://www.iczn.org/cases/all-cases/case/3506)
+
+## 15. Reconsider the junior synonym label for Antrodemus
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Allosaurus / synonyms / ["Antrodemus","junior subjective"] / reason`
+
+> Although described before Allosaurus, the type material is too poor to be diagnostic; Allosaurus is given priority and Antrodemus treated as a junior synonym.
+
+The record dates Antrodemus before Allosaurus. Under the Code, the later of two names established at different times is the junior synonym. Conserving usage of Allosaurus by fixing a neotype does not reverse the dates. Review the structured synonym type as well.
+
+**Confidence.** High.
+
+**Proposed wording.** Antrodemus was named earlier than Allosaurus, but its type material is considered insufficient for diagnosis. The name Allosaurus remains in use.
+
+[ICZN Glossary, junior synonym](https://code.iczn.org/glossary/) · [ICZN, Opinion 2486](https://www.iczn.org/cases/all-cases/case/3506)
+
+## 16. Qualify the historical presplenial character of Albertosaurus
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Albertosaurus / diagnostic_features / f726f44d1abc3f182d01332f4fa0f1039ed577881cf0ddc7194fc9db6709077c`
+
+> Skull with two preorbital openings; lower jaw with a distinct presplenial
+
+Osborn (1912) reports that the purported presplenial in Albertosaurus forms part of the dentary. He identifies the apparent boundary as the Meckelian groove. The export presents the earlier interpretation as a diagnostic feature without attribution.
+
+**Confidence.** High.
+
+**Proposed wording.** Skull with two preorbital openings. The structure historically identified as a separate presplenial was interpreted as part of the dentary by Osborn (1912).
+
+[Osborn (1912), Crania of Tyrannosaurus and Allosaurus, Dentary, fig. 18](https://citeseerx.ist.psu.edu/document?doi=fbb9be43efef03a9191542b18a47e73fd4ec95f1&repid=rep1&type=pdf#page=50)
+
+## 17. Clarify the publication criteria for Natronasaurus
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Alcovasaurus / species / Alcovasaurus longispinus / synonyms / ["Natronasaurus longispinus","nomen nudum"] / reason`
+
+> Proposed by Roman Ulansky (2014) for "Stegosaurus" longispinus Gilmore, 1914 in a self-published electronic publication that was not archived by an independent organization and lacked an ISSN; the name is therefore ICZN-invalid under Article 8.5.3. Galton and Carpenter (2016) provided the valid replacement genus Alcovasaurus for the same material.
+
+Article 8.5.3 requires ZooBank registration and evidence of registration in the work. The registry entry must specify an intended independent archive and either a book ISBN or a journal ISSN. The two observations in the export alone cannot establish failure to comply.
+
+**Confidence.** High for the criteria. Availability remains unverified.
+
+**Proposed wording.** Ulansky proposed Natronasaurus in an electronic work in 2014. Verify the registration evidence in that work and the archive and identifier in its ZooBank entry before drawing conclusions about availability under Article 8.5.3. Galton and Carpenter proposed Alcovasaurus in 2016.
+
+[ICZN, Art. 8.5.3–8.5.3.2](https://code.iczn.org/criteria-of-publication/article-8-what-constitutes-published-work/)
+
+## 18. Qualify the horizon of Aerosteon in the genus description
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Aerosteon / description`
+
+> Aerosteon is a genus of megaraptorid theropod dinosaur named by Sereno and colleagues in 2008. It lived during the Campanian stage of the Late Cretaceous in what is now Argentina, in the Anacleto Formation. Its only species is Aerosteon riocoloradensis. Aerosteon was a bipedal carnivore estimated at 6 to 10 meters long.
+
+Sereno et al. assigned the find to the Anacleto Formation. Ibiricu et al. explicitly mark its position within the upper Coniacian to lower Campanian as uncertain. The species locality notes preserve the uncertainty that the genus description omits.
+
+**Confidence.** High.
+
+**Proposed wording.** The type specimen comes from the Late Cretaceous of Mendoza, Argentina. Its precise horizon is uncertain. Proposed units include the Plottier and Anacleto formations.
+
+[Sereno et al. (2008), Type locality and horizon](https://doi.org/10.1371/journal.pone.0003303) · [Porfiri et al. (2018)](https://doi.org/10.1016/j.cretres.2018.03.014) · [Ibiricu et al. (2025), fig. 6](https://doi.org/10.1038/s41467-025-63793-5)
+
+## 19. Check the year Agilisaurus was named
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Agilisaurus / description`
+
+> Agilisaurus (meaning "agile lizard") is a genus of neornithischian dinosaur named by Peng in 1992. It lived during the Bajocian to Oxfordian stages of the Middle Jurassic and the Late Jurassic in what is now China, in the Shaximiao Formation. Its only species is Agilisaurus louderbacki. It was described from a nearly complete skeleton lacking only portions of the left forelimb and left hindlimb. Agilisaurus was a bipedal herbivore estimated at 1.2 to 1.7 meters long.
+
+In the 1992 paper Peng cites his shorter account from 1990 and dates both names to 1990. Check the original publication before revising the authority dates in the structured records.
+
+**Confidence.** High for the dates cited by Peng.
+
+**Proposed wording.** Peng published a brief account of Agilisaurus in 1990 and a fuller description in 1992.
+
+[Peng (1992), pp. 1–2 and 16 of the Smithsonian translation](https://naturalhistory.si.edu/sites/default/files/media/translated_publications/Peng_92.pdf) · [Vertebrata PalAsiatica 30, 39](https://ivpp.cas.cn/cbw/gjzdwxb/xbwzxz/200812/P020100311378792424394.pdf)
+
+## 20. Distinguish the age of the Albertavenator material from the range of its formation
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Albertavenator / description`
+
+> Albertavenator (meaning "Alberta hunter") is a genus of troodontine theropod dinosaur named by Evans and colleagues in 2017. It lived during the Campanian to Maastrichtian stages of the Late Cretaceous in what is now Canada, in the Horseshoe Canyon Formation. Its only species is Albertavenator curriei. It was described from an incomplete left frontal lacking the postorbital process. Albertavenator was a bipedal carnivore estimated at about 2.5 meters long. Aspects of its classification are disputed.
+
+The original description and Rivera-Sylva et al. place the material in the Maastrichtian. A Campanian occurrence needs a separate specimen reference. Check genera / Albertavenator / species / Albertavenator curriei / period / stage as well.
+
+**Confidence.** Medium. An earlier occurrence remains possible.
+
+**Proposed wording.** The type specimen is from Maastrichtian deposits of the Horseshoe Canyon Formation in Alberta, Canada.
+
+[Evans et al. (2017)](https://doi.org/10.1139/cjes-2017-0034) · [Rivera-Sylva et al. (2026), fig. 1](https://www.mdpi.com/1424-2818/18/1/38)
+
+## 21. Qualify the age of the Alocodon type locality
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Alocodon / description`
+
+> Alocodon (meaning "furrow tooth") is a genus of ornithischian dinosaur of uncertain placement, now considered a nomen dubium, named by Thulborn in 1973. It lived during the Callovian to Oxfordian stages of the Middle Jurassic and the Late Jurassic in what is now Portugal, in the Cabaços Formation. Its only species is Alocodon kuehnei. It was described from a single cheek-tooth crown from the Upper Callovian marls. Alocodon was a bipedal herbivore. Aspects of its classification are disputed.
+
+`genera / Alocodon / species / Alocodon kuehnei / type_specimen / material`
+
+> A single cheek-tooth crown from the Upper Callovian marls.
+
+The locality notes attribute a tentative Callovian age to Thulborn. Mateus and Milàn list the occurrence as Oxfordian. Both the description and the type material field give a definite Upper Callovian age.
+
+**Confidence.** High for the discrepancy. The precise age remains uncertain.
+
+**Proposed wording.** A single cheek-tooth crown from Pedrógão. Thulborn suggested a Callovian age for the horizon. Mateus and Milàn assigned it to the Oxfordian.
+
+[Mateus & Milàn, table of Portuguese dinosaur occurrences](https://docentes.fct.unl.pt/sites/default/files/omateus/files/mateus__milan_2010_-_diverse_l_j_ichnofauna_from_lourinha_fm_portugal.pdf#page=10) · [DOI](https://doi.org/10.1111/j.1502-3931.2009.00190.x)
+
+## 22. Qualify the attribution of the Agrosaurus material to MacGillivray
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Agrosaurus / species / Agrosaurus macgillivrayi / etymology`
+
+> Honors John MacGillivray, Scottish naturalist on HMS Fly, who collected the material attributed to the species.
+
+The specimen label associates MacGillivray with the material. The lack of earlier records and the proposed British provenance leave the identity of the collector uncertain.
+
+**Confidence.** Medium.
+
+**Proposed wording.** Named for John MacGillivray, the Scottish naturalist aboard HMS Fly whose name appears on the specimen label. His role as collector is uncertain.
+
+[Vickers-Rich et al. (1999), BMNH 49984](https://museum.wa.gov.au/sites/default/files/15.%20Vickers-Rich%2C%20Rich%2C%20McNamara%2C%20Milner.pdf)
+
+## 23. Verify the side of the scapulocoracoid in USNM 15560
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Alamosaurus / notable_specimens / ["USNM 15560"] / significance`
+
+> A partial postcranial skeleton from the lower North Horn Formation of Utah preserving caudals 1-30, both sternals, the right scapulocoracoid, forelimb, both ischia and an osteoderm, nearly all of it absent from the scapula-only holotype. Paul (2025) made it the holotype of a separate genus.
+
+Gilmore describes a left scapula and coracoid lying to the right of the vertebral column. Paul lists the right side. Check the Smithsonian specimen before resolving the conflict.
+
+**Confidence.** High for the discrepancy. Side unresolved.
+
+**Proposed wording.** A scapula and coracoid (left according to Gilmore, 1946, right according to Paul, 2025).
+
+[Gilmore (1946), p. 30](https://pubs.usgs.gov/pp/0210a/report.pdf#page=47) · [Paul (2025), p. 216](https://dinodata.de/bibliothek/pdf_s/2025/156-Article%20Text-402-1-10-20251007.pdf#page=16)
+
+## 24. Check the inventory of Alectrosaurus lectotype AMNH FARB 6554
+
+Open Paleo `2026.12.19.2` · Minor
+
+`genera / Alectrosaurus / species / Alectrosaurus olseni / type_specimen / material`
+
+> A virtually complete right hind limb comprising femur, tibia, fibula, astragalus, calcaneum and pes, with two manual unguals of questionable affinity cataloged under the same number and retained only provisionally.
+
+Carr lists a partial pelvis and hind limbs under the same catalogue number. The release describes the right hind limb and manual unguals alone. Retain the qualification about the unguals while checking the inventory.
+
+**Confidence.** High.
+
+**Proposed wording.** Carr (2023) also lists partial pelvic material and elements of both hind limbs under AMNH FARB 6554.
+
+[Carr (2023), Lectotype, p. 3](https://doi.org/10.1080/02724634.2023.2199817) · [PDF, fig. 1](https://dinodata.de/bibliothek/pdf_a/2023/alectrosaurus_olseni_carr_2023.pdf#page=4)
+
+## 25. Restore the shoulder element in the etymology of Adynomosaurus
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Adynomosaurus / etymology`
+
+> From Greek 'adynamos' meaning 'weak' or 'powerless' and 'sauros' meaning 'lizard', referring to its underdeveloped shoulder musculature.
+
+The authors name three Greek elements and refer directly to scapular blade shape. The export omits the word for shoulder and substitutes a functional interpretation of the musculature.
+
+**Confidence.** High.
+
+**Proposed wording.** Derived from Greek words for “weak”, “shoulder” and “lizard”, referring to the limited expansion of the scapular blade.
+
+[Prieto-Márquez et al. (2019), Systematic palaeontology, Etymology](https://www.sciencedirect.com/science/article/pii/S0195667118303227)
+
+## 26. Distinguish the published derivation of Aepyornithomimus from its Greek roots
+
+Open Paleo `2026.12.19.2` · Minor
+
+`genera / Aepyornithomimus / etymology`
+
+> Named after Aepyornis (the extinct elephant bird) combined with Greek 'mimos' meaning 'mimic'; meaning 'Aepyornis mimic'
+
+The authors cite Latin -mimus and compare the feet of the two animals. The export gives a Greek etymon. These accounts can coexist, but the original derivation should be clear.
+
+**Confidence.** High.
+
+**Proposed wording.** The name refers to the similarity of the foot to that of Aepyornis. The authors glossed Latin -mimus as “like”.
+
+[Chinzorig et al. (2017), Etymology](https://www.nature.com/articles/s41598-017-05272-6)
