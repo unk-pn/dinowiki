@@ -1,5 +1,7 @@
 # api
 
+Follow the [engineering conventions](../../docs/en/code-conventions.md) and [root checks](../../README.md#contributing).
+
 See the [public DinoWiki API contracts](../../packages/contracts/README.md) for Paleo endpoints, language selection, and response examples.
 
 To install dependencies:

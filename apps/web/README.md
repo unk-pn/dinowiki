@@ -1,5 +1,7 @@
 # DinoWiki Web
 
+Follow the [engineering conventions](../../docs/en/code-conventions.md) and [root checks](../../README.md#contributing).
+
 From the repository root, install dependencies, copy the example environment file, and start Next.js and Express.
 
 ```sh

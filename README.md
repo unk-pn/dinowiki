@@ -53,6 +53,28 @@ DinoWiki is currently in early development.
 
 ## Contributing
 
+Read the [English code conventions](docs/en/code-conventions.md) or
+[Russian translation](docs/ru/code-conventions.md). English governs.
+See the [migration plan](docs/code-conventions-migration.md) for work in progress.
+
+Use Node 24 (CI) and the Bun version in package.json. Run commands from the root.
+
+| Command | Scope |
+| --- | --- |
+| `bun install --frozen-lockfile` | Install pinned dependencies and prepare Husky |
+| `bun run check:static` | ESLint, current Prettier, workspace types, CSS and graph including boundary fixtures |
+| `bun run check` | Static checks, tests and localization |
+| `bun run build` | Production web build |
+| `openspec validate --all --strict` | Specifications and changes |
+| `bun run lint:architecture` | Resolved dependency edges and runtime cycles |
+| `bun run lint:styles` | Web CSS correctness |
+| `bun run lint:imports`, `bun run format:target` | Migration diagnostics only. Differences return nonzero until mechanical commits. |
+
+The pre-commit hook formats staged files and checks relevant code and CSS.
+Check the staged diff. Use English Conventional Commits such as
+`fix(api): preserve zero`. The commit-msg hook checks syntax. CI repeats
+the full checks independently of local hooks. Pre-push remains deferred.
+
 DinoWiki is an open-source project. Feedback, suggestions, scientific corrections, and contributions are welcome.
 
 ## License

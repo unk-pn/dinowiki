@@ -1,5 +1,7 @@
 # DinoWiki API contracts
 
+Follow the [engineering conventions](../../docs/en/code-conventions.md) and [root checks](../../README.md#contributing).
+
 Express and Next.js share the public Paleo request and response types from [`@dinowiki/contracts`](./index.ts). All successful requests and application errors use JSON.
 
 | Method and path                   | Successful response                         |

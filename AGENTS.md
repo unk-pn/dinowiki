@@ -4,6 +4,29 @@ DinoWiki is an open, interactive scientific encyclopedia for exploring
 interconnected dinosaur data. It is a TypeScript monorepo that uses Bun.
 Run the commands below from the repository root.
 
+## Required engineering conventions
+
+Before editing, read the [normative conventions](docs/en/code-conventions.md),
+workspace instructions and applicable specs. Keep the [Russian translation](docs/ru/code-conventions.md)
+in sync. Follow the [migration plan](docs/code-conventions-migration.md) for this migration.
+Check existing solutions and stay within the approved change.
+
+- App composes features through public entries. Features must never import each
+  other, including types. Shared cannot depend on features or app. Respect these
+  boundaries in CSS and the complete server/client dependency graph.
+- Use named function components, private named props and interfaces for objects.
+  Keep derived types and schema inferences as types. No nested components or
+  standalone JSX helpers. Keep simple mapping callbacks and render props.
+- Reuse public contracts. Keep private data server-side. Preserve scientific
+  uncertainty, public behaviour, accessibility, layout and motion when refactoring.
+- Never bypass checks with unsafe assertions, weakened configuration, removed
+  tests or unexplained suppressions. Record narrow exceptions and review triggers.
+- Use English Conventional Commits, e.g. `fix: preserve zero` or
+  `fix(api): preserve zero`. Scope is optional. Separate mechanical formatting
+  and import sorting from semantic work in distinct commits.
+- Report changes, evidence, skipped checks with reasons and residual risks.
+  Distinguish measured improvements from hypotheses and local runs from CI.
+
 ## Product principles and direction
 
 Refer to the [DinoWiki design vision](docs/en/design-vision.md) when designing

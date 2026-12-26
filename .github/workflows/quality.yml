@@ -1,0 +1,36 @@
+name: Quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: '0'
+      NEXT_TELEMETRY_DISABLED: '1'
+      WEB_PORT: '3000'
+      API_PORT: '5000'
+      WEB_ORIGIN: http://localhost:3000
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:5000
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: Check commit messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          bash scripts/check-commits.sh
+      - run: bun run check
+      - run: bun run build
+      - run: bunx --package @fission-ai/openspec@2.4.1 openspec validate --all --strict
+      - run: git diff --exit-code HEAD
