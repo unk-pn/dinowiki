@@ -31,3 +31,43 @@ Run `bun run check` and `bun run build` from the repository root. See the [publi
 Run `bun run dev` from the repository root and open [English](http://localhost:3000/en/dev/design-system) or [Russian](http://localhost:3000/ru/dev/design-system). Use the language links and Sun/Moon button, then try the field, tooltip and modal with keyboard and touch. Use **Load again** under Motion to replay the Skeleton demo. Both addresses show the missing-page view in production.
 
 Local variable fonts are unmodified Latin and Cyrillic WOFF2 subsets from @fontsource-variable/onest 5.3.2 and @fontsource-variable/literata 5.3.1 (weight axis). See the adjacent OFL licenses in src/app/fonts.
+
+## Migration regression tests
+
+Run from the repository root with the locked Bun version. After
+`bun install --frozen-lockfile`, use the following commands independently.
+
+- `bun run test:unit` runs colocated `.test.ts` files in apps and packages.
+- `bun run test:components` runs `.test.tsx` files in a separate Bun process.
+  Set up the DOM before loading React DOM and restore globals on cleanup.
+  Both suites run in `bun run check`. A bare `bun test` also discovers
+  Playwright files and is unsuitable for this workspace.
+- Install the locked Chromium shell once with
+  `apps/web/node_modules/.bin/playwright install --only-shell chromium`.
+  On Linux include `--with-deps` during setup.
+  Run `bun run build:e2e` and then `bun run test:e2e`. Rebuild after
+  changing application sources or public environment variables. CI runs
+  the equivalent build with explicit environment values. Leave localhost
+  ports 3219 and 5219 free. The local API fixture uses the checked-in
+  snapshot and fails only server prefetch for the exact query Aardonyx.
+  The browser fetch then recovers. No dev server is reused.
+- Browser tests live in `apps/web/e2e/*.spec.ts`. Import test from
+  `./browser` for traffic and page error checks. Filter with
+  `bun run test:e2e geometry.spec.ts`. Two workers are the default.
+  Compare concurrency with
+  `--workers=1` and `--workers=2` on separate runs. Do not start
+  simultaneous suites on the same ports. Traces for failed tests are in
+  `apps/web/coverage/e2e`.
+- For review, set `GITHUB_SHA=$(git rev-parse HEAD)` and
+  `DINO_BASELINES="$HOME/Downloads/DinoWiki-G/$(git rev-parse HEAD)"`
+  in the environment of the geometry run. Choose a new directory when
+  comparing uncommitted changes. Each viewport and theme produces a PNG
+  and a JSON file with CSS pixel rectangles. Compare matching browser,
+  platform, locale, font and viewport conditions. The 1 CSS pixel
+  tolerance applies within the delayed image test. Baseline screenshots
+  are reviewed manually. Never refresh a reference to hide a failure.
+
+Axe checks navigation names and ARIA attributes. Only the known language
+button label mismatch is reported as X1 pending correct-web-interactions.
+Remove that exception when fixing X1. Other violations in the selected
+rules fail the test.

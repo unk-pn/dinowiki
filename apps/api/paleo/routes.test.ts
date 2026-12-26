@@ -1,3 +1,4 @@
+import Ajv from 'ajv';
 import type {
   GenusDetail,
   ListGeneraResponse,
@@ -56,14 +57,161 @@ afterAll(async () => {
   await api?.close();
 });
 
-async function json<T = unknown>(
-  response: Response,
-  status: number
-): Promise<T> {
+const ajv = new Ajv();
+const text = { type: 'string' };
+const number = { type: 'number' };
+function nullable(schema: object) {
+  return { anyOf: [schema, { type: 'null' }] };
+}
+function array(items: object) {
+  return { type: 'array', items };
+}
+function record(properties: Record<string, object>) {
+  return {
+    type: 'object',
+    properties,
+    required: Object.keys(properties),
+    additionalProperties: false,
+  };
+}
+const maybeText = nullable(text);
+const names = array(text);
+const node = record({ key: text, displayName: text });
+const bounds = nullable(record({ min: number, max: number }));
+const summaryFields = {
+  genus: text,
+  displayName: text,
+  diet: maybeText,
+  speciesCount: number,
+  classification: record({ parent: node }),
+  period: record({
+    epochKeys: names,
+    stageKeys: names,
+    ageRangeMa: nullable(record({ fromMa: number, toMa: number })),
+    datedSpeciesCount: number,
+    resolutionKeys: names,
+    speciesStatusKeys: names,
+  }),
+};
+const listSchema = record({
+  items: array(record(summaryFields)),
+  page: number,
+  pageSize: number,
+  total: number,
+});
+const detailSchema = record({
+  ...summaryFields,
+  description: text,
+  etymology: maybeText,
+  locomotion: maybeText,
+  classification: record({
+    parent: node,
+    path: array(node),
+    placement: maybeText,
+    disputeSummary: maybeText,
+  }),
+  species: array(
+    record({
+      name: text,
+      status: text,
+      lengthM: bounds,
+      massKg: bounds,
+      period: record({
+        epochKeys: names,
+        stageKeys: names,
+        fromMa: nullable(number),
+        toMa: nullable(number),
+        resolution: maybeText,
+      }),
+      location: nullable(
+        record({
+          countryCode: maybeText,
+          regionCode: maybeText,
+          regionName: maybeText,
+          locality: maybeText,
+          group: maybeText,
+          formation: maybeText,
+          notes: maybeText,
+        })
+      ),
+    })
+  ),
+  references: array(
+    record({
+      id: text,
+      title: maybeText,
+      authors: maybeText,
+      year: nullable(number),
+      journal: maybeText,
+      book: maybeText,
+      volume: maybeText,
+      issue: maybeText,
+      pages: maybeText,
+      doi: maybeText,
+      isbn: maybeText,
+      url: maybeText,
+    })
+  ),
+});
+const language = { enum: ['en', 'ru'] };
+const metadataFields = {
+  version: text,
+  schemaVersion: text,
+  source: record({ name: text, url: text, attribution: text }),
+  license: text,
+  supportedLanguages: array(language),
+  defaultLanguage: language,
+};
+const metadataSchema = {
+  ...record(metadataFields),
+  properties: {
+    ...metadataFields,
+    paleogeography: record({ model: text, citation: text, license: text }),
+  },
+};
+const vocabularySchema = {
+  type: 'object',
+  required: [
+    'diet',
+    'locomotion',
+    'speciesStatus',
+    'epochs',
+    'stages',
+    'periodResolution',
+    'placement',
+  ],
+  additionalProperties: { type: 'object', additionalProperties: text },
+};
+function reader<T>(schema: object) {
+  const validate = ajv.compile<T>(schema);
+  return async function read(response: Response, status: number) {
+    const value = await json(response, status);
+    if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
+    return value;
+  };
+}
+const readList = reader<ListGeneraResponse>(listSchema);
+const readDetail = reader<GenusDetail>(detailSchema);
+const readVocabulary = reader<VocabularyResponse>(vocabularySchema);
+const readMetadata = reader<PaleoMetadataResponse>(metadataSchema);
+async function json(response: Response, status: number): Promise<unknown> {
   expect(response.status).toBe(status);
   expect(response.headers.get('content-type')).toStartWith('application/json');
-  return (await response.json()) as T;
+  const body: unknown = await response.json();
+  expectPublic(body);
+  return body;
 }
+
+test('rejects missing, nested invalid and private response fields', async () => {
+  const good = await readList(await api.request('/genera?pageSize=1'), 200);
+  for (const invalid of [
+    {},
+    { ...good, items: [{ ...good.items[0], period: null }] },
+    { ...good, items: [{ ...good.items[0], translation: 'private' }] },
+  ]) {
+    await expect(readList(Response.json(invalid), 200)).rejects.toThrow();
+  }
+});
 
 const privateKeys = [
   'sourceHash',
@@ -83,16 +231,13 @@ function expectPublic(value: unknown) {
 }
 
 test('serves genus detail in both languages with stable classification and species keys', async () => {
-  const english = await json<GenusDetail>(
-    await api.request('/genera/Aardonyx'),
-    200
-  );
-  const russian = await json<GenusDetail>(
+  const english = await readDetail(await api.request('/genera/Aardonyx'), 200);
+  const russian = await readDetail(
     await api.request('/genera/Aardonyx?lang=ru'),
     200
   );
   expect(english).toEqual(
-    await json(await api.request('/genera/Aardonyx?lang=en'), 200)
+    await readDetail(await api.request('/genera/Aardonyx?lang=en'), 200)
   );
   expect(english.displayName).toBe('Aardonyx');
   expect(russian.displayName).toBe('Аардоникс');
@@ -150,9 +295,7 @@ test('serves genus detail in both languages with stable classification and speci
 
 test('searches by Latin and selected display name before paging', async () => {
   const list = (query: string) =>
-    api
-      .request(`/genera?${query}`)
-      .then((res) => json<ListGeneraResponse>(res, 200));
+    api.request(`/genera?${query}`).then((res) => readList(res, 200));
   const russian = await list(`lang=ru&q=${encodeURIComponent('  ААРД  ')}`);
   expect(russian).toEqual(await list('lang=ru&q=aArD'));
   expect(russian).toEqual({
@@ -196,9 +339,7 @@ test('searches by Latin and selected display name before paging', async () => {
 
 test('paginates in canonical order across languages', async () => {
   const list = (query: string) =>
-    api
-      .request(`/genera?${query}`)
-      .then((res) => json<ListGeneraResponse>(res, 200));
+    api.request(`/genera?${query}`).then((res) => readList(res, 200));
   const defaults = await list('');
   expect(defaults).toMatchObject({ page: 1, pageSize: 24 });
   expect(defaults.items).toHaveLength(24);
@@ -224,7 +365,7 @@ test('paginates in canonical order across languages', async () => {
 });
 
 test('aggregates recorded periods while preserving caveats and missing values', async () => {
-  const multi = await json<GenusDetail>(
+  const multi = await readDetail(
     await api.request('/genera/Dicraeosaurus'),
     200
   );
@@ -242,10 +383,7 @@ test('aggregates recorded periods while preserving caveats and missing values', 
     'unit',
   ]);
 
-  const undated = await json<GenusDetail>(
-    await api.request('/genera/Apatodon'),
-    200
-  );
+  const undated = await readDetail(await api.request('/genera/Apatodon'), 200);
   expect(undated).toMatchObject({
     speciesCount: 1,
     diet: null,
@@ -279,31 +417,55 @@ test('aggregates recorded periods while preserving caveats and missing values', 
   });
 });
 
-test('uses complete intervals when a genus contains a one-sided or undated record', async () => {
-  const paleo = await loadPaleo();
-  const genus = paleo.getEntity('genera', 'Aardonyx', 'en')!;
-  const species = genus.species[0];
-  const summary = toGenusSummary(
-    'Aardonyx',
-    {
-      ...genus,
-      species: [
-        species,
-        {
-          ...species,
-          status: 'disputed',
-          period: {
-            from_ma: 250,
-            stage: ['Hettangian'],
-            resolution: 'horizon',
-          },
-        },
-        { ...species, period: {} },
-      ],
+test('uses complete intervals when a genus contains a one-sided or undated record', () => {
+  const species = {
+    name: 'Example one',
+    status: 'valid',
+    erected_in: 'ref1',
+    period: {
+      name: ['Early Jurassic'],
+      stage: ['Hettangian', 'Sinemurian'],
+      from_ma: 201.4,
+      to_ma: 192.9,
     },
-    (key) => ({ key, displayName: key })
-  );
-
+  } satisfies Parameters<typeof toGenusSummary>[1]['species'][number];
+  const genus = {
+    genus: 'Example',
+    displayName: 'Example',
+    parent: 'Life',
+    taxonomy: ['Life'],
+    description: 'Fixture',
+    references: [{ id: 'ref1', title: 'Example' }],
+    species: [
+      species,
+      {
+        ...species,
+        status: 'disputed',
+        period: { from_ma: 250, stage: ['Hettangian'], resolution: 'horizon' },
+      },
+      { ...species, period: {} },
+    ],
+  } satisfies Parameters<typeof toGenusSummary>[1];
+  function getNode(key: string) {
+    return { key, displayName: key };
+  }
+  const summary = toGenusSummary('Example', genus, getNode);
+  for (const period of [{ from_ma: 1 }, { to_ma: 0 }, {}]) {
+    expect(
+      toGenusSummary(
+        'Example',
+        { ...genus, species: [{ ...species, period }] },
+        getNode
+      ).period.ageRangeMa
+    ).toBeNull();
+  }
+  expect(
+    toGenusSummary(
+      'Example',
+      { ...genus, species: [{ ...species, period: { from_ma: 1, to_ma: 0 } }] },
+      getNode
+    ).period.ageRangeMa
+  ).toEqual({ fromMa: 1, toMa: 0 });
   expect(summary.speciesCount).toBe(3);
   expect(summary.period).toEqual({
     epochKeys: ['Early Jurassic'],
@@ -317,18 +479,15 @@ test('uses complete intervals when a genus contains a one-sided or undated recor
 
 test('falls back to English both within a translated record and for untranslated entities', async () => {
   const path = '/genera/Abydosaurus';
-  const original = await json<GenusDetail>(await api.request(path), 200);
-  const localized = await json<GenusDetail>(
-    await api.request(`${path}?lang=ru`),
-    200
-  );
+  const original = await readDetail(await api.request(path), 200);
+  const localized = await readDetail(await api.request(`${path}?lang=ru`), 200);
   expect(localized.displayName).toBe('Абидозавр');
   expect(localized.species[0]?.location?.locality).toBe('DNM 16');
   expect(localized.species[0]?.location?.notes).not.toBe(
     original.species[0]?.location?.notes
   );
 
-  const untranslated = await json<GenusDetail>(
+  const untranslated = await readDetail(
     await api.request('/genera/Achillesaurus'),
     200
   );
@@ -348,11 +507,11 @@ test('falls back to English both within a translated record and for untranslated
 });
 
 test('serves vocabulary labels with fallback and public source metadata', async () => {
-  const english = await json<VocabularyResponse>(
+  const english = await readVocabulary(
     await api.request('/vocabulary?lang=en'),
     200
   );
-  const russian = await json<VocabularyResponse>(
+  const russian = await readVocabulary(
     await api.request('/vocabulary?lang=ru'),
     200
   );
@@ -361,10 +520,7 @@ test('serves vocabulary labels with fallback and public source metadata', async 
   expect(russian.stages?.Ypresian).toBe(english.stages?.Ypresian);
   expectPublic(russian);
 
-  const metadata = await json<PaleoMetadataResponse>(
-    await api.request('/metadata'),
-    200
-  );
+  const metadata = await readMetadata(await api.request('/metadata'), 200);
   expect(metadata).toEqual({
     version: expect.any(String),
     schemaVersion: expect.any(String),
@@ -478,11 +634,11 @@ test('isolates an unreadable locale file and reports it as invalid-file in cover
 
     const server = await startServer(paleo);
     try {
-      const english = await json<GenusDetail>(
+      const english = await readDetail(
         await server.request('/genera/Aardonyx'),
         200
       );
-      const russian = await json<GenusDetail>(
+      const russian = await readDetail(
         await server.request('/genera/Aardonyx?lang=ru'),
         200
       );

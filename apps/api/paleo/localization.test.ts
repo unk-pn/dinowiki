@@ -5,6 +5,15 @@ import { loadPaleo, readDataset } from './load';
 import { createLocalization, type Translation } from './localization';
 import { sourceHash, specimenSourceHash } from './source-hash';
 
+function required<T>(value: T | null | undefined, key: string): T {
+  if (value == null) throw new Error('Missing fixture: ' + key);
+  return value;
+}
+test('identifies a missing fixture by key', () => {
+  expect(() => required(undefined, 'Example')).toThrow(
+    'Missing fixture: Example'
+  );
+});
 function dataset(): OpenPaleoDataset {
   return {
     _metadata: {
@@ -148,8 +157,11 @@ test('reports invalid leaves and protected source fields while accepting valid s
 
 test('applies reviewed and machine translations by stable keys and leaves the original intact', () => {
   const source = dataset();
-  const original = source.genera.Aardonyx!;
-  original.species = [original.species[1]!, original.species[0]];
+  const original = required(source.genera.Aardonyx, 'source.genera.Aardonyx');
+  original.species = [
+    required(original.species[1], 'original.species[1]'),
+    original.species[0],
+  ];
   original.diagnostic_features?.reverse();
   const localization = createLocalization(source, {
     genera: {
@@ -212,8 +224,11 @@ test('applies reviewed and machine translations by stable keys and leaves the or
 
 test('flags old diagnostic items and type material whose catalogue number changed', () => {
   const source = dataset();
-  const species = source.genera.Aardonyx!.species[0];
-  species.type_specimen!.specimen_id = ['NEW-ID'];
+  const species = required(source.genera.Aardonyx, 'source.genera.Aardonyx')
+    .species[0];
+  required(species.type_specimen, 'species.type_specimen').specimen_id = [
+    'NEW-ID',
+  ];
   const oldItem = sourceHash('Old feature.');
   const localization = createLocalization(source, {
     genera: {
@@ -297,9 +312,18 @@ test('marks descendants of an invalid locale branch and applies its valid siblin
 test('freezes the source snapshot and keeps other consumers isolated', async () => {
   const source = await readDataset();
   const localization = createLocalization(source, {});
-  const sourceSpecies = source.genera.Aardonyx!.species[0];
-  const english = localization.getEntity('genera', 'Aardonyx', 'en')!;
-  const russian = localization.getEntity('genera', 'Aardonyx', 'ru')!;
+  const sourceSpecies = required(
+    source.genera.Aardonyx,
+    'source.genera.Aardonyx'
+  ).species[0];
+  const english = required(
+    localization.getEntity('genera', 'Aardonyx', 'en'),
+    "localization.getEntity('genera', 'Aardonyx', 'en')"
+  );
+  const russian = required(
+    localization.getEntity('genera', 'Aardonyx', 'ru'),
+    "localization.getEntity('genera', 'Aardonyx', 'ru')"
+  );
   const original = sourceSpecies.etymology;
 
   expect(Object.isFrozen(source._metadata)).toBe(true);
@@ -344,8 +368,8 @@ test('loads the checked-in pilot by genus and species names', async () => {
   expect(paleo.issues).toEqual([]);
   expect(paleo.warnings).toEqual([]);
   for (const id of translated) {
-    const english = paleo.getEntity('genera', id, 'en')!;
-    const russian = paleo.getEntity('genera', id, 'ru')!;
+    const english = required(paleo.getEntity('genera', id, 'en'), id);
+    const russian = required(paleo.getEntity('genera', id, 'ru'), id);
     expect(russian.description).not.toBe(english.description);
     expect(russian.references).toEqual(english.references);
     for (const species of english.species) {

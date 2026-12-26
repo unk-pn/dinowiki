@@ -16,11 +16,15 @@
     "prepare": "husky",
     "typecheck": "bun run --sequential --workspaces typecheck",
     "check:static": "bun run lint && bun run format:check && bun run typecheck && bun run lint:styles && bun run lint:architecture",
-    "check": "bun run check:static && bun test && bun run --cwd apps/api localization:validate",
+    "check": "bun run check:static && bun run test:unit && bun run test:components && bun run --cwd apps/api localization:validate",
     "format:target": "prettier --config prettier.target.mjs --check apps packages *.config.mjs eslint.imports.mjs prettier.target.mjs package.json .prettierrc.json .github/workflows scripts",
     "lint:imports": "eslint -c eslint.imports.mjs apps packages",
     "lint:styles": "stylelint \"apps/web/src/**/*.css\"",
-    "lint:architecture": "node scripts/architecture.mjs"
+    "lint:architecture": "node scripts/architecture.mjs",
+    "test:unit": "node scripts/test-suite.mjs unit",
+    "test:components": "node scripts/test-suite.mjs components",
+    "test:e2e": "NEXT_PUBLIC_API_URL=http://127.0.0.1:5219 WEB_PORT=3219 WEB_ORIGIN=http://localhost:3219 API_PORT=5219 bun run --cwd apps/web e2e",
+    "build:e2e": "NEXT_PUBLIC_API_URL=http://127.0.0.1:5219 WEB_PORT=3219 WEB_ORIGIN=http://localhost:3219 API_PORT=5219 bun run build"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

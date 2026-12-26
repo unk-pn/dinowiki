@@ -2,7 +2,7 @@
 
 ## Context
 
-[Audit, разделы B и C](../archive/2026-12-26-audit-code-conventions/audit.md) описывает пробы на 2880e8e. На 19667ba локальный bun test дал 20/20 в трёх файлах за 978 мс. [Quality #2](https://github.com/unk-pn/dinowiki/actions/runs/51971795653) занял 69 с целиком. Это разные измерения. В quality.yml после check уже есть production build. В check используется общий bun test, в web tsconfig включены все TS и TSX. Добавление e2e/*.spec.ts без разделения обнаружения и типов создаёт риск запуска чужим раннером.
+[Audit, разделы B и C](../2026-12-26-audit-code-conventions/audit.md) описывает пробы на 2880e8e. На 19667ba локальный bun test дал 20/20 в трёх файлах за 978 мс. [Quality #2](https://github.com/unk-pn/dinowiki/actions/runs/51971795653) занял 69 с целиком. Это разные измерения. В quality.yml после check уже есть production build. В check используется общий bun test, в web tsconfig включены все TS и TSX. Добавление e2e/*.spec.ts без разделения обнаружения и типов создаёт риск запуска чужим раннером.
 
 ## Goals / Non-Goals
 

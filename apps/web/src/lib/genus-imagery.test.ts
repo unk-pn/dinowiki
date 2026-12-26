@@ -1,25 +1,43 @@
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
-import { test } from 'node:test';
+import { test } from 'bun:test';
 import { genusImagery, getGenusImagery } from './genus-imagery';
 
 test('the published illustration registry matches canonical genera and local variants', async () => {
-  const snapshot = JSON.parse(
+  const snapshot: unknown = JSON.parse(
     await readFile(
       new URL('../../../api/data/raw/open-paleo.json', import.meta.url),
       'utf8'
     )
   );
+  assert.ok(snapshot && typeof snapshot === 'object' && 'genera' in snapshot);
+  const genera = snapshot.genera;
+  assert.ok(genera && typeof genera === 'object');
   const ids = new Set<string>();
 
   for (const genus of Object.keys(genusImagery)) {
     const work = getGenusImagery(genus);
     assert.ok(work);
-    assert.ok(Object.hasOwn(snapshot.genera, genus));
+    const entry: unknown = Object.getOwnPropertyDescriptor(
+      genera,
+      genus
+    )?.value;
     assert.ok(
-      snapshot.genera[genus].species.some(
-        ({ name }: { name: string }) => name === work.species
-      )
+      entry &&
+        typeof entry === 'object' &&
+        'species' in entry &&
+        Array.isArray(entry.species),
+      genus
+    );
+    assert.ok(
+      entry.species.some(
+        (item: unknown) =>
+          item &&
+          typeof item === 'object' &&
+          'name' in item &&
+          item.name === work.species
+      ),
+      genus
     );
     assert.ok(!ids.has(work.id));
     ids.add(work.id);
