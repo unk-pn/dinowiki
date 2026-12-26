@@ -1,6 +1,6 @@
 # Issues in the English Open Paleo source
 
-Local Open Paleo export **2026.12.19.2**, schema **0.4.10**. This document records 26 issues from the scientific editorial review. Some entries include draft GitHub issues for review. The quoted claims come from the local release and may differ from the current Open Paleo pages.
+Local Open Paleo export **2026.12.19.2**, schema **0.4.10**. This document records 44 issues from the scientific editorial review. Some entries include draft GitHub issues for review. The quoted claims come from the local release and may differ from the current Open Paleo pages.
 
 ## 1. Correct the linguistic origin of the suffix in Abdarainurus
 
@@ -790,3 +790,303 @@ The authors cite Latin -mimus and compare the feet of the two animals. The expor
 **Proposed wording.** The name refers to the similarity of the foot to that of Aepyornis. The authors glossed Latin -mimus as “like”.
 
 [Chinzorig et al. (2017), Etymology](https://www.nature.com/articles/s41598-017-05272-6)
+
+## 27. Distinguish the original Amargatitanis material from the revised holotype
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Amargatitanis / description`
+
+> Amargatitanis (meaning "Amarga giant") is a genus of dicraeosaurid sauropod dinosaur named by Apesteguía in 2007. It lived during the Barremian stage of the Early Cretaceous in what is now Argentina, in the La Amarga Formation. Its only species is Amargatitanis macni. It was described from six caudal vertebrae, a scapula, a femur, and one astragalus. Amargatitanis was a quadrupedal herbivore estimated at about 12 meters long.
+
+`genera / Amargatitanis / species / Amargatitanis macni / type_specimen / material`
+
+> Six caudal vertebrae, a scapula, a femur, and one astragalus.
+
+The original account covered a larger assemblage. Gallina retained two caudal vertebrae in MACN PV N53. The export assigns all six and a scapula to that number.
+
+**Confidence.** High.
+
+**Proposed wording.** The original description included six caudal vertebrae and a scapula. Gallina (2016) restricted the holotype to MACN PV N53, including two caudal vertebrae. List the revised inventory separately.
+
+[Apesteguía (2007)](https://doi.org/10.1016/j.gr.2007.04.007) · [Gallina (2016), Reappraisal](https://www.sciencedirect.com/science/article/pii/S0195667116300507)
+
+## 28. Complete the inventory of Amphicoelias altus AMNH 5764
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Amphicoelias / description`
+
+> Amphicoelias is a genus of diplodocoid sauropod dinosaur of uncertain placement within Diplodocoidea named by Cope in 1877. It lived during the Kimmeridgian to Tithonian stages of the Late Jurassic in what is now the United States, in the Morrison Formation. Its only species is Amphicoelias altus. It was described from a dorsal vertebra and femur. Amphicoelias fragillimus, first named in Amphicoelias, is now Maraapunisaurus fragillimus. Amphicoelias was a quadrupedal herbivore estimated at about 18 meters long. Aspects of its classification are disputed.
+
+`genera / Amphicoelias / species / Amphicoelias altus / type_specimen / material`
+
+> Dorsal vertebra and femur.
+
+The export lists one dorsal vertebra and a femur. The redescription identifies two dorsal vertebrae, part of the pubis and the side of the femur.
+
+**Confidence.** High.
+
+**Proposed wording.** The holotype includes two vertebrae from the middle to posterior dorsal series, part of the pubis and the right femur.
+
+[Mannion et al. (2021), Holotype, figs. 1–8](https://doi.org/10.1098/rsos.210377)
+
+## 29. Check the direction of the Amtocephale skull roof ratio
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Amtocephale / diagnostic_features / 6a72b5173439dabce1d43f4215b2a431f0bd61512a14e02f4033f682884ec452`
+
+> Short parietal: parietal length to frontoparietal length ratio of 2.44 (highest ratio among known pachycephalosaurids)
+
+The wording follows the diagnosis, but the reported lengths give 53.2 mm for the dome and 21.8 mm for the parietal. The quotient is 2.44 only with total length in the numerator. The reciprocal is about 0.41.
+
+**Confidence.** High.
+
+**Proposed wording.** The parietal is short. The frontoparietal dome is about 2.44 times as long as the parietal. Verify comparative rankings using the same convention.
+
+[Watabe et al. (2011), p. 490, Diagnosis and Description](https://citeseerx.ist.psu.edu/document?doi=fae12d26b2cbdfe0808a1ac1bcf154a7114b72a3&repid=rep1&type=pdf#page=2)
+
+## 30. Separate the Anchisaurus neotype from the historical material
+
+Open Paleo `2026.12.19.2` · Critical
+
+`genera / Anchisaurus / description`
+
+> Anchisaurus is a genus of sauropodiform sauropodomorph dinosaur named by Marsh in 1885. It lived during the Pliensbachian to Toarcian stages of the Early Jurassic in what is now the United States, in the Portland Formation. Its only species is Anchisaurus polyzelus, first named Megadactylus polyzelus. It was described from right foot bones with phalanges, notably robust first toe. Terminal phalanx from fourth toe. Additional claw fragment. The name Yaleosaurus was based on the same type and is a junior synonym of Anchisaurus. In 2015 the ICZN designated a new type specimen for it (Opinion 2361). Anchisaurus was a bipedal herbivore estimated at 2 to 4.9 meters long.
+
+`genera / Anchisaurus / species / Anchisaurus polyzelus / type_specimen / material`
+
+> Right foot bones with phalanges, notably robust first toe (pollex). Terminal phalanx from fourth toe. Additional claw fragment.
+
+The foot inventory attached to YPM 1883 conflicts with the application and the ICZN notes in the export. The original fragmentary specimen and the neotype need separate accounts.
+
+**Confidence.** High.
+
+**Proposed wording.** The original type of Megadactylus polyzelus was fragmentary. In 2015 the Commission designated YPM 1883, a nearly complete skeleton with an almost complete skull, as the neotype.
+
+[Galton (2012), Case 3561, fig. 1](https://www.biotaxa.org/bzn/issue/download/5194/316#page=45) · [ICZN, Opinion 2361](https://www.biotaxa.org/bzn/article/view/37953)
+
+## 31. Attribute the historical toothless reconstruction of Anodontosaurus
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Anodontosaurus / diagnostic_features / f3efc8a58d54221c91f425fc219981577b1086383d3a3c347e0b02a2ebbf8b3a`
+
+> Teeth entirely absent; broad flat bony plates developed on maxillae and dentaries for masticating food
+
+Sternberg interpreted the specimen as toothless. The etymology in the same export attributes this appearance to crushing. The revised diagnosis by Arbour and Currie omits toothlessness.
+
+**Confidence.** High.
+
+**Proposed wording.** Sternberg interpreted the jaws as toothless and proposed that bony plates served for chewing. This historical interpretation is absent from the revised diagnosis.
+
+[Arbour & Currie (2013), Anodontosaurus lambei, fig. S4](https://doi.org/10.1371/journal.pone.0062421)
+
+## 32. Distinguish the Anoplosaurus syntype series from its lectotype
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Anoplosaurus / description`
+
+> Anoplosaurus (meaning "unarmed lizard") is a genus of nodosaurid ankylosaur dinosaur named by Seeley in 1879. It lived during the Albian stage of the Early Cretaceous in what is now the United Kingdom. Its only species is Anoplosaurus curtonotus. It was described from a partial right scapula. Anoplosaurus was a quadrupedal herbivore estimated at about 2 meters long.
+
+The description implies that Seeley based the species on a single scapula. The type notes correctly distinguish the syntypes from the subsequent lectotype designation.
+
+**Confidence.** High.
+
+**Proposed wording.** Seeley described the species from a series of syntypes in 1879. In 1999 Pereda-Suberbiola and Barrett selected a partial right scapula as the lectotype.
+
+[Pereda-Suberbiola & Barrett (1999), Designated lectotype](https://palass.org/sites/default/files/media/publications/special_papers_in_palaeontology/number_60/SPP60_compressed_OCR_0.pdf#page=182)
+
+## 33. Distinguish the May Revolution from the declaration of independence
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Aoniraptor / species / Aoniraptor libertatem / etymology`
+
+> From Latin word for freedom, as the specimen was discovered in the bicentennial year of Argentina's independence from Spain in 1810.
+
+The May Revolution of 1810 began the process that led to the declaration of independence on 9 July 1816. The correction concerns the historical event commemorated.
+
+**Confidence.** High.
+
+**Proposed wording.** The epithet derives from the Latin word for freedom and commemorates the bicentenary of the May Revolution of 1810.
+
+[Gobierno de Argentina, 25 de mayo](https://www.argentina.gob.ar/node/258322) · [9 de julio](https://www.argentina.gob.ar/node/266451)
+
+## 34. Preserve uncertainty about the age of Apatodon
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Apatodon / description`
+
+> Apatodon is a genus of dinosaur of uncertain placement within Dinosauria, now considered a nomen dubium, named by Marsh in 1877. It lived during the Early Jurassic, the Middle Jurassic, the Late Jurassic and the Early Cretaceous in what is now the United States. Its only species is Apatodon mirus.
+
+Marsh gives two possible ages for a single find. The description turns the uncertainty into a continuous range spanning four epochs, unlike the locality notes.
+
+**Confidence.** High.
+
+**Proposed wording.** The age of the find is uncertain. Marsh (1877) reported a Jurassic or Early Cretaceous horizon in the Rocky Mountain region of the United States.
+
+[Marsh (1877), p. 255](https://ajsonline.org/article/63257-notice-of-some-new-vertebrate-fossils/attachment/141644.pdf#page=7)
+
+## 35. Correct the publication year of Arackar
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Arackar / synonyms / ["Domeykosaurus","nomen nudum"] / reason`
+
+> Nomen nudum; never officially described, treated as junior synonym of Arackar (named 2001, two years prior).
+
+The original description of Arackar appeared in 2021. The year 2001 and the relative chronology in this note conflict with that publication. Check the specimen evidence separately before asserting synonymy.
+
+**Confidence.** High.
+
+**Proposed wording.** Arackar was formally named in 2021. Document the connection between the informal name Domeykosaurus and the material assigned to Arackar.
+
+[Rubilar-Rogers et al. (2021)](https://doi.org/10.1016/j.cretres.2021.104802) · [Universidad de Chile](https://uchile.cl/noticias/183835/arackar-licanantay-chile-presento-una-nueva-especie-de-dinosaurio)
+
+## 36. Qualify the absence of procoely in Andesaurus
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Andesaurus / diagnostic_features / 5485d2e7a6f57c93b98857f9fa00e16149f73d4753b849405196db24650d742b`
+
+> Amphiplatyan (platycoelous) caudal vertebrae throughout the available series, with no indication of procoely
+
+The blanket statement about the whole preserved series conflicts with the mild procoely recorded in anterior caudals after re-examination.
+
+**Confidence.** High.
+
+**Proposed wording.** The anterior caudal vertebrae show weak procoely according to Mannion and Calvo (2011). Describe the remaining parts of the series separately.
+
+[Mannion & Calvo (2011)](https://doi.org/10.1111/j.1096-3642.2011.00699.x) · [Mannion et al. (2013), C27](https://doi.org/10.1111/zoj.12029)
+
+## 37. Qualify the formation assignment of the Aragosaurus type locality
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Aragosaurus / description`
+
+> Aragosaurus (meaning "Aragon lizard") is a genus of macronarian sauropod dinosaur named by Sanz and colleagues in 1987. It lived during the Tithonian to Berriasian stages of the Late Jurassic and the Early Cretaceous in what is now Spain, in the Villar del Arzobispo Formation. Its only species is Aragosaurus ischiaticus. Royo-Torres and colleagues redescribed it in 2014. Aragosaurus was a quadrupedal herbivore estimated at about 18 meters long.
+
+The lead presents Villar del Arzobispo as settled. The locality notes document competing assignments, including the lower El Castellar Formation based on mapping by Canudo and colleagues.
+
+**Confidence.** High for the disagreement.
+
+**Proposed wording.** The holotype comes from Las Zabacheras near Galve in Spain. This dataset follows the broad Villar del Arzobispo assignment. Other authors place the site in the Galve or El Castellar formations.
+
+[Canudo et al. (2012)](https://doi.org/10.1017/S0016756811000732) · [Aurell et al. (2016)](https://doi.org/10.1016/j.cretres.2016.04.020) · [Campos-Soto et al. (2019)](https://doi.org/10.1007/s41513-019-00106-y)
+
+## 38. Separate the original Amygdalodon material from the lectotype
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Amygdalodon / description`
+
+> Amygdalodon (meaning "almond tooth") is a genus of sauropod dinosaur of uncertain placement named by Cabrera in 1947. It lived during the Pliensbachian to Toarcian stages of the Early Jurassic in what is now Argentina, in the Lonco Trapial Formation. Its only species is Amygdalodon patagonicus. It was described from a posterior dorsal vertebra. Rauhut redescribed it in 2003. Amygdalodon was a quadrupedal herbivore estimated at about 15 meters long. Aspects of its classification are disputed.
+
+Cabrera described material from multiple individuals. The posterior dorsal vertebra became the lectotype in the 2003 revision.
+
+**Confidence.** High.
+
+**Proposed wording.** Cabrera described a collection of bones in 1947. In 2003 Rauhut selected a posterior dorsal vertebra as the lectotype.
+
+[Rauhut (2003), Systematic palaeontology, fig. 1I–K](https://doi.org/10.1002/mmng.20030060110)
+
+## 39. Qualify the inferred diet of Ambopteryx
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Ambopteryx / description`
+
+> Ambopteryx (meaning "both wing") is a genus of scansoriopterygid theropod dinosaur named by Wang and colleagues in 2019. It lived during the Callovian stage of the Middle Jurassic in what is now China, in the Haifanggou Formation. Its only species is Ambopteryx longibrachium. It was described from an articulated and nearly complete skeleton with associated soft tissue preserved on a slab and counter slab. Ambopteryx was a bipedal carnivore estimated at about 0.3 meters long.
+
+The export classifies Ambopteryx as carnivorous. The Chinese Academy of Sciences reports that stomach stones and possible bone fragments led researchers to suggest omnivory. Review the diet field as well.
+
+**Confidence.** High for the discrepancy. Diet remains inferred.
+
+**Proposed wording.** Ambopteryx was bipedal. Its stomach contents are consistent with either an omnivorous or a carnivorous diet.
+
+[Chinese Academy of Sciences (2019)](https://english.cas.cn/head/201905/t20190510_209409.shtml) · [Palaeontology, review](https://doi.org/10.1111/pala.12453)
+
+## 40. Check the upper age limit for Aniksosaurus
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Aniksosaurus / description`
+
+> Aniksosaurus (meaning "spring lizard") is a genus of coelurosaurian theropod dinosaur named by Martínez and Novas in 2006. It lived during the Cenomanian to Campanian stages of the Late Cretaceous in what is now Argentina, in the Bajo Barreal Formation. Its only species is Aniksosaurus darwini. It was described from an articulated right hindlimb including femur, fibula, tibia, and foot. Aniksosaurus was a bipedal carnivore estimated at 2 to 3 meters long.
+
+Ibiricu and colleagues assign the fossil-bearing deposits to the Cenomanian–Turonian. Extending the range into the Campanian requires evidence from a younger occurrence. Check the stage array for Aniksosaurus darwini.
+
+**Confidence.** High for the cited age assignment.
+
+**Proposed wording.** The remains come from Cenomanian–Turonian deposits of the Bajo Barreal Formation in Patagonia, Argentina.
+
+[Ibiricu et al. (2013), Introduction and fig. 2](https://doi.org/10.1371/journal.pone.0064253)
+
+## 41. Identify the specimens behind the length estimates for Ankylosaurus
+
+Open Paleo `2026.12.19.2` · Minor
+
+`genera / Ankylosaurus / description`
+
+> Ankylosaurus is a genus of ankylosaurine ankylosaur dinosaur named by Brown in 1908. It lived during the Maastrichtian stage of the Late Cretaceous in what is now the United States, in the Hell Creek Formation. Its only species is Ankylosaurus magniventris. Arbour and Mallon redescribed it in 2017. Ankylosaurus was a quadrupedal herbivore estimated at 5.4 to 6.25 meters long.
+
+The endpoints match Carpenter’s upper estimates for two different specimens. Presenting them as a single interval obscures the specimen and reconstruction method.
+
+**Confidence.** High.
+
+**Proposed wording.** Carpenter (2004) estimated lengths of up to 5.4 m for AMNH 5214 and up to 6.25 m for CMN 8880. Arbour and Mallon (2017) explored alternative reconstructions.
+
+[Arbour & Mallon (2017), Body size, table 5](https://www.facetsjournal.com/doi/full/10.1139/facets-2017-0063)
+
+## 42. Distinguish the original reconstruction of the Aralosaurus nasal crest from the redescription
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Aralosaurus / diagnostic_features / f3d65b4851761f4e5a097f1ec7d5f8bc9ee3558341ad92f111eed42d790e9685`
+
+> Nasals form a low tubercular arch creating an enlarged crest in the central region of the skull roof.
+
+The export locates the crest centrally on the skull roof. The re-examination of the holotype identifies a hollow structure well in front of the orbits.
+
+**Confidence.** High.
+
+**Proposed wording.** Godefroit et al. (2004) interpreted the structure as a hollow nasal crest well in front of the orbits.
+
+[Godefroit et al. (2004), Abstract](https://biblio.naturalsciences.be/rbins-publications/bulletin-of-the-royal-belgian-institute-of-natural-sciences-earth-sciences/74-sup-2004/irscnb_p4087_022b9dx_74-2_bulletin-10.pdf#page=1)
+
+## 43. Note the alternative assignment of Anasazisaurus horneri
+
+Open Paleo `2026.12.19.2` · Suggestion
+
+`genera / Anasazisaurus / description`
+
+> Anasazisaurus (meaning "Anasazi lizard") is a genus of saurolophine ornithopod dinosaur named by Hunt and Lucas in 1993. It lived during the Campanian stage of the Late Cretaceous in what is now the United States, in the Kirtland Formation. Its only species is Anasazisaurus horneri. It was described from a partial skull. Anasazisaurus was a facultatively bipedal herbivore estimated at about 7.5 meters long.
+
+The export treats Anasazisaurus as a separate genus. Prieto-Márquez treats the generic name as a junior synonym of Kritosaurus while retaining two distinct species. This is a taxonomic alternative.
+
+**Confidence.** High for the alternative interpretation.
+
+**Proposed wording.** This dataset recognises Anasazisaurus as a separate genus. Prieto-Márquez referred its type species to Kritosaurus as K. horneri.
+
+[Prieto-Márquez, Kritosaurus, Abstract](https://doi.org/10.1080/14772019.2013.770417)
+
+## 44. Distinguish the roles of Riabinin and Stepanov in the Amur excavations
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Amurosaurus / species / Amurosaurus riabinini / etymology`
+
+> Named for the late Russian paleontologist Anatoly Riabinin, who conducted the first Russian expeditions to recover dinosaur remains in the Amur region in 1916 and 1917.
+
+Riabinin initiated the excavations and studied the fossils. N. P. Stepanov conducted the fieldwork in 1916 and 1917. The etymology conflates their roles.
+
+**Confidence.** High.
+
+**Proposed wording.** The name honours Russian palaeontologist Anatoly Riabinin, who initiated the 1916 and 1917 excavations in the Amur region carried out by N. P. Stepanov.
+
+[Обзор истории раскопок, 2021, с. 70](https://sst.nw.ru/Files/2021/2021_3.pdf#page=71) · [2016, т. 8, № 2](https://shb.nw.ru/wp-content/uploads/2018/07/%D0%A2%D0%BE%D0%BC-8-%E2%84%962.pdf#page=89)
