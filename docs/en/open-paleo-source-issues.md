@@ -1,6 +1,6 @@
 # Issues in the English Open Paleo source
 
-Local Open Paleo export **2026.12.19.2**, schema **0.4.10**. This document records 44 issues from the scientific editorial review. Some entries include draft GitHub issues for review. The quoted claims come from the local release and may differ from the current Open Paleo pages.
+Local Open Paleo export **2026.12.19.2**, schema **0.4.10**. This document records 56 issues from the scientific editorial review. Some entries include draft GitHub issues for review. The quoted claims come from the local release and may differ from the current Open Paleo pages.
 
 ## 1. Correct the linguistic origin of the suffix in Abdarainurus
 
@@ -1090,3 +1090,223 @@ Riabinin initiated the excavations and studied the fossils. N. P. Stepanov condu
 **Proposed wording.** The name honours Russian palaeontologist Anatoly Riabinin, who initiated the 1916 and 1917 excavations in the Amur region carried out by N. P. Stepanov.
 
 [Обзор истории раскопок, 2021, с. 70](https://sst.nw.ru/Files/2021/2021_3.pdf#page=71) · [2016, т. 8, № 2](https://shb.nw.ru/wp-content/uploads/2018/07/%D0%A2%D0%BE%D0%BC-8-%E2%84%962.pdf#page=89)
+
+## 45. Separate the original feather from the Archaeopteryx neotype
+
+Open Paleo `2026.12.19.2` · Critical
+
+`genera / Archaeopteryx / species / Archaeopteryx lithographica / type_specimen / material`
+
+> Feather from the Solnhofen lithographic limestone; near-complete skeleton of a feathered animal from the lithographic limestone
+
+The inventory under NHMUK PV OR 37001 conflates two specimens. The isolated feather impression was the original holotype. In 2011 the Commission set aside previous type fixations and designated the London skeleton as the neotype.
+
+**Confidence.** High.
+
+**Proposed wording.** The neotype is the London skeleton with feather impressions (BMNH 37001). The isolated feather originally used to name the species is a separate specimen.
+
+[ICZN (2011), Opinion 2283, Case 3390, ruling 1](https://www.biotaxa.org/bzn/issue/download/5192/314#page=72)
+
+## 46. Attribute competing assessments of Archaeopteryx specimen completeness
+
+Open Paleo `2026.12.19.2` · Minor
+
+`genera / Archaeopteryx / notable_specimens / ["WDC CSG 100"] / significance`
+
+> Has the best-preserved head and feet. Showed Archaeopteryx lacked a reversed toe, limiting perching, and confirmed a hyperextensible second toe, interpreted as evidence of theropod ancestry. Regarded as the most complete and best-preserved Archaeopteryx remains.
+
+`genera / Archaeopteryx / notable_specimens / ["HMN 1880/81"] / significance`
+
+> The most complete specimen and the first with a complete head. Its body plumage, including leg feathering, is the best researched of any Archaeopteryx. Basis for the name siemensii and a key reference for the genus.
+
+The Wyoming Dinosaur Center and the Museum für Naturkunde Berlin each describe their own specimen as the most complete. The export gives no common measure of completeness.
+
+**Confidence.** High.
+
+**Proposed wording.** The Wyoming Dinosaur Center highlights the preservation of the Thermopolis specimen, particularly the head and feet. The Berlin museum emphasises the completeness of its specimen and the preservation of its skull and plumage.
+
+[Wyoming Dinosaur Center](https://wyomingdinosaurcenter.org/archaeopteryx-the-thermopolis-specimen/) · [Museum für Naturkunde Berlin](https://artsandculture.google.com/story/1AVxj85ySOZ4JQ?hl=en)
+
+## 47. Distinguish two identifications of the 155 cm Argentinosaurus leg bone
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Argentinosaurus / diagnostic_features / 3b7d3beb99e8a3bf58e4b59efcf18a10aee59b1b35c878e829c8134023073522`
+
+> Slender tibia 155 cm long with proportionally short cnemial crest
+
+`genera / Argentinosaurus / species / Argentinosaurus huinculensis / type_specimen / material`
+
+> Three anterior dorsal vertebrae and three posterior dorsals (some incomplete); ventral sacrum with vertebral bodies 1-5 and most right sacral ribs; large fragmentary dorsal rib; right tibia with weathered external face
+
+The export follows the original description. Mazzetta and colleagues identified the bone as a fibula and interpreted the supposed cnemial crest as a proximal expansion. Both the inventory and the diagnosis need attribution.
+
+**Confidence.** High.
+
+**Proposed wording.** Bonaparte and Coria described the 155 cm element as a tibia. Mazzetta et al. (2004) reidentified it as a fibula and questioned the identification of a cnemial crest.
+
+[Bonaparte & Coria (1993), translation](https://www.naturalhistory.si.edu/sites/default/files/media/translated_publications/Bonaparte%26amp%3BCoria_93.pdf#page=7) · [Mazzetta et al. (2004), p. 5 of PDF](https://www.miketaylor.org.uk/tmp/papers/Mazzetta-et-al_04_SA-dino-body-size.pdf#page=5)
+
+## 48. Separate the Argyrosaurus holotype from referred bones
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Argyrosaurus / species / Argyrosaurus superbus / type_specimen / material`
+
+> Associated bones of left forelimb: humerus, radius, ulna, one carpal, and metacarpus. Also imperfect left femur and posterior caudal vertebrae.
+
+`genera / Argyrosaurus / diagnostic_features / 1dcb41397e427d70c7239ba205d8cf5f06310f6ae87094e2a75e65090f8e0792`
+
+> Distinct prominent ridge on inner border of posterior surface of proximal half of femur
+
+`genera / Argyrosaurus / diagnostic_features / 20d0079fbb92c6436b15fc78b1c01df1c48c93e6fadd2a728b64cfcf5e7be0b4`
+
+> Caudal vertebrae lacking hollowed and squared surface on inferior aspect unlike Titanosaurus
+
+`genera / Argyrosaurus / diagnostic_features / ed0f66cd71a6c3652d5c5806ce569fc7ac7ae8ec478450b4b874e49af5881a73`
+
+> Much deeper anterior cup in caudal vertebrae than Titanosaurus
+
+`genera / Argyrosaurus / diagnostic_features / 4ae54e9b98c21ad2df8da408910425d1627369b0fd9e31c0aa38d8b3bba955a8`
+
+> Posterior articular surface of caudals cone-shaped rather than nearly spherical
+
+The redescription identifies the left forelimb as the holotype MLP 77-V-29-1. The export adds a femur and caudal vertebrae and uses their features in the diagnosis without qualifying the referral.
+
+**Confidence.** High.
+
+**Proposed wording.** The holotype is an associated left forelimb. List the femur and caudal vertebrae separately as historically referred material. Distinguish their features from the diagnosis based on the holotype.
+
+[Mannion & Otero (2012), Abstract](https://doi.org/10.1080/02724634.2012.660898) · [Museo de La Plata catalogue](https://www.palaeo-electronica.org/content/2013/410-museo-de-la-plata-catalogue)
+
+## 49. Qualify the assignment of Arkharavia and distinguish referred vertebrae
+
+Open Paleo `2026.12.19.2` · Suggestion
+
+`genera / Arkharavia / description`
+
+> Arkharavia is a genus of somphospondylan sauropod dinosaur, now considered a nomen dubium, named by Alifanov and Bolotsky in 2010. It lived during the Maastrichtian stage of the Late Cretaceous in what is now Russia, in the Udurchukan Formation. Its only species is Arkharavia heterocoelica. It was described from a single anterior caudal vertebra. Arkharavia was a quadrupedal herbivore estimated at about 6.3 meters long.
+
+Godefroit and colleagues suggested a hadrosaurid affinity. Mannion and colleagues tentatively retained the holotype in Somphospondyli while assigning referred material from the same locality to Hadrosauridae.
+
+**Confidence.** High.
+
+**Proposed wording.** Mannion et al. (2013) tentatively identified the holotype as an indeterminate somphospondylan and referred other material from the locality to hadrosaurids.
+
+[Godefroit et al. (2012), p. 2 of PDF](https://www.app.pan.pl/archive/published/app57/app20110051.pdf#page=2) · [Mannion et al. (2013), Arkharavia](https://doi.org/10.1111/zoj.12029)
+
+## 50. Distinguish the original interpretation of the Arrhinoceratops nasal horn from the revised diagnosis
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Arrhinoceratops / diagnostic_features / aed41a13aefde1aa5951e18d2bca637905eba5d651e4dba934c51c995e76b9e7`
+
+> Nasal horn core absent; nasal bone forms only a sharp longitudinal ridge with fine rugosities, without horn core or epinasal
+
+The export follows the original interpretation by Parks. After examining a second specimen, Mallon and colleagues identified a nasal horncore with a triangular horizontal section as a diagnostic feature.
+
+**Confidence.** High.
+
+**Proposed wording.** Parks originally interpreted the nasal horncore as absent. Mallon et al. (2014) described a nasal horncore that is triangular in horizontal section.
+
+[Mallon et al. (2014), Abstract](https://doi.org/10.1139/cjes-2014-0028)
+
+## 51. Check the locality of the Archaeornithomimus lectotype AMNH 6565
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Archaeornithomimus / description`
+
+> Archaeornithomimus (meaning "ancient bird mimic") is a genus of ornithomimid theropod dinosaur named by Russell in 1972. It lived during the Coniacian to Maastrichtian stages of the Late Cretaceous in what is now China, in the Iren Dabasu Formation. Its only species is Archaeornithomimus asiaticus, first named Ornithomimus asiaticus. It was described from an incomplete pes consisting of distal tarsals III and IV, metatarsals II-IV, and the first phalanx of digit IV. Smith and Galton redescribed it in 1990. Archaeornithomimus was a bipedal herbivore estimated at about 3.4 meters long.
+
+`genera / Archaeornithomimus / species / Archaeornithomimus asiaticus / location / locality`
+
+> Kaisen Quarry
+
+Gilmore described two cotypes. Smith and Galton selected the foot AMNH 6565 as lectotype and placed both specimens at quarry 140. Yao and colleagues assign the hand AMNH 6569 to that quarry and the foot to locality 141 farther south. Check the AMNH field records.
+
+**Confidence.** High for the disagreement. Locality unresolved.
+
+**Proposed wording.** The lectotype AMNH 6565 is an incomplete foot. Smith and Galton (1990) reported quarry 140, whereas Yao et al. (2022) placed it at locality 141.
+
+[Smith & Galton (1990)](https://doi.org/10.1080/02724634.1990.10011811) · [Yao et al. (2022), p. 2](https://ivpp.cas.cn/sourcedb/zw/klt/kycg/gswxyj/202312/P020231010792859308445.pdf#page=2)
+
+## 52. Verify the authorship of the name Arstanosaurus
+
+Open Paleo `2026.12.19.2` · Minor
+
+`genera / Arstanosaurus / description`
+
+> Arstanosaurus (meaning "Arstan lizard") is a genus of hadrosaurid ornithopod dinosaur of uncertain placement within Hadrosauridae, now considered a nomen dubium, named by Shilin and Suslov in 1982. It lived during the Santonian to Campanian stages of the Late Cretaceous in what is now Kazakhstan, in the Bostobe Formation. Its only species is Arstanosaurus akkurganensis. It was described from a left maxilla lacking its rostral and dorsal portions, retaining some teeth, with an isolated tooth crown preserved alongside it. Norman and Kurzanov redescribed it in 1997. Arstanosaurus was a bipedal herbivore.
+
+The lead credits the genus to both authors, while the note for shilin1982a credits Suslov alone. Norman and Kurzanov cite the species authority in their title. Check the genus heading in the original paper before changing the authority.
+
+**Confidence.** Needs research.
+
+**Proposed wording.** The genus was introduced in a 1982 paper by Shilin and Suslov. Verify authorship of the genus separately from authorship of the species.
+
+Shilin & Suslov (1982), Paleontologicheskii Zhurnal 1, 131–135 · [Norman & Kurzanov (1997)](https://doi.org/10.1016/S0016-7878(97)80027-2)
+
+## 53. Correct the repository of Arkansaurus holotype UAM 74-16
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Arkansaurus / species / Arkansaurus fridayi / type_specimen / institution`
+
+> University of Alaska Museum, Earth Science Collections
+
+The export assigns UAM 74-16 to the University of Alaska. The University of Arkansas Museum catalogue entry for a cast records the donation of Joe Friday’s original fossil to that museum in 1974.
+
+**Confidence.** High.
+
+**Proposed wording.** University of Arkansas Museum, Fayetteville, Arkansas, USA.
+
+[University of Arkansas Museum, Foot, Dinosaur](https://scholarworks.uark.edu/uamuhimu/23/) · [Hunt & Quinn (2018)](https://doi.org/10.1080/02724634.2017.1421209)
+
+## 54. Restore the repository name for MPMA 12-0001-97
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Arrudatitan / species / Arrudatitan maximus / type_specimen / institution`
+
+> Museu de Paleontologia "Prof
+
+The repository name ends abruptly after “Prof”. The original description identifies the museum in Monte Alto, São Paulo.
+
+**Confidence.** High.
+
+**Proposed wording.** Museu de Paleontologia de Monte Alto, São Paulo, Brazil.
+
+[Santucci & Arruda-Campos (2011), Materials](https://www.fondazionemcr.it/UploadDocs/4037_Santucci_ArrudaCampos_2011.pdf#page=6)
+
+## 55. Check the shape of the third cervical neural spine of Asfaltovenator
+
+Open Paleo `2026.12.19.2` · Major
+
+`genera / Asfaltovenator / diagnostic_features / 6e22595cd7643e22c0073e7839dad9537bee903157e3e0a4aa1f2c29a3392e54`
+
+> Neural spines of cervical vertebrae three and four triangular and backswept
+
+The export follows the diagnosis, which describes both spines as triangular. The anatomical description in the same paper calls the third cervical spine rectangular. Check the figure or specimen before resolving the conflict.
+
+**Confidence.** Needs research.
+
+**Proposed wording.** The diagnosis describes the neural spines of cervicals 3 and 4 as triangular and inclined posteriorly. The description gives a rectangular outline for the spine of cervical 3.
+
+[Rauhut & Pol (2019), Diagnosis and Description](https://www.nature.com/articles/s41598-019-53672-7)
+
+## 56. Qualify the inferred diet of Archaeopteryx
+
+Open Paleo `2026.12.19.2` · Suggestion
+
+`genera / Archaeopteryx / description`
+
+> Archaeopteryx (meaning "ancient wing") is a genus of avialan dinosaur named by Meyer in 1861. It lived during the Tithonian stage of the Late Jurassic in what is now Germany, in the Altmühltal Formation. Its only species is Archaeopteryx lithographica. Archaeopteryx was a bipedal insectivore estimated at about 0.5 meters long. Well-known specimens include the Thermopolis specimen, the Berlin specimen and the Chicago specimen. Aspects of its classification are disputed.
+
+The export presents insectivory as settled. The 2026 review considers omnivory plausible based on oral structures preserved in the Chicago specimen FMNH PA 830. The diet remains uncertain.
+
+**Confidence.** High for the existence of an alternative hypothesis.
+
+**Proposed wording.** Archaeopteryx was bipedal. Its diet may have included insects, and an omnivorous diet has also been proposed.
+
+[The ecology of Archaeopteryx (2026), fig. 3](https://link.springer.com/article/10.1007/s44396-026-00026-z)
