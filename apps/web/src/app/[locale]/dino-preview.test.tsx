@@ -1,6 +1,8 @@
 import { expect, spyOn, test } from 'bun:test';
+
 import en from '@/i18n/messages/en.json';
 import ru from '@/i18n/messages/ru.json';
+
 import { disposers, setupDom } from './test-utils';
 
 for (const locale of ['en', 'ru'] as const) {

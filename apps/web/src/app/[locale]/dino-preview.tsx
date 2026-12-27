@@ -1,12 +1,14 @@
 'use client';
 
+import { useQuery } from '@tanstack/react-query';
 import { CircleAlert } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+
+import type { PaleoLanguage } from '@dinowiki/contracts';
+
 import { Button } from '@/components/ui/button';
 import { PaleoConfigurationError, PaleoHttpError } from '@/lib/paleo-api';
 import { paleoQueries } from '@/lib/paleo-queries';
-import type { PaleoLanguage } from '@dinowiki/contracts';
-import { useQuery } from '@tanstack/react-query';
-import { useTranslations } from 'next-intl';
 
 export function DinoPreview({ genus, locale }: { genus: string; locale: PaleoLanguage }) {
   const t = useTranslations('Preview');

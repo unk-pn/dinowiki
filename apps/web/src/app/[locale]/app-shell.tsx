@@ -1,8 +1,10 @@
+import { getTranslations } from 'next-intl/server';
+import type { ReactNode } from 'react';
+
 import { Shell } from '@/components/app-shell/shell';
 import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { getTranslations } from 'next-intl/server';
-import type { ReactNode } from 'react';
+
 import { ThemeToggle } from './theme-toggle';
 
 export async function AppShell({

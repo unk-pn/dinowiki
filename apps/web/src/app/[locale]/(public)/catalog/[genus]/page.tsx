@@ -1,11 +1,13 @@
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
+
 import { routing } from '@/i18n/routing';
 import { PaleoHttpError } from '@/lib/paleo-api';
 import { paleoQueries } from '@/lib/paleo-queries';
 import { getQueryClient } from '@/lib/query-client';
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { hasLocale } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+
 import { GenusRecord } from './record';
 
 // Resolve notFound before the response starts streaming.

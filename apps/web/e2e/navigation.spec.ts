@@ -1,8 +1,9 @@
-import type { Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { test, expect, ready } from './browser';
+import type { Page } from '@playwright/test';
+
 import en from '../src/i18n/messages/en.json';
 import ru from '../src/i18n/messages/ru.json';
+import { expect, ready, test } from './browser';
 
 async function pauseSearchClock(page: Page) {
   const start = new Date('2026-01-01T00:00:00Z');

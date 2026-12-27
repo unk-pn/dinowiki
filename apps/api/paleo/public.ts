@@ -1,3 +1,5 @@
+import type { Genus, Location } from '@open-paleo/types';
+
 import type {
   FindLocation,
   GenusDetail,
@@ -6,7 +8,7 @@ import type {
   TaxonomyNode,
   VocabularyResponse,
 } from '@dinowiki/contracts';
-import type { Genus, Location } from '@open-paleo/types';
+
 import type { DeepReadonly } from './snapshot';
 
 type LocalizedGenus = DeepReadonly<Genus & { displayName: string }>;

@@ -1,8 +1,9 @@
 'use client';
 
-import type { GenusImagery } from '@/lib/genus-imagery';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
+
+import type { GenusImagery } from '@/lib/genus-imagery';
 
 export function GenusImage({
   work,

@@ -1,13 +1,16 @@
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { notFound } from 'next/navigation';
+import { connection } from 'next/server';
+import { hasLocale } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
+
+import type { PaleoLanguage } from '@dinowiki/contracts';
+
 import { routing } from '@/i18n/routing';
 import { paleoQueries } from '@/lib/paleo-queries';
 import { getQueryClient } from '@/lib/query-client';
-import type { PaleoLanguage } from '@dinowiki/contracts';
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import { hasLocale } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
-import { notFound } from 'next/navigation';
-import { connection } from 'next/server';
-import { Suspense } from 'react';
+
 import { DinoPreview } from '../dino-preview';
 
 const genus = 'Therizinosaurus';

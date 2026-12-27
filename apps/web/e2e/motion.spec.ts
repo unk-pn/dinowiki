@@ -1,4 +1,4 @@
-import { test, expect, ready } from './browser';
+import { expect, ready, test } from './browser';
 test.use({ hasTouch: true });
 for (const mode of ['normal', 'reduce', 'disabled']) {
   test('retains focus, theme and controls with motion ' + mode, async ({ page }) => {

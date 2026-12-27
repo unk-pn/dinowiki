@@ -1,6 +1,7 @@
+import { test } from 'bun:test';
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
-import { test } from 'bun:test';
+
 import { genusImagery, getGenusImagery } from './genus-imagery';
 
 const sha256Pattern = /^[a-f0-9]{64}$/;

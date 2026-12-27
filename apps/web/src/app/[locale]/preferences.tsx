@@ -1,6 +1,8 @@
+import { getTranslations } from 'next-intl/server';
+
 import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { getTranslations } from 'next-intl/server';
+
 import { ThemeToggle } from './theme-toggle';
 const languageNames = { en: 'English', ru: 'Русский' };
 export async function Preferences({ locale, href }: { locale: string; href: string }) {

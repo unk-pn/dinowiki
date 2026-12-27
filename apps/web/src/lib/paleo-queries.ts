@@ -1,5 +1,7 @@
-import type { ListGeneraQuery, PaleoLanguage } from '@dinowiki/contracts';
 import { queryOptions } from '@tanstack/react-query';
+
+import type { ListGeneraQuery, PaleoLanguage } from '@dinowiki/contracts';
+
 import { paleoApi } from './paleo-api';
 
 type CatalogParams = Omit<ListGeneraQuery, 'lang'>;

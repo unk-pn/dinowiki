@@ -8,6 +8,7 @@ import type {
   TreeNode,
   TypeSpecimen,
 } from '@open-paleo/types';
+
 import type { DeepReadonly } from './snapshot';
 import { sourceHash, specimenSourceHash } from './source-hash';
 

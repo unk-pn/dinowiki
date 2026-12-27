@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+
 import { parseCatalogParams } from './params';
 
 test('normalizes a single query and accepts only positive decimal pages', () => {

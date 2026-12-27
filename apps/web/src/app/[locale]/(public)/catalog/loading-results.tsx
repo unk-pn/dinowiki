@@ -1,7 +1,8 @@
-import { SearchField } from './search-field';
 import { Label } from '@/components/ui/label';
-import { pageSize } from './params';
 import { Skeleton } from '@/components/ui/skeleton';
+
+import { pageSize } from './params';
+import { SearchField } from './search-field';
 
 export function LoadingResults({ label }: { label: string }) {
   return (

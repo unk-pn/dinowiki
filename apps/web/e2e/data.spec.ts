@@ -1,4 +1,4 @@
-import { test, expect, ready } from './browser';
+import { expect, ready, test } from './browser';
 for (const path of ['/en/catalog', '/en/catalog/Aardonyx']) {
   test(
     'renders ' + path + ' with system theme before interaction and reuses fresh data',

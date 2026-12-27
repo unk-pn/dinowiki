@@ -1,16 +1,17 @@
 import type { OpenPaleoDataset } from '@open-paleo/types';
+
 import {
-  catalogKey,
-  createCatalog,
-  localeSections,
   type Catalog,
+  catalogKey,
   type CatalogPath,
+  createCatalog,
   type EntityBySection,
   type EntitySection,
   type LocaleSection,
+  localeSections,
   type TargetPath,
 } from './catalog';
-import { freezeSnapshot, type DeepReadonly } from './snapshot';
+import { type DeepReadonly, freezeSnapshot } from './snapshot';
 import { isSourceHash } from './source-hash';
 
 export const translationStatuses = ['machine-translated', 'reviewed', 'rejected'] as const;

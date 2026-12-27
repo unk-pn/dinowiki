@@ -1,17 +1,20 @@
-import Ajv from 'ajv';
-import type {
-  GenusDetail,
-  ListGeneraResponse,
-  PaleoMetadataResponse,
-  VocabularyResponse,
-} from '@dinowiki/contracts';
 import { afterAll, beforeAll, expect, spyOn, test } from 'bun:test';
 import { once } from 'node:events';
 import { cp, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+import Ajv from 'ajv';
 import express from 'express';
+
+import type {
+  GenusDetail,
+  ListGeneraResponse,
+  PaleoMetadataResponse,
+  VocabularyResponse,
+} from '@dinowiki/contracts';
+
 import { catalogKey } from './catalog';
 import { isDatasetDateTime } from './date-time';
 import { loadPaleo } from './load';

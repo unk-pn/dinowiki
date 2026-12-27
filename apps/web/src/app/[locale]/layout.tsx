@@ -1,3 +1,4 @@
+// eslint-disable-next-line simple-import-sort/imports -- Preserve globals.css initialization order. Review with scripts/check-imports.mjs when imports change.
 import { routing } from '@/i18n/routing';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';

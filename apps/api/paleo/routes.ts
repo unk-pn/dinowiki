@@ -1,3 +1,5 @@
+import { type ErrorRequestHandler, type Response, Router } from 'express';
+
 import type {
   GenusDetail,
   GenusPathParams,
@@ -10,7 +12,7 @@ import type {
   TaxonomyNode,
   VocabularyResponse,
 } from '@dinowiki/contracts';
-import { Router, type ErrorRequestHandler, type Response } from 'express';
+
 import { entitySections } from './catalog';
 import type { loadPaleo } from './load';
 import { isRecord } from './localization';

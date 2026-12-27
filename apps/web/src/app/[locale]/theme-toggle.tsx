@@ -1,11 +1,12 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Sun, Moon } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useTheme } from 'next-themes';
-import { flushSync } from 'react-dom';
 import { useRef, useSyncExternalStore } from 'react';
+import { flushSync } from 'react-dom';
+
+import { Button } from '@/components/ui/button';
 
 const subscribe = () => () => {};
 const getSnapshot = () => true;

@@ -1,8 +1,9 @@
-import express from 'express';
 import cors from 'cors';
-import { apiHost, apiPort, allowedWebOrigin } from './config';
-import { createPaleoRouter } from './paleo/routes';
+import express from 'express';
+
+import { allowedWebOrigin, apiHost, apiPort } from './config';
 import { loadPaleo } from './paleo/load';
+import { createPaleoRouter } from './paleo/routes';
 
 const app = express();
 

@@ -1,12 +1,15 @@
+import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
+import { notFound } from 'next/navigation';
+import { hasLocale } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
+import { Suspense } from 'react';
+
+import type { PaleoLanguage } from '@dinowiki/contracts';
+
 import { routing } from '@/i18n/routing';
 import { paleoQueries } from '@/lib/paleo-queries';
 import { getQueryClient } from '@/lib/query-client';
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query';
-import type { PaleoLanguage } from '@dinowiki/contracts';
-import { hasLocale } from 'next-intl';
-import { getTranslations } from 'next-intl/server';
-import { notFound } from 'next/navigation';
-import { Suspense } from 'react';
+
 import { Catalog } from './catalog';
 import { CatalogLoading } from './loading-results';
 import { pageSize, parseCatalogParams } from './params';

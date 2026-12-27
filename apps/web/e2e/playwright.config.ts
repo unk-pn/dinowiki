@@ -1,4 +1,5 @@
 import { defineConfig } from '@playwright/test';
+
 import { api, web } from './origins';
 
 export default defineConfig({

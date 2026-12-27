@@ -1,4 +1,5 @@
-import { test as base, expect, type Page } from '@playwright/test';
+import { expect, type Page, test as base } from '@playwright/test';
+
 import { api, web } from './origins';
 export { expect };
 export const test = base.extend({

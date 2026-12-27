@@ -1,10 +1,11 @@
-import { test, expect } from './browser';
-import type { Page } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import type { Page } from '@playwright/test';
+
 import en from '../src/i18n/messages/en.json';
 import ru from '../src/i18n/messages/ru.json';
+import { expect, test } from './browser';
 
 const pagination = { en: en.Catalog.pagination, ru: ru.Catalog.pagination };
 

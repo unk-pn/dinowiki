@@ -1,7 +1,9 @@
-import { PaleoHttpError, paleoApi } from '@/lib/paleo-api';
+import { type NextRequest, NextResponse } from 'next/server';
 import { hasLocale } from 'next-intl';
 import createMiddleware from 'next-intl/middleware';
-import { type NextRequest, NextResponse } from 'next/server';
+
+import { paleoApi, PaleoHttpError } from '@/lib/paleo-api';
+
 import { routing } from './i18n/routing';
 
 const localize = createMiddleware(routing);

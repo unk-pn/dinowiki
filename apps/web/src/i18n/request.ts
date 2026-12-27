@@ -1,9 +1,10 @@
-import { hasLocale } from 'next-intl';
-import { getRequestConfig } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locale as rootLocale } from 'next/root-params';
-import type EnglishMessages from './messages/en.json';
+import { hasLocale } from 'next-intl';
+import { getRequestConfig } from 'next-intl/server';
+
 import type EnglishDesignMessages from './messages/design-en.json';
+import type EnglishMessages from './messages/en.json';
 import { routing } from './routing';
 
 type Locale = (typeof routing.locales)[number];

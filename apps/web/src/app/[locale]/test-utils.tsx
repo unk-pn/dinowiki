@@ -1,4 +1,5 @@
 import { afterEach } from 'bun:test';
+
 import { JSDOM } from 'jsdom';
 export const disposers: Array<() => void | Promise<void>> = [];
 afterEach(async () => {

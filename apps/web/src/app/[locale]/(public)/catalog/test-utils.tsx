@@ -1,8 +1,12 @@
-import { install } from '@sinonjs/fake-timers';
 import { spyOn } from 'bun:test';
-import { disposers, setupDom } from '../../test-utils';
+
+import { install } from '@sinonjs/fake-timers';
+
 import type { ListGeneraResponse } from '@dinowiki/contracts';
+
 import messages from '@/i18n/messages/en.json';
+
+import { disposers, setupDom } from '../../test-utils';
 
 function list(genus: string) {
   return {

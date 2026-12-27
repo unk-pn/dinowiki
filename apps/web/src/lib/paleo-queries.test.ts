@@ -1,10 +1,12 @@
+import { expect, spyOn, test } from 'bun:test';
+
 import type {
   GenusDetail,
   ListGeneraResponse,
   PaleoMetadataResponse,
   VocabularyResponse,
 } from '@dinowiki/contracts';
-import { test, expect, spyOn } from 'bun:test';
+
 import { PaleoHttpError } from './paleo-api';
 import { paleoQueries } from './paleo-queries';
 import { getQueryClient } from './query-client';

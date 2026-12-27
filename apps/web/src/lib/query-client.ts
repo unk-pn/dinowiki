@@ -1,4 +1,5 @@
 import { environmentManager, QueryClient } from '@tanstack/react-query';
+
 import { PaleoHttpError } from './paleo-api';
 
 function createQueryClient() {

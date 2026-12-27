@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test';
+
 import messages from '@/i18n/messages/en.json';
+
 import { renderCatalog } from './test-utils';
 
 test('debounces successive edits and resets pagination', async () => {

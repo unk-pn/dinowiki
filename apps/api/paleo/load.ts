@@ -2,10 +2,11 @@ import type { OpenPaleoDataset } from '@open-paleo/types';
 import typesPackage from '@open-paleo/types/package.json';
 import openPaleoSchema from '@open-paleo/types/schema.json';
 import Ajv2020 from 'ajv/dist/2020';
+
+import { type LocaleSection, localeSections } from './catalog';
 import { isDatasetDateTime } from './date-time';
-import { localeSections, type LocaleSection } from './catalog';
 import { createLocalization, isRecord, type LocaleDocuments } from './localization';
-import { freezeSnapshot, type DeepReadonly } from './snapshot';
+import { type DeepReadonly, freezeSnapshot } from './snapshot';
 
 const datasetVersionPattern = '^\\d{4}\\.\\d{2}\\.\\d{2}(\\.\\d+)?$';
 const schemaVersionPattern = '^\\d+\\.\\d+\\.\\d+$';

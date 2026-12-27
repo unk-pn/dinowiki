@@ -1,15 +1,18 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Link } from '@/i18n/navigation';
-import { PaleoHttpError } from '@/lib/paleo-api';
-import { paleoQueries } from '@/lib/paleo-queries';
-import type { GenusReference, PaleoLanguage } from '@dinowiki/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
+
+import type { GenusReference, PaleoLanguage } from '@dinowiki/contracts';
+
+import { Button } from '@/components/ui/button';
+import { Link } from '@/i18n/navigation';
+import { getGenusImagery } from '@/lib/genus-imagery';
+import { PaleoHttpError } from '@/lib/paleo-api';
+import { paleoQueries } from '@/lib/paleo-queries';
+
 import { LoadingResults } from '../loading-results';
 import { TaxonName } from '../taxon-name';
-import { getGenusImagery } from '@/lib/genus-imagery';
 import { GenusFigure } from './genus-figure';
 
 function httpLink(value: string | null): string | undefined {

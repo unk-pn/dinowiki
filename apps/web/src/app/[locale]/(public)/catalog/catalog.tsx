@@ -1,19 +1,22 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { Link, navigationStart, announceNavigation } from '@/i18n/navigation';
-import { getGenusImagery } from '@/lib/genus-imagery';
-import { paleoQueries } from '@/lib/paleo-queries';
-import type { ListGeneraResponse, PaleoLanguage } from '@dinowiki/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
+import { type MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from 'react';
+
+import type { ListGeneraResponse, PaleoLanguage } from '@dinowiki/contracts';
+
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { announceNavigation, Link, navigationStart } from '@/i18n/navigation';
+import { getGenusImagery } from '@/lib/genus-imagery';
+import { paleoQueries } from '@/lib/paleo-queries';
+
 import { GenusImage } from './genus-image';
 import { CatalogSkeleton } from './loading-results';
-import { catalogHref, pageSize, parseCatalogParams, type CatalogParams } from './params';
+import { catalogHref, type CatalogParams, pageSize, parseCatalogParams } from './params';
 import { SearchField } from './search-field';
 import { TaxonName } from './taxon-name';
 

@@ -1,10 +1,12 @@
-import { Separator } from '@/components/ui/separator';
-import { LoadingDemo } from './loading-demo';
-import { CircleCheck, TriangleAlert, CircleX, Info, Feather } from 'lucide-react';
-import { Controls } from './controls';
+import { CircleCheck, CircleX, Feather, Info, TriangleAlert } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+
+import { Separator } from '@/components/ui/separator';
+
 import { AppShell } from '../../app-shell';
+import { Controls } from './controls';
+import { LoadingDemo } from './loading-demo';
 
 export default async function DesignSystem({ params }: PageProps<'/[locale]/dev/design-system'>) {
   if (process.env.NODE_ENV !== 'development') notFound();

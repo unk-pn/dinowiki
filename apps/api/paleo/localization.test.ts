@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test';
+
 import type { OpenPaleoDataset } from '@open-paleo/types';
+
 import { catalogKey } from './catalog';
 import { loadPaleo, readDataset } from './load';
 import { createLocalization, type Translation } from './localization';

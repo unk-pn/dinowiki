@@ -1,7 +1,8 @@
 // Local production-browser fixture. Only the server prefetch for this query fails.
 import cors from 'cors';
 import express from 'express';
-import { apiHost, apiPort, allowedWebOrigin } from './config';
+
+import { allowedWebOrigin, apiHost, apiPort } from './config';
 import { loadPaleo } from './paleo/load';
 import { createPaleoRouter } from './paleo/routes';
 

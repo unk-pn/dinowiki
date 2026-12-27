@@ -14,7 +14,7 @@ const workspacePattern = '^@dinowiki/';
 const aliasPattern = '^@/';
 const relativePattern = '^\\.';
 
-export const importSorting = {
+const importSorting = {
   plugins: { 'simple-import-sort': simpleImportSort },
   rules: {
     'simple-import-sort/imports': [
@@ -107,6 +107,10 @@ export default defineConfig([
       'react-hooks/exhaustive-deps': 'error',
       '@typescript-eslint/consistent-type-imports': 'warn',
     },
+  },
+  {
+    files: ['{apps,packages}/**/*.{ts,tsx,mts,cts}', 'apps/web/e2e/local-fetch.mjs'],
+    extends: [importSorting],
   },
   prettier,
 ]);
