@@ -63,3 +63,4 @@ These items remain open until the indicated regression checks pass. Finding IDs 
 - [x] X1 — verified both name fragments and the selected axe rules in the header and drawer in EN/RU. Removed the exception.
 - [x] X2 — localized titles distinguish public routes and preserve the canonical genus across locale and history changes.
 - [ ] B — verify native Safari, physical touch, browser zoom at 200%, screen reader announcements and voice control by visible language name. See the correct-web-interactions verification report for the emulated coverage.
+- [ ] [T](../../openspec/changes/archive/2026-12-27-align-workspace-types/verification.md) — Early catalog input may be lost before hydration. The E2E readiness check only stabilizes the test. Application behavior is unchanged. Review this separately with delayed JavaScript in EN and RU. Type before hydration and verify the draft, URL and results after hydration.

@@ -36,7 +36,7 @@ async function Record({
 
 export async function generateMetadata({
   params,
-}: PageProps<'/[locale]/catalog/[genus]'>) {
+}: PageProps<'/[locale]/catalog/[genus]'>): Promise<{ title: string }> {
   const { locale, genus } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'Shell' });

@@ -14,5 +14,6 @@ export default class RequiredSuite implements Reporter {
       console.error('No browser scenarios executed');
       return { status: 'failed' as const };
     }
+    return undefined;
   }
 }

@@ -53,6 +53,7 @@ function readPaleoError(
   ) {
     return { code, message };
   }
+  return undefined;
 }
 
 async function getJson<T>(
@@ -74,7 +75,7 @@ async function getJson<T>(
     url.searchParams.set('pageSize', String(pageSize));
 
   const response = await fetch(url, {
-    signal,
+    ...(signal !== undefined && { signal }),
     cache: 'no-store',
     headers: { Accept: 'application/json' },
   });

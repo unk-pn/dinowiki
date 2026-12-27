@@ -32,7 +32,7 @@ export function GenusImage({
         // These local variants are generated ahead of time, including those with transparency.
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={variants[0].src}
+          src={work.variants[0].src}
           srcSet={variants
             .map(({ src, width }) => `${src} ${width}w`)
             .join(', ')}

@@ -129,7 +129,7 @@ for (const locale of ['en', 'ru'] as const) {
 for (const [locale, expected] of [
   ['fr-FR', 'en'],
   ['ru-RU', 'ru'],
-]) {
+] as const) {
   test.describe(locale, () => {
     test.use({ locale });
     test('selects browser locale or fallback', async ({ page }) => {

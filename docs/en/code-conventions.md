@@ -67,7 +67,7 @@ import { useState, type ReactNode } from 'react';
 <a id="s07"></a>
 ## 07. TypeScript
 
-**07.01 MUST** Each workspace owns a tsconfig and typecheck. Migration target in tsconfig.base.json: strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes, noImplicitOverride, noFallthroughCasesInSwitch, verbatimModuleSyntax, forceConsistentCasingInFileNames and skipLibCheck enabled. ESLint owns unused bindings, prefix intentional unused parameters with _. Verify allowJs false, noImplicitReturns and noUncheckedSideEffectImports with Bun, CSS, Next.js and generated types first. Defer noPropertyAccessFromIndexSignature, project references and config packages.
+**07.01 MUST** Each workspace owns a tsconfig and typecheck. Inherit strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes, noImplicitReturns, noImplicitOverride, noFallthroughCasesInSwitch, verbatimModuleSyntax, forceConsistentCasingInFileNames, skipLibCheck and noUncheckedSideEffectImports enabled and allowJs disabled from tsconfig.base.json. Keep environment types and file selection local. ESLint owns unused bindings, prefix intentional unused parameters with _. Defer noPropertyAccessFromIndexSignature, new project references and config packages.
 
 **07.02 MUST** Use interface for objects including props, DTOs, options and state. Extend only when semantically appropriate. Use type for unions, intersections, literals, tuples, functions, mapped, conditional and derived types. No artificial intersections or empty interfaces. Declaration merging and augmentation only for justified integrations. Inline simple local shapes, name public, reused and complex ones. Model independent union branches as interfaces where useful.
 

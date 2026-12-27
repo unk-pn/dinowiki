@@ -12,10 +12,11 @@ import { TaxonName } from '../taxon-name';
 import { getGenusImagery } from '@/lib/genus-imagery';
 import { GenusFigure } from './genus-figure';
 
-function httpLink(value: string | null) {
+function httpLink(value: string | null): string | undefined {
   if (!value || !URL.canParse(value)) return;
   const url = new URL(value);
   if (url.protocol === 'https:' || url.protocol === 'http:') return url.href;
+  return undefined;
 }
 
 function Reference({ source }: { source: GenusReference }) {

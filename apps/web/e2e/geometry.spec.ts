@@ -58,9 +58,12 @@ for (const outcome of ['loaded', 'failed']) {
         });
       const after = await measure(page, 'en');
       for (const [index, box] of before.entries()) {
+        const measured = after[index];
+        if (!measured || measured.name !== box.name)
+          throw new Error('Missing matching measurement for ' + box.name);
         for (const property of ['x', 'y', 'width', 'height'] as const)
           expect(
-            Math.abs(after[index][property] - box[property]),
+            Math.abs(measured[property] - box[property]),
             box.name + ' ' + property
           ).toBeLessThanOrEqual(1);
       }

@@ -37,11 +37,11 @@ function clearReveal(root: HTMLElement) {
   }
 }
 
-type Reveal = {
+interface Reveal {
   transition: ViewTransition;
   target: string;
   animation?: Animation;
-};
+}
 
 export function ThemeToggle() {
   const t = useTranslations('Theme');

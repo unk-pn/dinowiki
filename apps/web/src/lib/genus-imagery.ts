@@ -16,7 +16,7 @@ const rights = {
   },
 };
 
-type GenusImageryEntry = {
+interface GenusImageryEntry {
   species: string;
   author: string;
   rights: keyof typeof rights;
@@ -24,9 +24,9 @@ type GenusImageryEntry = {
   originalSha256: string;
   width: number;
   height: number;
-  variantWidths: number[];
+  variantWidths: [number, number, ...number[]];
   note?: Record<PaleoLanguage, string>;
-};
+}
 
 export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
   Aardonyx: {
@@ -160,7 +160,16 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
 export function getGenusImagery(genus: string) {
   if (!Object.hasOwn(genusImagery, genus)) return;
   const entry = genusImagery[genus];
+  if (entry === undefined) return;
   const id = genus.toLowerCase() + '-' + entry.originalSha256.slice(0, 12);
+  const [first, ...rest] = entry.variantWidths;
+  function variant(width: number) {
+    return { width, src: `/genera/${id}-${width}.webp` };
+  }
+  const variants = [variant(first), ...rest.map(variant)] satisfies [
+    unknown,
+    ...unknown[],
+  ];
   return {
     ...entry,
     id,
@@ -168,10 +177,7 @@ export function getGenusImagery(genus: string) {
       'https://commons.wikimedia.org/wiki/File:' +
       encodeURIComponent(entry.sourceFile),
     rights: rights[entry.rights],
-    variants: entry.variantWidths.map((width) => ({
-      width,
-      src: `/genera/${id}-${width}.webp`,
-    })),
+    variants,
   };
 }
 

@@ -34,7 +34,7 @@ export async function AppShell({
     },
     ...(process.env.NODE_ENV === 'development'
       ? future.map(({ icon, anchor }) => ({
-          href: preview ? anchor : undefined,
+          ...(preview && { href: anchor }),
           label: preview ? t(`preview.${icon}`) : t(icon),
           icon,
         }))

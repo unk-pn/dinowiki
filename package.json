@@ -30,7 +30,6 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "10",
-    "@open-paleo/types": "0.4.10",
     "dependency-cruiser": "^18.9.1",
     "eslint": "10",
     "eslint-config-next": "16.5.3",

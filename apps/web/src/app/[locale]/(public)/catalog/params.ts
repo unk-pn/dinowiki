@@ -1,11 +1,18 @@
+const decimalDigits = /^\d+$/;
+
 export const pageSize = 24;
-export type CatalogParams = { q: string; page: number };
+export interface CatalogParams {
+  q: string;
+  page: number;
+}
 
 export function parseCatalogParams(q: string[], page: string[]): CatalogParams {
+  const query = q.length === 1 ? q[0] : undefined;
+  const value = page.length === 1 ? page[0] : undefined;
   const number =
-    page.length === 1 && /^\d+$/.test(page[0]) ? Number(page[0]) : 1;
+    value !== undefined && decimalDigits.test(value) ? Number(value) : 1;
   return {
-    q: q.length === 1 ? q[0].trim().normalize('NFC') : '',
+    q: query?.trim().normalize('NFC') ?? '',
     page: Number.isSafeInteger(number) && number > 0 ? number : 1,
   };
 }

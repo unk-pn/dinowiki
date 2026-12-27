@@ -67,7 +67,7 @@ import { useState, type ReactNode } from 'react';
 <a id="s07"></a>
 ## 07. TypeScript
 
-**07.01 MUST** У каждого workspace свой tsconfig и typecheck. Цель tsconfig.base.json — включить strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes, noImplicitOverride, noFallthroughCasesInSwitch, verbatimModuleSyntax, forceConsistentCasingInFileNames и skipLibCheck. Неиспользуемые имена проверяет ESLint, намеренно неиспользуемые параметры начинайте с _. Сначала проверьте allowJs false, noImplicitReturns и noUncheckedSideEffectImports с Bun, CSS, Next.js и генерацией типов. Отложены noPropertyAccessFromIndexSignature, project references и пакет конфигураций.
+**07.01 MUST** У каждого workspace свой tsconfig и typecheck. Наследуйте из tsconfig.base.json включённые strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes, noImplicitReturns, noImplicitOverride, noFallthroughCasesInSwitch, verbatimModuleSyntax, forceConsistentCasingInFileNames, skipLibCheck и noUncheckedSideEffectImports и отключённый allowJs. Типы окружения и выбор файлов задавайте локально. Неиспользуемые имена проверяет ESLint, намеренно неиспользуемые параметры начинайте с _. Отложены noPropertyAccessFromIndexSignature, новые project references и пакет конфигураций.
 
 **07.02 MUST** Используйте interface для объектов, включая props, DTO, параметры и состояние. extends по смыслу. type для объединений, пересечений, литералов, кортежей, функций, mapped, conditional и производных типов. Не создавайте искусственные пересечения и пустые интерфейсы. Merging и augmentation только для обоснованных интеграций. Простые локальные формы допустимы inline. Публичные, повторяемые и сложные модели именуйте. Самостоятельные варианты объединений при необходимости описывайте интерфейсами.
 

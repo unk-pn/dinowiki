@@ -4,7 +4,9 @@ for (const path of ['/en/catalog', '/en/catalog/Aardonyx']) {
     'renders ' +
       path +
       ' with system theme before interaction and reuses fresh data',
-    async ({ page }) => {
+    async ({ page, browserName }) => {
+      // WebKit can defer the streamed HTML reveal frame until blocked scripts load.
+      if (browserName === 'webkit') await page.clock.install();
       await page.emulateMedia({ colorScheme: 'dark' });
       const requests: string[] = [];
       page.on('request', (req) => {

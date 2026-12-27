@@ -2,6 +2,7 @@ import type { OpenPaleoDataset } from '@open-paleo/types';
 import typesPackage from '@open-paleo/types/package.json';
 import openPaleoSchema from '@open-paleo/types/schema.json';
 import Ajv2020 from 'ajv/dist/2020';
+import { isDatasetDateTime } from './date-time';
 import { localeSections, type LocaleSection } from './catalog';
 import {
   createLocalization,
@@ -10,6 +11,8 @@ import {
 } from './localization';
 import { freezeSnapshot, type DeepReadonly } from './snapshot';
 
+const datasetVersionPattern = '^\\d{4}\\.\\d{2}\\.\\d{2}(\\.\\d+)?$';
+const schemaVersionPattern = '^\\d+\\.\\d+\\.\\d+$';
 const ajv = new Ajv2020({
   allErrors: true,
   strict: false,
@@ -17,10 +20,7 @@ const ajv = new Ajv2020({
 });
 ajv.addFormat('date-time', {
   type: 'string',
-  validate: (value: string) =>
-    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/i.test(
-      value
-    ) && Number.isFinite(Date.parse(value)),
+  validate: isDatasetDateTime,
 });
 const validateDataset = ajv.compile<OpenPaleoDataset>(openPaleoSchema);
 
@@ -47,9 +47,9 @@ const validateMetadata = ajv.compile<{
       properties: {
         version: {
           type: 'string',
-          pattern: '^\\d{4}\\.\\d{2}\\.\\d{2}(\\.\\d+)?$',
+          pattern: datasetVersionPattern,
         },
-        schemaVersion: { type: 'string', pattern: '^\\d+\\.\\d+\\.\\d+$' },
+        schemaVersion: { type: 'string', pattern: schemaVersionPattern },
         attribution: { type: 'string', minLength: 1 },
         license: { type: 'string', minLength: 1 },
       },

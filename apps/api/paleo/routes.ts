@@ -58,9 +58,11 @@ function readLanguage(
   return language;
 }
 
+const decimalDigits = /^\d+$/;
+
 function positiveInteger(value: unknown, fallback: number): number | undefined {
   if (value === undefined) return fallback;
-  if (typeof value !== 'string' || !/^\d+$/.test(value)) return undefined;
+  if (typeof value !== 'string' || !decimalDigits.test(value)) return undefined;
   const integer = Number(value);
   return Number.isSafeInteger(integer) && integer > 0 ? integer : undefined;
 }
@@ -135,11 +137,13 @@ export function createPaleoRouter(paleo: Paleo) {
           attribution,
         },
         license,
-        paleogeography: paleogeography && {
-          model: paleogeography.model,
-          citation: paleogeography.citation,
-          license: paleogeography.license,
-        },
+        ...(paleogeography && {
+          paleogeography: {
+            model: paleogeography.model,
+            citation: paleogeography.citation,
+            license: paleogeography.license,
+          },
+        }),
         supportedLanguages: [...supportedLanguages],
         defaultLanguage,
       });

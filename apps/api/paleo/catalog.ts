@@ -21,17 +21,17 @@ export type LocaleSection = (typeof localeSections)[number];
 export type CatalogPath = readonly [LocaleSection, string, ...string[]];
 export type TargetPath = readonly (string | number)[];
 
-type Field = {
+interface Field {
   path: CatalogPath;
   source: string;
   hash: string;
   targets: TargetPath[];
-};
+}
 
-export type Catalog = {
+export interface Catalog {
   fields: Map<string, Field>;
   diagnosticLists: Set<string>;
-};
+}
 
 export function catalogKey(path: readonly string[]): string {
   return JSON.stringify(path);
@@ -278,7 +278,10 @@ export function createCatalog(
   }
 
   for (const section of entitySections) {
-    for (const [id, entity] of Object.entries(dataset[section] ?? {})) {
+    const entities: Readonly<
+      Record<string, DeepReadonly<EntityBySection[EntitySection]>>
+    > = dataset[section] ?? {};
+    for (const [id, entity] of Object.entries(entities)) {
       const path: CatalogPath = [section, id];
       add([...path, 'displayName'], ['displayName'], id);
       add([...path, 'description'], ['description'], entity.description);

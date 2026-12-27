@@ -24,7 +24,9 @@ async function Preview({ locale }: { locale: PaleoLanguage }) {
   );
 }
 
-export async function generateMetadata({ params }: PageProps<'/[locale]'>) {
+export async function generateMetadata({
+  params,
+}: PageProps<'/[locale]'>): Promise<{ title: string }> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'Shell' });

@@ -11,6 +11,8 @@ export function specimenSourceHash(
   return sourceHash(JSON.stringify([text, [...new Set(ids)].sort()]));
 }
 
+const sha256Pattern = /^[a-f0-9]{64}$/;
+
 export function isSourceHash(value: unknown): value is string {
-  return typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+  return typeof value === 'string' && sha256Pattern.test(value);
 }

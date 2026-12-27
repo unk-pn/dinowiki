@@ -3,6 +3,14 @@ import { readFile, stat } from 'node:fs/promises';
 import { test } from 'bun:test';
 import { genusImagery, getGenusImagery } from './genus-imagery';
 
+const sha256Pattern = /^[a-f0-9]{64}$/;
+
+test('rejects missing and inherited illustration keys', () => {
+  for (const key of ['UnknownGenus', 'constructor', 'toString', '__proto__']) {
+    assert.equal(getGenusImagery(key), undefined);
+  }
+});
+
 test('the published illustration registry matches canonical genera and local variants', async () => {
   const snapshot: unknown = JSON.parse(
     await readFile(
@@ -44,7 +52,7 @@ test('the published illustration registry matches canonical genera and local var
     assert.ok(work.author.trim());
     assert.ok(work.rights.label.trim());
     assert.ok(work.sourceFile.trim());
-    assert.match(work.originalSha256, /^[a-f0-9]{64}$/);
+    assert.match(work.originalSha256, sha256Pattern);
     assert.ok(work.width > 0 && work.height > 0);
     assert.ok(work.variants.length >= 2);
     for (const { src, width } of work.variants) {

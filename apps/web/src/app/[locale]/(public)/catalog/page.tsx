@@ -33,7 +33,7 @@ async function Results({
 
 export async function generateMetadata({
   params,
-}: PageProps<'/[locale]/catalog'>) {
+}: PageProps<'/[locale]/catalog'>): Promise<{ title: string }> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'Shell' });

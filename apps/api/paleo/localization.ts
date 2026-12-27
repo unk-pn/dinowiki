@@ -18,11 +18,11 @@ export const translationStatuses = [
   'reviewed',
   'rejected',
 ] as const;
-export type Translation = {
+export interface Translation {
   text: string;
   sourceHash: string;
   status: (typeof translationStatuses)[number];
-};
+}
 
 export type LocaleDocuments = Partial<Record<LocaleSection, unknown>>;
 type FieldStatus =
@@ -34,12 +34,15 @@ type FieldStatus =
   | 'rejected'
   | 'machine-translated'
   | 'reviewed';
-type CoverageField = { path: CatalogPath; status: FieldStatus };
-type Issue = {
+interface CoverageField {
+  path: CatalogPath;
+  status: FieldStatus;
+}
+interface Issue {
   kind: 'invalid' | 'invalid-branch' | 'invalid-file' | 'stale' | 'orphaned';
   path: string[];
   message: string;
-};
+}
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);

@@ -36,8 +36,13 @@ const icons = {
   map: Map,
   comparison: Columns2,
 };
+const localePrefix = /^\/[^/]+/;
 const desktopQuery = '(min-width: 1024px)';
-type Entry = { href?: string; label: string; icon: keyof typeof icons };
+interface Entry {
+  href?: string;
+  label: string;
+  icon: keyof typeof icons;
+}
 
 function LocaleLink({
   path,
@@ -52,7 +57,9 @@ function LocaleLink({
   return (
     <DropdownMenu.Item asChild>
       <a
-        href={path.replace(/^\/[^/]+/, '/' + lang) + (query ? '?' + query : '')}
+        href={
+          path.replace(localePrefix, '/' + lang) + (query ? '?' + query : '')
+        }
         hrefLang={lang}
         lang={lang}
         aria-current={lang === locale ? 'true' : undefined}

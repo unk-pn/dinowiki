@@ -13,10 +13,11 @@ import { join, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import express from 'express';
 import { catalogKey } from './catalog';
+import { isDatasetDateTime } from './date-time';
 import { loadPaleo } from './load';
 import { toGenusSummary } from './public';
 import { createPaleoRouter } from './routes';
-import { sourceHash } from './source-hash';
+import { isSourceHash, sourceHash } from './source-hash';
 
 async function startServer(paleo: Awaited<ReturnType<typeof loadPaleo>>) {
   const app = express();
@@ -681,4 +682,30 @@ test('isolates an unreadable locale file and reports it as invalid-file in cover
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
+});
+
+test('omits unavailable paleogeography from metadata', async () => {
+  const paleo = await loadPaleo();
+  const metadata = { ...paleo.metadata };
+  delete metadata.paleogeography;
+  const server = await startServer({ ...paleo, metadata });
+  try {
+    const response = await readMetadata(await server.request('/metadata'), 200);
+    expect(response).not.toHaveProperty('paleogeography');
+  } finally {
+    await server.close();
+  }
+});
+
+test('requires a valid dataset timestamp with an explicit zone', () => {
+  expect(isDatasetDateTime('2026-12-19T10:27:50.631Z')).toBe(true);
+  expect(isDatasetDateTime('2026-12-19T10:27:50+03:00')).toBe(true);
+  expect(isDatasetDateTime('2026-12-19T10:27:50')).toBe(false);
+  expect(isDatasetDateTime('2026-13-19T10:27:50Z')).toBe(false);
+});
+
+test('accepts only lowercase SHA-256 source hashes', () => {
+  expect(isSourceHash('a'.repeat(64))).toBe(true);
+  expect(isSourceHash('A'.repeat(64))).toBe(false);
+  expect(isSourceHash('a'.repeat(63))).toBe(false);
 });

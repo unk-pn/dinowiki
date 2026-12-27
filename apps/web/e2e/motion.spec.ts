@@ -25,7 +25,7 @@ for (const mode of ['normal', 'reduce', 'disabled']) {
       await toggle.click();
       if (mode === 'normal') {
         await expect(root).toHaveAttribute('data-reveal', '');
-        await page.keyboard.press('Enter');
+        await toggle.press('Enter');
         await expect(root).not.toHaveAttribute('data-reveal');
         await expect(root).toHaveClass(/dark/);
         await toggle.click();
