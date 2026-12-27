@@ -26,7 +26,7 @@ Audit выполнен на 2880e8e. Владелец согласовал [ре
 
 Этап R завершён и архивирован. Владелец принял 19/19 задач. [Проверка simplify-web-components](../openspec/changes/archive/2026-12-27-simplify-web-components/verification.md) фиксирует закрытие T4, T7, D3, R3–R6, результаты профилирования и совпадение эталонов в Chromium и WebKit.
 
-Этап C завершён и архивирован. Владелец принял 9/9 задач. [Проверка localize-domain-styles](../openspec/changes/archive/2026-12-27-localize-domain-styles/verification.md) фиксирует закрытие C1 и C2, 113 уникальных тестов и побайтовое совпадение 16 PNG и 16 JSON. Следующий шаг — Explore и Propose отдельного change для Shell перед verify-conventions-migration.
+Этап C завершён и архивирован. Реализация a930975. Владелец принял 9/9 задач. [Проверка localize-domain-styles](../openspec/changes/archive/2026-12-27-localize-domain-styles/verification.md) фиксирует закрытие C1 и C2, 113 уникальных тестов и побайтовое совпадение 16 PNG и 16 JSON. Следующий шаг — Explore и Propose отдельного change для Shell перед verify-conventions-migration.
 
 ## Порядок работы в новом чате
 
