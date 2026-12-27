@@ -46,7 +46,7 @@ function LocaleLink({ path, lang, locale }: { path: string; lang: string; locale
         hrefLang={lang}
         lang={lang}
         aria-current={lang === locale ? 'true' : undefined}
-        className="ui-m flex min-h-11 items-center rounded-md px-3 data-highlighted:bg-muted aria-[current]:text-brand-text"
+        className="ui-m flex min-h-11 items-center rounded-md px-3 aria-[current]:text-brand-text data-highlighted:bg-muted"
       >
         {lang === 'ru' ? 'Русский' : 'English'}
       </a>

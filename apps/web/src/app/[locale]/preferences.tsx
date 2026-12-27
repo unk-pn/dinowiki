@@ -7,7 +7,7 @@ export async function Preferences({ locale, href }: { locale: string; href: stri
   const t = await getTranslations({ locale, namespace: 'Preview' });
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <nav aria-label={t('language')} className="flex min-w-0 flex-wrap items-center gap-3 ui-m">
+      <nav aria-label={t('language')} className="ui-m flex min-w-0 flex-wrap items-center gap-3">
         {/* A locale change replaces the document, including its language and theme bootstrap. */}
         {routing.locales.map((language) => (
           <a
@@ -16,7 +16,7 @@ export async function Preferences({ locale, href }: { locale: string; href: stri
             lang={language}
             hrefLang={language}
             aria-current={language === locale ? 'page' : undefined}
-            className="inline-flex min-h-11 items-center rounded-sm px-1 hover:text-brand-text aria-[current=page]:underline aria-[current=page]:text-brand-text"
+            className="inline-flex min-h-11 items-center rounded-sm px-1 hover:text-brand-text aria-[current=page]:text-brand-text aria-[current=page]:underline"
           >
             {languageNames[language]}
           </a>
