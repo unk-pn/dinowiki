@@ -35,7 +35,9 @@ constants have no validator dependency.
 Coordinate additions to closed DTOs with consumers before deployment. No schema
 silently removes extra fields. Input at a trust boundary is unknown. Use safeParse
 for expected failures and parse for invariants. Test raw responses independently
-before parsing. The current web client does not yet validate successful responses.
+before parsing. The web client validates the four consumed
+success responses before returning them to Query or the document proxy. Only a
+valid Paleo error envelope supplies a code. The HTTP status is always retained.
 
 The public type of a dictionary allows missing lookups, including indexed type
 access. Its JSON entries must still be strings. The public response derives its

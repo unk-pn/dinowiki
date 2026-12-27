@@ -49,6 +49,7 @@ test('ignores a late response from a previous search', async () => {
   await advance(1);
   expect(view.getByText('Tyranno')).toBeDefined();
   expect(view.queryByText('Aard')).toBeNull();
+  expect(view.queryByRole('alert')).toBeNull();
 });
 
 test('preserves previous results and recovers on retry', async () => {

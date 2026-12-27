@@ -1,14 +1,23 @@
+import type { z } from 'zod';
+
 import {
-  type GenusDetail,
+  genusDetailSchema,
   type ListGeneraQuery,
-  type ListGeneraResponse,
+  listGeneraResponseSchema,
   type PaleoErrorCode,
-  paleoErrorCodes,
-  type PaleoErrorResponse,
+  paleoErrorResponseSchema,
   type PaleoLanguage,
-  type PaleoMetadataResponse,
+  paleoMetadataResponseSchema,
   type VocabularyResponse,
+  vocabularyResponseSchema,
 } from '@dinowiki/contracts';
+
+export class PaleoContractError extends Error {
+  constructor(readonly reason: 'json' | 'schema') {
+    super('Invalid Paleo API response.');
+    this.name = 'PaleoContractError';
+  }
+}
 
 export class PaleoConfigurationError extends Error {
   constructor() {
@@ -24,35 +33,19 @@ export class PaleoHttpError extends Error {
     readonly status: number,
     body: unknown
   ) {
-    const error = readPaleoError(body);
+    const error = paleoErrorResponseSchema.safeParse(body).data?.error;
     super(error?.message ?? `Paleo API returned HTTP ${status}.`);
     this.name = 'PaleoHttpError';
     this.code = error?.code;
   }
 }
 
-function readPaleoError(value: unknown): PaleoErrorResponse['error'] | undefined {
-  if (!value || typeof value !== 'object' || !('error' in value)) return;
-  const { error } = value;
-  if (
-    !error ||
-    typeof error !== 'object' ||
-    !('code' in error) ||
-    !('message' in error) ||
-    typeof error.message !== 'string'
-  ) {
-    return;
-  }
-
-  const code = paleoErrorCodes.find((value) => value === error.code);
-  return code ? { code, message: error.message } : undefined;
-}
-
-async function getJson<T>(
+async function getJson<Output>(
   path: string,
   { lang, q, page, pageSize }: ListGeneraQuery & { lang: PaleoLanguage },
+  schema: z.ZodType<Output>,
   signal?: AbortSignal
-): Promise<T> {
+): Promise<z.infer<typeof schema>> {
   const origin = process.env.NEXT_PUBLIC_API_URL;
   if (!origin || !URL.canParse(origin)) throw new PaleoConfigurationError();
   const url = new URL(path, origin);
@@ -70,27 +63,42 @@ async function getJson<T>(
     cache: 'no-store',
     headers: { Accept: 'application/json' },
   });
-  if (!response.ok) {
-    // A proxy can return an HTTP error with a body outside the Paleo contract.
-    const body: unknown = await response.json().catch(() => undefined);
+  signal?.throwIfAborted();
+  let body: unknown;
+  try {
+    // Bun can decode an empty HTTP body as null. Keep it distinct from JSON null.
+    const text = await response.text();
     signal?.throwIfAborted();
-    throw new PaleoHttpError(response.status, body);
+    body = JSON.parse(text);
+  } catch (error) {
+    signal?.throwIfAborted();
+    if (error instanceof Error && error.name === 'AbortError') throw error;
+    if (!response.ok) throw new PaleoHttpError(response.status, undefined);
+    if (error instanceof SyntaxError) throw new PaleoContractError('json');
+    throw error;
   }
-
-  return response.json();
+  if (!response.ok) throw new PaleoHttpError(response.status, body);
+  const result = schema.safeParse(body);
+  if (!result.success) throw new PaleoContractError('schema');
+  return result.data;
 }
 
 export const paleoApi = {
   listGenera(query: ListGeneraQuery & { lang: PaleoLanguage }, signal?: AbortSignal) {
-    return getJson<ListGeneraResponse>('/api/paleo/genera', query, signal);
+    return getJson('/api/paleo/genera', query, listGeneraResponseSchema, signal);
   },
   getGenus(name: string, lang: PaleoLanguage, signal?: AbortSignal) {
-    return getJson<GenusDetail>(`/api/paleo/genera/${encodeURIComponent(name)}`, { lang }, signal);
+    return getJson(
+      `/api/paleo/genera/${encodeURIComponent(name)}`,
+      { lang },
+      genusDetailSchema,
+      signal
+    );
   },
   getMetadata(lang: PaleoLanguage, signal?: AbortSignal) {
-    return getJson<PaleoMetadataResponse>('/api/paleo/metadata', { lang }, signal);
+    return getJson('/api/paleo/metadata', { lang }, paleoMetadataResponseSchema, signal);
   },
-  getVocabulary(lang: PaleoLanguage, signal?: AbortSignal) {
-    return getJson<VocabularyResponse>('/api/paleo/vocabulary', { lang }, signal);
+  getVocabulary(lang: PaleoLanguage, signal?: AbortSignal): Promise<VocabularyResponse> {
+    return getJson('/api/paleo/vocabulary', { lang }, vocabularyResponseSchema, signal);
   },
 };

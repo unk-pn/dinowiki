@@ -6,5 +6,16 @@ globalThis.fetch = function localFetch(input, options) {
     console.error('Unexpected external request during SSR', url.origin);
     process.exit(1);
   }
+  if (url.pathname === '/api/paleo/genera/InvalidEnvelope') {
+    return Promise.resolve(
+      Response.json(
+        { error: { code: 'not_found', message: 'private-marker' }, internal: true },
+        { status: 404 }
+      )
+    );
+  }
+  if (url.pathname === '/api/paleo/genera' && url.searchParams.get('q') === 'Aardony') {
+    return Promise.resolve(Response.json({ internal: 'private-marker' }));
+  }
   return request(input, options);
 };

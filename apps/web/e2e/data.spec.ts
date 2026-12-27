@@ -44,7 +44,7 @@ test('returns real 404 for missing genus and production demo', async ({ request 
   for (const path of ['/en/catalog/NoSuchGenus', '/ru/dev/design-system', '/en/dev/design-system'])
     expect((await request.get(path)).status()).toBe(404);
 });
-for (const status of [400, 404, 503, 'network'] as const) {
+for (const status of [400, 404, 500, 503, 'network'] as const) {
   test('limits retries on ' + status, async ({ page }) => {
     await ready(page);
     let attempts = 0;
@@ -54,7 +54,7 @@ for (const status of [400, 404, 503, 'network'] as const) {
     });
     await page.getByRole('textbox').fill('Missing');
     await expect(page.getByRole('main').getByRole('alert')).toHaveText('Could not load data.');
-    expect(attempts).toBe(status === 503 || status === 'network' ? 2 : 1);
+    expect(attempts).toBe(status === 500 || status === 503 || status === 'network' ? 2 : 1);
     await expect(page.getByText('Aardonyx', { exact: true })).toBeVisible();
   });
 }
@@ -81,5 +81,78 @@ for (const locale of ['en', 'ru']) {
     await expect(description).toHaveText(text);
     await refresh.click();
     await expect(article.getByRole('alert')).toHaveCount(0);
+    await page.route(
+      '**/genera/Therizinosaurus?lang=' + locale,
+      (route) => route.fulfill({ json: { internal: 'private-marker' } }),
+      { times: 1 }
+    );
+    await refresh.click();
+    await expect(article.getByRole('alert')).toHaveText(
+      locale === 'en'
+        ? 'Could not load data from the service.'
+        : 'Не удалось загрузить данные из сервиса.'
+    );
+    await expect(description).toHaveText(text);
+    await refresh.click();
+    await expect(article.getByRole('alert')).toHaveCount(0);
+  });
+}
+
+test('rejects invalid SSR data and recovers after hydration', async ({ page }) => {
+  const response = page.waitForResponse((r) => r.url().includes('/api/paleo/genera?') && r.ok());
+  const document = await page.goto('/en/catalog?q=Aardony');
+  expect(await document?.text()).not.toContain('private-marker');
+  await response;
+  await expect(page.getByText('Aardonyx', { exact: true })).toBeVisible();
+});
+
+test('malformed 404 is not a missing genus in proxy, SSR or browser', async ({ page }) => {
+  await page.route('**/genera/InvalidEnvelope?*', (route) =>
+    route.fulfill({
+      status: 404,
+      json: { error: { code: 'not_found', message: 'private-marker' }, internal: true },
+    })
+  );
+  const document = await page.goto('/en/catalog/InvalidEnvelope');
+  expect(document?.status()).toBe(200);
+  expect(await document?.text()).not.toContain('private-marker');
+  await expect(page.getByRole('main').getByRole('alert')).toHaveText('Could not load data.');
+});
+
+for (const locale of ['en', 'ru']) {
+  test.describe('invalid response in ' + locale, () => {
+    test.use({ hasTouch: true, reducedMotion: 'reduce' });
+    test('keeps results and recovers manually after JSON and schema failures', async ({ page }) => {
+      await ready(page, '/' + locale + '/catalog');
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.addStyleTag({
+        content: '* { animation: none !important; transition: none !important }',
+      });
+      let attempts = 0;
+      await page.route('**/api/paleo/genera?*', (route) => {
+        attempts++;
+        if (attempts === 1) return route.fulfill({ body: '{private-marker' });
+        if (attempts === 2) return route.fulfill({ json: { internal: 'private-marker' } });
+        return route.continue();
+      });
+      const main = page.getByRole('main');
+      const retry = main.getByRole('button', { name: locale === 'en' ? 'Try again' : 'Повторить' });
+      await page.getByRole('textbox').fill('Therizinosaurus');
+      for (let i = 1; i <= 2; i++) {
+        await expect(main.getByRole('alert')).toHaveText(
+          locale === 'en' ? 'Could not load data.' : 'Не удалось загрузить данные.'
+        );
+        await expect(main.getByText('Aardonyx', { exact: true }).first()).toBeVisible();
+        expect(attempts).toBe(i);
+        if (i === 1) {
+          const next = page.waitForResponse((r) => r.url().includes('/api/paleo/genera?'));
+          await retry.press('Enter');
+          await next;
+        } else await retry.tap();
+      }
+      await expect(main.getByRole('alert')).toHaveCount(0);
+      await expect(main.getByText('Therizinosaurus', { exact: true }).first()).toBeVisible();
+      expect(attempts).toBe(3);
+    });
   });
 }
