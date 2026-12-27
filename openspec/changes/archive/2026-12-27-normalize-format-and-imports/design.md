@@ -2,7 +2,7 @@
 
 ## Context
 
-Ветка chore/code-conventions, чистый f4e37942fd12eb25922d15b7d77ad6b08082c1ea, активных changes до M нет. В архивах establish, audit, G, B, T закрыты соответственно 18, 20, 25, 12, 14 задач. Основа сравнения — [Audit, A5](../archive/2026-12-26-audit-code-conventions/audit.md) и [проверка T](../archive/2026-12-27-align-workspace-types/verification.md).
+Ветка chore/code-conventions, чистый f4e37942fd12eb25922d15b7d77ad6b08082c1ea, активных changes до M нет. В архивах establish, audit, G, B, T закрыты соответственно 18, 20, 25, 12, 14 задач. Основа сравнения — [Audit, A5](../2026-12-26-audit-code-conventions/audit.md) и [проверка T](../2026-12-27-align-workspace-types/verification.md).
 
 Локальные пробы в пяти независимых распаковках git archive HEAD с установленными зависимостями. F — аргументы format:target с --write вместо --check, W — те же пути с --print-width 100 без пилотного конфига, I — lint:imports с --fix --fix-type layout. S — I с пропуском только apps/web/src/app/[locale]/layout.tsx в эксперименте. Сравнение двух последовательных git diff через cmp во всех строках идентично.
 
