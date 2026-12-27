@@ -21,6 +21,9 @@ Check existing solutions and stay within the approved change.
   uncertainty, public behaviour, accessibility, layout and motion when refactoring.
 - Never bypass checks with unsafe assertions, weakened configuration, removed
   tests or unexplained suppressions. Record narrow exceptions and review triggers.
+- Use only `bun run sort:imports` for automatic import sorting. Direct
+  `eslint --fix` can bypass the AST guard for CSS and side-effect import order.
+  Do not use it to sort imports. Pre-commit checks the Git index before lint-staged.
 - Use English Conventional Commits, e.g. `fix: preserve zero` or
   `fix(api): preserve zero`. Scope is optional. Separate mechanical formatting
   and import sorting from semantic work in distinct commits.
