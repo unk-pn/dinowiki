@@ -107,3 +107,14 @@ D2 закрыта в рамках согласованных маршрутов.
 | `apps/web/src/i18n/messages/design-ru.json` | 2041 | `9b451a40cb7213a84e547becc63b17082466756bc37f0a3569511b93731a2fbe` |
 | `apps/web/src/i18n/messages/en.json` | 2184 | `2a798c9ff01b22fd7cd5a8b12c994ef6937de3d00f145af8f8ffacb0c0c3aed5` |
 | `apps/web/src/i18n/messages/ru.json` | 3151 | `cf6c135915d1118f583f4de596b46247f0727d918cd61cd727b0fa35838d22fc` |
+
+## Архив и GitHub Actions
+
+После одобрения владельцем перенесены два требования и семь сценариев в основные спецификации code-conventions и paleo-api. Локально после переноса openspec validate --all --strict прошёл 7/7. Документы проверки сохранены в bc30d71, реализация в 907fec7, архив и план в 88dea55.
+
+GitHub Actions запустил Quality по push в chore/code-conventions для `88dea5544978c9b9def351014ea0c5717f3b6db1` 27 декабря 2026 года.
+
+- [Попытка 1](https://github.com/unk-pn/dinowiki/actions/runs/52106615758/attempts/1) завершилась с ошибкой. Проверка коммитов, bun run check и сборка прошли. В Chromium прошли 30 из 31 сценария. В navigation.spec.ts:244 после клика по Catalogue и продвижения часов на 300 мс строка запроса была пустой вместо `?q=Tyranno`. В trace виден ввод Tyranno перед кликом. Проверки OpenSpec и git diff в этой попытке пропущены.
+- [Попытка 2](https://github.com/unk-pn/dinowiki/actions/runs/52106615758/attempts/2) завершилась со статусом success на том же SHA без изменения тестов, таймаутов и workflow. Прошли проверка коммитов, bun run check (40 модульных и 10 компонентных тестов, 0 проблем локализации), сборка, Chromium 31/31 за 41,9 с, загрузка артефактов, OpenSpec 7/7 и git diff --exit-code HEAD.
+
+Причина первого сбоя не установлена. Повторный успех не гарантирует стабильность сценария. GitHub также предупредил о принудительном запуске actions/checkout@v4, actions/setup-node@v4 и actions/upload-artifact@v4 на Node.js 24 из-за прекращения поддержки Node.js 20.
