@@ -8,11 +8,19 @@ import { pathToFileURL } from 'node:url';
 import Ajv from 'ajv';
 import express from 'express';
 
-import type {
-  GenusDetail,
-  ListGeneraResponse,
-  PaleoMetadataResponse,
-  VocabularyResponse,
+import {
+  defaultPaleoLanguage,
+  type GenusDetail,
+  genusDetailSchema,
+  type ListGeneraResponse,
+  listGeneraResponseSchema,
+  paleoErrorCodes,
+  paleoErrorResponseSchema,
+  paleoLanguages,
+  type PaleoMetadataResponse,
+  paleoMetadataResponseSchema,
+  type VocabularyResponse,
+  vocabularyResponseSchema,
 } from '@dinowiki/contracts';
 
 import { catalogKey } from './catalog';
@@ -186,23 +194,30 @@ const vocabularySchema = {
   ],
   additionalProperties: { type: 'object', additionalProperties: text },
 };
-function reader<T>(schema: object) {
+
+interface ResponseContract<T> {
+  parse(value: unknown): T;
+}
+
+function reader<T>(schema: object, contract: ResponseContract<T>) {
   const validate = ajv.compile<T>(schema);
   return async function read(response: Response, status: number) {
     const value = await json(response, status);
     if (!validate(value)) throw new Error(ajv.errorsText(validate.errors));
+    expect(contract.parse(value)).toEqual(value);
     return value;
   };
 }
-const readList = reader<ListGeneraResponse>(listSchema);
-const readDetail = reader<GenusDetail>(detailSchema);
-const readVocabulary = reader<VocabularyResponse>(vocabularySchema);
-const readMetadata = reader<PaleoMetadataResponse>(metadataSchema);
+const readList = reader<ListGeneraResponse>(listSchema, listGeneraResponseSchema);
+const readDetail = reader<GenusDetail>(detailSchema, genusDetailSchema);
+const readVocabulary = reader<VocabularyResponse>(vocabularySchema, vocabularyResponseSchema);
+const readMetadata = reader<PaleoMetadataResponse>(metadataSchema, paleoMetadataResponseSchema);
 async function json(response: Response, status: number): Promise<unknown> {
   expect(response.status).toBe(status);
   expect(response.headers.get('content-type')).toStartWith('application/json');
   const body: unknown = await response.json();
   expectPublic(body);
+  if (status >= 400) expect(body).toEqual(paleoErrorResponseSchema.parse(body));
   return body;
 }
 
@@ -495,7 +510,7 @@ test('serves vocabulary labels with fallback and public source metadata', async 
     supportedLanguages: ['en', 'ru'],
     defaultLanguage: 'en',
   });
-  expect(await json(await api.request('/metadata?lang=ru'), 200)).toEqual(metadata);
+  expect(await readMetadata(await api.request('/metadata?lang=ru'), 200)).toEqual(metadata);
   expectPublic(metadata);
 });
 
@@ -633,4 +648,80 @@ test('accepts only lowercase SHA-256 source hashes', () => {
   expect(isSourceHash('a'.repeat(64))).toBe(true);
   expect(isSourceHash('A'.repeat(64))).toBe(false);
   expect(isSourceHash('a'.repeat(63))).toBe(false);
+});
+
+test('keeps language and error sets closed and rejects extra error fields', () => {
+  expect(paleoLanguages).toEqual(['en', 'ru']);
+  expect(defaultPaleoLanguage).toBe('en');
+  expect(paleoErrorCodes).toEqual(['bad_request', 'not_found', 'internal_error']);
+  for (const error of [
+    { code: 'unknown', message: 'invalid' },
+    { code: 'not_found', message: 'invalid', stack: 'private' },
+  ]) {
+    expect(paleoErrorResponseSchema.safeParse({ error }).success).toBe(false);
+  }
+});
+
+test('rejects unknown DTO fields and invalid counts without coercion', async () => {
+  const page = await readList(await api.request('/genera?pageSize=1'), 200);
+  for (const invalid of [
+    {},
+    { ...page, total: '1' },
+    { ...page, page: 0 },
+    { ...page, pageSize: 101 },
+    { ...page, extra: true },
+    { ...page, items: [{ ...page.items[0], translation: 'private' }] },
+  ]) {
+    expect(listGeneraResponseSchema.safeParse(invalid).success).toBe(false);
+  }
+});
+
+test('preserves one-sided ages and zero and rejects invalid nested species fields', async () => {
+  const detail = await readDetail(await api.request('/genera/Aardonyx'), 200);
+  const [species] = detail.species;
+  if (!species) throw new Error('Expected species');
+  const period = { ...species.period, fromMa: null, toMa: 0 };
+  const sample = { ...detail, species: [{ ...species, period }] } satisfies GenusDetail;
+  expect(genusDetailSchema.parse(sample)).toEqual(sample);
+  for (const invalid of [
+    { ...period, toMa: '0' },
+    { ...period, extra: true },
+  ]) {
+    expect(
+      genusDetailSchema.safeParse({ ...detail, species: [{ ...species, period: invalid }] }).success
+    ).toBe(false);
+  }
+});
+
+test('distinguishes omitted paleogeography from explicit undefined or null', async () => {
+  const metadata = await readMetadata(await api.request('/metadata'), 200);
+  const { paleogeography, ...rest } = metadata;
+  expect(paleogeography).toBeDefined();
+  expect(paleoMetadataResponseSchema.parse(rest)).toEqual(rest);
+  for (const invalid of [
+    { ...rest, paleogeography: undefined },
+    { ...rest, paleogeography: null },
+    { ...rest, defaultLanguage: 'xx' },
+    { ...rest, source: { ...rest.source, extra: true } },
+  ]) {
+    expect(paleoMetadataResponseSchema.safeParse(invalid).success).toBe(false);
+  }
+});
+
+test('retains additional vocabulary groups and rejects malformed or lossy dictionaries', async () => {
+  const groups = await readVocabulary(await api.request('/vocabulary'), 200);
+  const extended = { ...groups, future: { label: 'Value' } } satisfies VocabularyResponse;
+  const parsed: VocabularyResponse = vocabularyResponseSchema.parse(extended);
+  expect(parsed).toEqual(extended);
+  const { diet, ...missing } = groups;
+  for (const invalid of [
+    missing,
+    { ...groups, diet: { ...diet, bad: false } },
+    { ...groups, future: { label: 1 } },
+    { ...groups, extra: 'invalid' },
+    { ...groups, ['__proto__']: {} },
+    { ...groups, future: { ['__proto__']: 'lost' } },
+  ]) {
+    expect(vocabularyResponseSchema.safeParse(invalid).success).toBe(false);
+  }
 });

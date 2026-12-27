@@ -6,5 +6,15 @@
   "types": "./index.ts",
   "scripts": {
     "typecheck": "tsc --noEmit"
+  },
+  "exports": {
+    ".": {
+      "types": "./index.ts",
+      "import": "./index.ts"
+    }
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "zod": "4.6.7"
   }
 }

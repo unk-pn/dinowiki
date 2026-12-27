@@ -1,12 +1,13 @@
-import type {
-  GenusDetail,
-  ListGeneraQuery,
-  ListGeneraResponse,
-  PaleoErrorCode,
-  PaleoErrorResponse,
-  PaleoLanguage,
-  PaleoMetadataResponse,
-  VocabularyResponse,
+import {
+  type GenusDetail,
+  type ListGeneraQuery,
+  type ListGeneraResponse,
+  type PaleoErrorCode,
+  paleoErrorCodes,
+  type PaleoErrorResponse,
+  type PaleoLanguage,
+  type PaleoMetadataResponse,
+  type VocabularyResponse,
 } from '@dinowiki/contracts';
 
 export class PaleoConfigurationError extends Error {
@@ -43,11 +44,8 @@ function readPaleoError(value: unknown): PaleoErrorResponse['error'] | undefined
     return;
   }
 
-  const { code, message } = error;
-  if (code === 'bad_request' || code === 'not_found' || code === 'internal_error') {
-    return { code, message };
-  }
-  return undefined;
+  const code = paleoErrorCodes.find((value) => value === error.code);
+  return code ? { code, message: error.message } : undefined;
 }
 
 async function getJson<T>(

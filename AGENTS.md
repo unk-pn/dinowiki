@@ -14,9 +14,12 @@ Check existing solutions and stay within the approved change.
 - App composes features through public entries. Features must never import each
   other, including types. Shared cannot depend on features or app. Respect these
   boundaries in CSS and the complete server/client dependency graph.
-- Use named function components, private named props and interfaces for objects.
-  Keep derived types and schema inferences as types. No nested components or
-  standalone JSX helpers. Keep simple mapping callbacks and render props.
+- Use `interface` for manually defined object models without a schema.
+  For Zod schemas, use `type Model = z.infer<typeof schema>` directly, even
+  for object DTOs. Never wrap the inferred type in an empty interface.
+  Use `type` for unions, intersections, literals and other derived types.
+- Use named function components and private named props. No nested components
+  or standalone JSX helpers. Keep simple mapping callbacks and render props.
 - Reuse public contracts. Keep private data server-side. Preserve scientific
   uncertainty, public behaviour, accessibility, layout and motion when refactoring.
 - Never bypass checks with unsafe assertions, weakened configuration, removed

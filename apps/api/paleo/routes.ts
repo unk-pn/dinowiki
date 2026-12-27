@@ -1,16 +1,18 @@
 import { type ErrorRequestHandler, type Response, Router } from 'express';
 
-import type {
-  GenusDetail,
-  GenusPathParams,
-  GenusSummary,
-  ListGeneraResponse,
-  PaleoErrorCode,
-  PaleoErrorResponse,
-  PaleoLanguage,
-  PaleoMetadataResponse,
-  TaxonomyNode,
-  VocabularyResponse,
+import {
+  defaultPaleoLanguage as defaultLanguage,
+  type GenusDetail,
+  type GenusPathParams,
+  type GenusSummary,
+  type ListGeneraResponse,
+  type PaleoErrorCode,
+  type PaleoErrorResponse,
+  type PaleoLanguage,
+  paleoLanguages as supportedLanguages,
+  type PaleoMetadataResponse,
+  type TaxonomyNode,
+  type VocabularyResponse,
 } from '@dinowiki/contracts';
 
 import { entitySections } from './catalog';
@@ -19,9 +21,6 @@ import { isRecord } from './localization';
 import { toGenusDetail, toGenusSummary } from './public';
 
 type Paleo = Awaited<ReturnType<typeof loadPaleo>>;
-
-const supportedLanguages = ['en', 'ru'] as const;
-const defaultLanguage = 'en';
 
 function sendError(
   res: Response<PaleoErrorResponse>,

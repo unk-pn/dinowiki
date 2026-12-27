@@ -14,6 +14,33 @@ Express and Next.js share the public Paleo request and response types from [`@di
 | `GET /api/paleo/clades/:id`       | `200` with one localized clade              |
 | `GET /api/paleo/stratigraphy/:id` | `200` with one localized stratigraphic unit |
 
+## Runtime contracts
+
+Import types, constants and schemas from the package root only. The package has no
+module side effects. Keep schema construction local and review the sideEffects
+declaration before introducing any initialization with external effects.
+Use type-only imports where no runtime value is needed. The language and error
+constants have no validator dependency.
+
+| Schema                                          | Unknown input policy                                                                                                                                                  |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `paleoLanguageSchema`, `paleoErrorCodeSchema`   | Accept only members of `paleoLanguages` and `paleoErrorCodes`.                                                                                                        |
+| `listGeneraResponseSchema`, `genusDetailSchema` | Reject extra fields at every object level, including nested species and references.                                                                                   |
+| `paleoMetadataResponseSchema`                   | Reject extra fields including nested credits. Omit missing paleogeography. Explicit undefined and null are invalid.                                                   |
+| `paleoErrorResponseSchema`                      | Reject extra envelope and error fields. HTTP status remains separate.                                                                                                 |
+| `vocabularyResponseSchema`                      | Require the seven documented groups. Validate and preserve additional groups and labels. Reject an own `__proto__` key at either level because parsing would drop it. |
+
+Coordinate additions to closed DTOs with consumers before deployment. No schema
+silently removes extra fields. Input at a trust boundary is unknown. Use safeParse
+for expected failures and parse for invariants. Test raw responses independently
+before parsing. The current web client does not yet validate successful responses.
+
+The public type of a dictionary allows missing lookups, including indexed type
+access. Its JSON entries must still be strings. The public response derives its
+required keys from the schema definition and retains a string index signature
+so that keyof includes numeric keys. Request parameters remain static interfaces.
+API query decoding, source validation and localization stay in the API.
+
 ## Language selection
 
 Paleo requests accept one optional `lang` query parameter. Use `en` for English or `ru` for Russian. Omitting `lang` selects English. An empty, repeated, or unsupported value returns `400`. Metadata has the same body in both languages and advertises the supported languages and default.

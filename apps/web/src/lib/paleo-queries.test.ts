@@ -190,3 +190,9 @@ test('cancels a pending body without caching or retrying', () =>
       transport.mockRestore();
     }
   }));
+
+test('preserves the HTTP status when the error code is unknown', () => {
+  const error = new PaleoHttpError(404, { error: { code: 'future', message: 'unknown' } });
+  expect(error.status).toBe(404);
+  expect(error.code).toBeUndefined();
+});
