@@ -7,15 +7,13 @@ import { routing } from '@/i18n/routing';
 import { Shell } from './shell';
 import { ThemeToggle } from './theme-toggle';
 
-export async function AppShell({
-  locale,
-  preview = false,
-  children,
-}: {
+interface AppShellProps {
   locale: string;
   preview?: boolean;
   children: ReactNode;
-}) {
+}
+
+export async function AppShell({ locale, preview = false, children }: AppShellProps) {
   const t = await getTranslations({ locale, namespace: 'Shell' });
   const future = [
     { icon: 'evolution', anchor: '#type' },

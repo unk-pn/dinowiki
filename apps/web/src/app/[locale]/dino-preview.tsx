@@ -10,7 +10,12 @@ import { Button } from '@/shared/components/ui/button';
 import { PaleoConfigurationError, PaleoHttpError } from '@/shared/lib/paleo-api';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 
-export function DinoPreview({ genus, locale }: { genus: string; locale: PaleoLanguage }) {
+interface DinoPreviewProps {
+  genus: string;
+  locale: PaleoLanguage;
+}
+
+export function DinoPreview({ genus, locale }: DinoPreviewProps) {
   const t = useTranslations('Preview');
   const { data, error, isPending, isFetching, refetch } = useQuery(
     paleoQueries.genus(genus, locale)

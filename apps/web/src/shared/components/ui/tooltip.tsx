@@ -6,7 +6,9 @@ import { cn } from '@/shared/lib/utils';
 export const Tooltip = Primitive.Root;
 export const TooltipTrigger = Primitive.Trigger;
 export const TooltipProvider = Primitive.Provider;
-export function TooltipContent({ className, ...props }: ComponentProps<typeof Primitive.Content>) {
+type TooltipContentProps = ComponentProps<typeof Primitive.Content>;
+
+export function TooltipContent({ className, ...props }: TooltipContentProps) {
   return (
     <Primitive.Portal>
       <Primitive.Content

@@ -38,7 +38,13 @@ interface Entry {
   icon: keyof typeof icons;
 }
 
-function LocaleLink({ path, lang, locale }: { path: string; lang: string; locale: string }) {
+interface LocaleLinkProps {
+  path: string;
+  lang: string;
+  locale: string;
+}
+
+function LocaleLink({ path, lang, locale }: LocaleLinkProps) {
   const query = useSearchParams().toString();
   return (
     <DropdownMenu.Item asChild>
@@ -55,21 +61,186 @@ function LocaleLink({ path, lang, locale }: { path: string; lang: string; locale
   );
 }
 
-export function Shell({
+type Placement = 'topbar' | 'drawer';
+interface NavigationProps {
+  placement: Placement;
+  entries: readonly Entry[];
+  locale: string;
+  path: string;
+  hash: string;
+  preview: boolean;
+  onNavigate: (href: string) => void;
+}
+type NavigationItemProps = Omit<NavigationProps, 'entries' | 'preview'> & { entry: Entry };
+
+function NavigationItem({
+  placement,
+  entry: { href, label, icon },
+  locale,
+  path,
+  hash,
+  onNavigate,
+}: NavigationItemProps) {
+  const topbar = placement === 'topbar';
+  const Icon = icons[icon];
+  const anchor = href?.startsWith('#');
+  const current = anchor
+    ? (hash || '#palette') === href
+    : href && (path === href || (icon === 'catalog' && path.startsWith(href + '/')));
+  const layout = topbar
+    ? 'ui-m flex min-h-11 items-center rounded-sm text-center'
+    : 'ui-m flex min-h-11 items-center gap-3 rounded-lg px-3';
+  let ariaCurrent: 'page' | 'location' | undefined;
+  if (current) ariaCurrent = anchor ? 'location' : 'page';
+  const props = {
+    className:
+      layout +
+      (topbar
+        ? ' hover:underline aria-[current]:font-semibold aria-[current]:text-brand-text aria-[current]:underline'
+        : ' hover:bg-sidebar-accent aria-[current]:bg-brand-subtle aria-[current]:text-brand-text'),
+    'aria-current': ariaCurrent,
+  };
+  const content = (
+    <>
+      {!topbar && <Icon size={20} className="shrink-0" aria-hidden="true" />}
+      <span>{label}</span>
+    </>
+  );
+  if (!href)
+    return (
+      <span
+        role="link"
+        aria-disabled="true"
+        className={layout + ' cursor-not-allowed text-muted-foreground'}
+      >
+        {content}
+      </span>
+    );
+  if (anchor)
+    return (
+      <a href={href} {...props}>
+        {content}
+      </a>
+    );
+  return (
+    <Link
+      href={href.slice(locale.length + 1) || '/'}
+      {...props}
+      onNavigate={() => onNavigate(href)}
+    >
+      {content}
+    </Link>
+  );
+}
+
+function Navigation({ entries, preview, ...itemProps }: NavigationProps) {
+  const t = useTranslations('Shell');
+  const topbar = itemProps.placement === 'topbar';
+  return (
+    <nav
+      aria-label={t('navigation')}
+      className={topbar ? 'min-w-0' : 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4'}
+    >
+      {preview && !topbar && (
+        <div className="mb-3 flex items-center gap-2 px-3 text-muted-foreground">
+          <Search size={18} aria-hidden="true" />
+          <span>{t('search')}</span>
+        </div>
+      )}
+      <ul className={topbar ? 'flex flex-wrap justify-center gap-x-6 gap-y-1' : 'space-y-1'}>
+        {entries.map((entry) => (
+          <li key={entry.icon} className={topbar ? 'min-w-0 wrap-anywhere' : undefined}>
+            <NavigationItem entry={entry} {...itemProps} />
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+interface SettingsProps {
+  placement: Placement;
+  locale: string;
+  locales: readonly string[];
+  theme: ReactNode;
+  path: string;
+  desktopLanguageOpen: boolean;
+  onLanguageChange: (open: boolean) => void;
+  onMobileFocus: () => void;
+}
+
+function Settings({
+  placement,
   locale,
   locales,
-  entries,
   theme,
-  preview,
-  children,
-}: {
+  path,
+  desktopLanguageOpen,
+  onLanguageChange,
+  onMobileFocus,
+}: SettingsProps) {
+  const topbar = placement === 'topbar';
+  const t = useTranslations('Shell');
+  const language = locale === 'ru' ? 'Русский' : 'English';
+  return (
+    <div
+      className={
+        topbar
+          ? 'flex min-w-0 flex-wrap items-center justify-end gap-1'
+          : 'flex items-center justify-between gap-1 border-t border-sidebar-border p-2'
+      }
+    >
+      <DropdownMenu.Root
+        open={topbar ? desktopLanguageOpen : undefined}
+        onOpenChange={topbar ? onLanguageChange : undefined}
+      >
+        <DropdownMenu.Trigger asChild>
+          <Button
+            variant="ghost"
+            className={topbar ? 'max-w-full' : undefined}
+            aria-label={language + ' — ' + t('language')}
+            title={t('language')}
+          >
+            <Globe size={20} aria-hidden="true" />
+            <span className={topbar ? 'min-w-0 truncate' : undefined}>{language}</span>
+          </Button>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Portal>
+          <DropdownMenu.Content
+            side={topbar ? 'bottom' : 'top'}
+            align={topbar ? 'end' : 'start'}
+            sideOffset={6}
+            onCloseAutoFocus={(event) => {
+              if (topbar && !matchMedia(desktopQuery).matches) {
+                event.preventDefault();
+                onMobileFocus();
+              }
+            }}
+            className="z-[70] min-w-32 rounded-xl border bg-popover p-1 text-popover-foreground shadow-md"
+          >
+            <Suspense>
+              {locales.map((lang) => (
+                <LocaleLink key={lang} path={path} lang={lang} locale={locale} />
+              ))}
+            </Suspense>
+          </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+      </DropdownMenu.Root>
+      {theme}
+    </div>
+  );
+}
+
+interface ShellProps {
   locale: string;
   locales: readonly string[];
   entries: readonly Entry[];
   theme: ReactNode;
   preview: boolean;
   children: ReactNode;
-}) {
+}
+
+export function Shell({ locale, locales, entries, theme, preview, children }: ShellProps) {
   const t = useTranslations('Shell');
   const path = usePathname();
   const main = useRef<HTMLElement>(null);
@@ -144,6 +315,10 @@ export function Shell({
     closeTarget.current = 'content';
     flushSync(() => setOpen(false));
   }
+  function handleNavigation(href: string) {
+    if (href === location.pathname + location.search) closeForNavigation();
+    else navigateFromShell();
+  }
   function navigateFromShell() {
     announceNavigation();
     closeForNavigation();
@@ -174,129 +349,16 @@ export function Shell({
     if (target === main.current) target.focus({ preventScroll: true });
     target.scrollIntoView();
   }
-  function nav(topbar = false) {
-    return (
-      <nav
-        aria-label={t('navigation')}
-        className={
-          topbar ? 'min-w-0' : 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4'
-        }
-      >
-        {preview && !topbar && (
-          <div className="mb-3 flex items-center gap-2 px-3 text-muted-foreground">
-            <Search size={18} aria-hidden="true" />
-            <span>{t('search')}</span>
-          </div>
-        )}
-        <ul className={topbar ? 'flex flex-wrap justify-center gap-x-6 gap-y-1' : 'space-y-1'}>
-          {entries.map(({ href, label, icon }) => {
-            const Icon = icons[icon];
-            const anchor = href?.startsWith('#');
-            const current = anchor
-              ? (hash || '#palette') === href
-              : href && (path === href || (icon === 'catalog' && path.startsWith(href + '/')));
-            const layout = topbar
-              ? 'ui-m flex min-h-11 items-center rounded-sm text-center'
-              : 'ui-m flex min-h-11 items-center gap-3 rounded-lg px-3';
-            const props = {
-              className:
-                layout +
-                (topbar
-                  ? ' hover:underline aria-[current]:font-semibold aria-[current]:text-brand-text aria-[current]:underline'
-                  : ' hover:bg-sidebar-accent aria-[current]:bg-brand-subtle aria-[current]:text-brand-text'),
-              'aria-current': current
-                ? ((anchor ? 'location' : 'page') as 'location' | 'page')
-                : undefined,
-            };
-            const content = (
-              <>
-                {!topbar && <Icon size={20} className="shrink-0" aria-hidden="true" />}
-                <span>{label}</span>
-              </>
-            );
-            return (
-              <li key={icon} className={topbar ? 'min-w-0 wrap-anywhere' : undefined}>
-                {!href ? (
-                  <span
-                    role="link"
-                    aria-disabled="true"
-                    className={layout + ' cursor-not-allowed text-muted-foreground'}
-                  >
-                    {content}
-                  </span>
-                ) : anchor ? (
-                  <a href={href} {...props}>
-                    {content}
-                  </a>
-                ) : (
-                  <Link
-                    href={href.slice(locale.length + 1) || '/'}
-                    {...props}
-                    onNavigate={() => {
-                      if (href === location.pathname + location.search) closeForNavigation();
-                      else navigateFromShell();
-                    }}
-                  >
-                    {content}
-                  </Link>
-                )}
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    );
-  }
-  function settings(topbar = false) {
-    const language = locale === 'ru' ? 'Русский' : 'English';
-    return (
-      <div
-        className={
-          topbar
-            ? 'flex min-w-0 flex-wrap items-center justify-end gap-1'
-            : 'flex items-center justify-between gap-1 border-t border-sidebar-border p-2'
-        }
-      >
-        <DropdownMenu.Root
-          open={topbar ? desktopLanguageOpen : undefined}
-          onOpenChange={topbar ? setDesktopLanguageOpen : undefined}
-        >
-          <DropdownMenu.Trigger asChild>
-            <Button
-              variant="ghost"
-              className={topbar ? 'max-w-full' : undefined}
-              aria-label={language + ' — ' + t('language')}
-              title={t('language')}
-            >
-              <Globe size={20} aria-hidden="true" />
-              <span className={topbar ? 'min-w-0 truncate' : undefined}>{language}</span>
-            </Button>
-          </DropdownMenu.Trigger>
-          <DropdownMenu.Portal>
-            <DropdownMenu.Content
-              side={topbar ? 'bottom' : 'top'}
-              align={topbar ? 'end' : 'start'}
-              sideOffset={6}
-              onCloseAutoFocus={(event) => {
-                if (topbar && !matchMedia(desktopQuery).matches) {
-                  event.preventDefault();
-                  mobileMenu.current?.focus({ preventScroll: true });
-                }
-              }}
-              className="z-[70] min-w-32 rounded-xl border bg-popover p-1 text-popover-foreground shadow-md"
-            >
-              <Suspense>
-                {locales.map((lang) => (
-                  <LocaleLink key={lang} path={path} lang={lang} locale={locale} />
-                ))}
-              </Suspense>
-            </DropdownMenu.Content>
-          </DropdownMenu.Portal>
-        </DropdownMenu.Root>
-        {theme}
-      </div>
-    );
-  }
+  const navigationProps = { entries, locale, path, hash, preview, onNavigate: handleNavigation };
+  const settingsProps = {
+    locale,
+    locales,
+    theme,
+    path,
+    desktopLanguageOpen,
+    onLanguageChange: setDesktopLanguageOpen,
+    onMobileFocus: () => mobileMenu.current?.focus({ preventScroll: true }),
+  };
   return (
     <TooltipProvider delayDuration={450}>
       <div className="app-shell" onClick={followPreviewAnchor}>
@@ -314,8 +376,8 @@ export function Shell({
               >
                 <span>DinoWiki</span>
               </Link>
-              {nav(true)}
-              {settings(true)}
+              <Navigation placement="topbar" {...navigationProps} />
+              <Settings placement="topbar" {...settingsProps} />
             </div>
             <div
               ref={mobile}
@@ -349,12 +411,11 @@ export function Shell({
                   matchMedia(desktopQuery).matches
                 ) {
                   event.preventDefault();
-                  const destination =
-                    target === 'content'
-                      ? main.current
-                      : matchMedia(desktopQuery).matches
-                        ? desktopBrand.current
-                        : mobileMenu.current;
+                  let destination: HTMLElement | null = main.current;
+                  if (target !== 'content')
+                    destination = matchMedia(desktopQuery).matches
+                      ? desktopBrand.current
+                      : mobileMenu.current;
                   destination?.focus({ preventScroll: true });
                 }
               }}
@@ -374,8 +435,8 @@ export function Shell({
                   </Button>
                 </Dialog.Close>
               </div>
-              {nav()}
-              {settings()}
+              <Navigation placement="drawer" {...navigationProps} />
+              <Settings placement="drawer" {...settingsProps} />
             </Dialog.Content>
           </Dialog.Portal>
         </Dialog.Root>

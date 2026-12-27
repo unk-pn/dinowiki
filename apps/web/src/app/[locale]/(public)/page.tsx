@@ -15,7 +15,11 @@ import { DinoPreview } from '../dino-preview';
 
 const genus = 'Therizinosaurus';
 
-async function Preview({ locale }: { locale: PaleoLanguage }) {
+interface PreviewProps {
+  locale: PaleoLanguage;
+}
+
+async function Preview({ locale }: PreviewProps) {
   await connection();
   const queryClient = getQueryClient();
   await queryClient.prefetchQuery(paleoQueries.genus(genus, locale));

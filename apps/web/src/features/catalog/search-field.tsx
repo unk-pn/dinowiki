@@ -3,10 +3,9 @@ import type { ComponentProps, ReactNode } from 'react';
 
 import { Input } from '@/shared/components/ui/input';
 
-export function SearchField({
-  action,
-  ...props
-}: ComponentProps<'input'> & { action?: ReactNode }) {
+type SearchFieldProps = ComponentProps<'input'> & { action?: ReactNode };
+
+export function SearchField({ action, ...props }: SearchFieldProps) {
   return (
     <div className="relative mt-2">
       <Search

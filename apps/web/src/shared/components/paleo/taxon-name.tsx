@@ -1,15 +1,22 @@
+interface TaxonNameProps {
+  displayName: string;
+  genus: string;
+  primaryClassName?: string;
+  inline?: boolean;
+}
+
 export function TaxonName({
   displayName,
   genus,
   primaryClassName,
   inline = false,
-}: {
-  displayName: string;
-  genus: string;
-  primaryClassName?: string;
-  inline?: boolean;
-}) {
+}: TaxonNameProps) {
   const translated = displayName && displayName !== genus;
+  let canonicalClassName = primaryClassName;
+  if (translated)
+    canonicalClassName = inline
+      ? 'font-normal text-muted-foreground'
+      : 'block text-base font-normal text-muted-foreground';
   return (
     <>
       {translated ? (
@@ -18,16 +25,7 @@ export function TaxonName({
           {inline && ' '}
         </span>
       ) : null}
-      <i
-        lang="la"
-        className={
-          translated
-            ? inline
-              ? 'font-normal text-muted-foreground'
-              : 'block text-base font-normal text-muted-foreground'
-            : primaryClassName
-        }
-      >
+      <i lang="la" className={canonicalClassName}>
         {genus}
       </i>
     </>

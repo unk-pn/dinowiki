@@ -7,7 +7,7 @@ import type { ListGeneraResponse } from '@dinowiki/contracts';
 import messages from '@/i18n/messages/en.json';
 import { disposers, setupDom } from '@/shared/testing/test-utils';
 
-function list(genus: string) {
+function list(genus: string, total = 1) {
   return {
     items: genus
       ? [
@@ -30,17 +30,23 @@ function list(genus: string) {
       : [],
     page: 1,
     pageSize: 24,
-    total: genus ? 1 : 0,
+    total: genus ? total : 0,
   } satisfies ListGeneraResponse;
 }
 
 interface CatalogOptions {
+  total?: number;
+  gcTime?: number;
+  historyState?: unknown;
   initialQuery?: string;
   delayedQuery?: string;
   failOnce?: string;
 }
 
 export async function renderCatalog({
+  total = 1,
+  gcTime = Infinity,
+  historyState = null,
   initialQuery = '',
   delayedQuery,
   failOnce,
@@ -50,20 +56,26 @@ export async function renderCatalog({
     'http://localhost/en/catalog?' +
       (initialQuery ? new URLSearchParams({ q: initialQuery }) : 'page=2')
   );
+  history.replaceState(historyState, '');
   const late = Promise.withResolvers<Response>();
   disposers.push(() => {
     late.resolve(Response.json(list('')));
   });
+  let failRefresh = false;
   const calls: string[] = [];
   const request = spyOn(globalThis, 'fetch').mockImplementation(
     Object.assign(
       async (input: RequestInfo | URL) => {
         const q = new URL(String(input)).searchParams.get('q') ?? '';
         calls.push(q);
+        if (failRefresh) {
+          failRefresh = false;
+          return new Response('bad', { status: 400 });
+        }
         if (q === delayedQuery) return late.promise;
         if (q === failOnce && calls.filter((value) => value === q).length === 1)
           return new Response('bad', { status: 400 });
-        return Response.json(list(q === failOnce ? '' : q || 'Initial'));
+        return Response.json(list(q === failOnce ? '' : q || 'Initial', total));
       },
       { preconnect: fetch.preconnect }
     )
@@ -79,7 +91,7 @@ export async function renderCatalog({
   const { TooltipProvider } = await import('@/shared/components/ui/tooltip');
   const { Catalog } = await import('./catalog');
   const client = new QueryClient({
-    defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+    defaultOptions: { queries: { retry: false, gcTime } },
   });
   const clock = install({ toFake: ['setTimeout', 'clearTimeout'] });
   let fake = true;
@@ -123,6 +135,13 @@ export async function renderCatalog({
     change,
     fireEvent,
     advance,
+    async refreshWithError() {
+      failRefresh = true;
+      await act(async () => {
+        await client.invalidateQueries();
+      });
+      await advance(1);
+    },
     resolveLate(genus: string) {
       late.resolve(Response.json(list(genus)));
     },

@@ -24,6 +24,8 @@ import {
 export function Controls() {
   const t = useTranslations('Design');
   const [valid, setValid] = useState<boolean | null>(null);
+  let message = '';
+  if (valid !== null) message = valid ? t('ok') : t('invalid');
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <form
@@ -45,7 +47,7 @@ export function Controls() {
           onChange={() => setValid(null)}
         />
         <p id="result" role="status" className="caption my-2 min-h-5">
-          {valid === null ? '' : valid ? t('ok') : t('invalid')}
+          {message}
         </p>
         <div className="flex flex-wrap gap-2">
           <Button>{t('check')}</Button>

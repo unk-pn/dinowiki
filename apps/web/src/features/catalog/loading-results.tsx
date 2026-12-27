@@ -25,15 +25,13 @@ export function CatalogSkeleton() {
   );
 }
 
-export function CatalogLoading({
-  label,
-  search,
-  results,
-}: {
+interface CatalogLoadingProps {
   label: string;
   search: string;
   results: string;
-}) {
+}
+
+export function CatalogLoading({ label, search, results }: CatalogLoadingProps) {
   return (
     <>
       <div className="reading mb-8">

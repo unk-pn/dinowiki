@@ -8,11 +8,9 @@ export const DialogTrigger = Primitive.Trigger;
 export const DialogClose = Primitive.Close;
 export const DialogTitle = Primitive.Title;
 export const DialogDescription = Primitive.Description;
-export function DialogContent({
-  className,
-  overlayClassName,
-  ...props
-}: ComponentProps<typeof Primitive.Content> & { overlayClassName?: string }) {
+type DialogContentProps = ComponentProps<typeof Primitive.Content> & { overlayClassName?: string };
+
+export function DialogContent({ className, overlayClassName, ...props }: DialogContentProps) {
   return (
     <Primitive.Portal>
       <Primitive.Overlay className={cn('veil fixed inset-0 z-40 bg-black/45', overlayClassName)} />

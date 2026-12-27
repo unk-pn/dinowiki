@@ -15,7 +15,11 @@ import { paleoQueries } from '@/shared/lib/paleo-queries';
 
 import { GenusFigure } from './genus-figure';
 
-function LoadingResults({ label }: { label: string }) {
+interface LoadingResultsProps {
+  label: string;
+}
+
+function LoadingResults({ label }: LoadingResultsProps) {
   return (
     <div role="status" className="space-y-4">
       <p className="caption text-muted-foreground">{label}</p>
@@ -35,7 +39,7 @@ function httpLink(value: string | null): string | undefined {
   return undefined;
 }
 
-function Reference({ source }: { source: GenusReference }) {
+function formatReference(source: GenusReference) {
   const url =
     httpLink(source.url) ?? (source.doi ? 'https://doi.org/' + encodeURI(source.doi) : undefined);
   const citation = [
@@ -49,23 +53,18 @@ function Reference({ source }: { source: GenusReference }) {
     source.pages,
     source.isbn,
   ]
-    .filter(Boolean)
+    .filter((value) => value !== null && value !== '')
     .join(' · ');
-  if (!citation && !url) return null;
-  return (
-    <li>
-      {url ? (
-        <a className="text-link break-words" href={url}>
-          {citation || source.doi || url}
-        </a>
-      ) : (
-        citation
-      )}
-    </li>
-  );
+  if (!citation && !url) return undefined;
+  return { id: source.id, url, label: citation || source.doi || url };
 }
 
-export function GenusRecord({ locale, genus }: { locale: PaleoLanguage; genus: string }) {
+interface GenusRecordProps {
+  locale: PaleoLanguage;
+  genus: string;
+}
+
+export function GenusRecord({ locale, genus }: GenusRecordProps) {
   const t = useTranslations('Catalog');
   const query = useQuery(paleoQueries.genus(genus, locale));
   const data = query.data;
@@ -87,21 +86,7 @@ export function GenusRecord({ locale, genus }: { locale: PaleoLanguage; genus: s
     );
   }
   const work = getGenusImagery(data.genus);
-  const references = data.references.filter((source) =>
-    [
-      source.title,
-      source.authors,
-      source.year,
-      source.journal,
-      source.book,
-      source.volume,
-      source.issue,
-      source.pages,
-      source.doi,
-      source.isbn,
-      httpLink(source.url),
-    ].some(Boolean)
-  );
+  const references = data.references.map(formatReference).filter((source) => source !== undefined);
   return (
     <div className="space-y-6">
       <Link href="/catalog" className="text-link ui-m">
@@ -129,7 +114,15 @@ export function GenusRecord({ locale, genus }: { locale: PaleoLanguage; genus: s
           </h2>
           <ul className="body-s list-disc space-y-3 pl-5">
             {references.map((source) => (
-              <Reference key={source.id} source={source} />
+              <li key={source.id}>
+                {source.url ? (
+                  <a className="text-link break-words" href={source.url}>
+                    {source.label}
+                  </a>
+                ) : (
+                  source.label
+                )}
+              </li>
             ))}
           </ul>
         </section>

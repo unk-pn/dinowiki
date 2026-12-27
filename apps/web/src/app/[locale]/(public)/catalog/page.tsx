@@ -11,13 +11,12 @@ import { routing } from '@/i18n/routing';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 import { getQueryClient } from '@/shared/lib/query-client';
 
-async function Results({
-  locale,
-  searchParams,
-}: {
+interface ResultsProps {
   locale: PaleoLanguage;
   searchParams: PageProps<'/[locale]/catalog'>['searchParams'];
-}) {
+}
+
+async function Results({ locale, searchParams }: ResultsProps) {
   const { q, page } = await searchParams;
   const initial = parseCatalogParams([q ?? []].flat(), [page ?? []].flat());
   const client = getQueryClient();

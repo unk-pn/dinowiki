@@ -246,3 +246,35 @@ test('keeps a pending search when clicking the current catalog URL', async ({ pa
   await expect(page.getByRole('link', { name: /Tyrannosaurus/ }).first()).toBeVisible();
   await expect(page.getByRole('textbox')).toHaveValue('Tyranno');
 });
+
+test('keeps shell focus and the applied query across layout and locale changes', async ({
+  page,
+  browserName,
+}) => {
+  await ready(page, '/en/catalog?q=saurus&page=2');
+  const header = page.getByRole('banner');
+  await expect(header.getByRole('link', { name: 'Catalogue' })).toHaveAttribute(
+    'aria-current',
+    'page'
+  );
+  await expect(header.getByRole('link', { name: 'Home', exact: true })).not.toHaveAttribute(
+    'aria-current'
+  );
+  const tabLinks = browserName === 'webkit' && process.platform === 'darwin';
+  await page.keyboard.press(tabLinks ? 'Alt+Tab' : 'Tab');
+  await expect(page.getByRole('link', { name: en.Shell.skip })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+  await header.getByRole('button', { name: /English/ }).click();
+  await page.setViewportSize({ width: 1023, height: 420 });
+  const menu = page.getByRole('button', { name: 'Open menu' });
+  await expect(menu).toBeFocused();
+  await menu.press('Enter');
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /English/ })
+    .click();
+  await page.getByRole('menuitem', { name: 'Русский' }).click();
+  await expect(page).toHaveURL(/\/ru\/catalog\?q=saurus&page=2$/);
+  await expect(page.getByRole('textbox')).toHaveValue('saurus');
+});

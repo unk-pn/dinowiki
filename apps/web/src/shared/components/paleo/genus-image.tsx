@@ -5,13 +5,18 @@ import { useState } from 'react';
 
 import type { GenusImagery } from '@/shared/lib/genus-imagery';
 
-export function GenusImage({
-  work,
-  size = 'card',
-}: {
+interface GenusImageProps {
   work: GenusImagery;
   size?: 'card' | 'detail' | 'lightbox';
-}) {
+}
+
+const imageSizes = {
+  card: 'auto, (max-width: 640px) calc(100vw - 56px), 280px',
+  detail: '(max-width: 640px) calc(100vw - 40px), 640px',
+  lightbox: '(max-width: 1024px) calc(100vw - 56px), 960px',
+};
+
+export function GenusImage({ work, size = 'card' }: GenusImageProps) {
   const t = useTranslations('Catalog');
   const [failed, setFailed] = useState(false);
   const detail = size !== 'card';
@@ -33,13 +38,7 @@ export function GenusImage({
         <img
           src={work.variants[0].src}
           srcSet={variants.map(({ src, width }) => `${src} ${width}w`).join(', ')}
-          sizes={
-            size === 'lightbox'
-              ? '(max-width: 1024px) calc(100vw - 56px), 960px'
-              : detail
-                ? '(max-width: 640px) calc(100vw - 40px), 640px'
-                : 'auto, (max-width: 640px) calc(100vw - 56px), 280px'
-          }
+          sizes={imageSizes[size]}
           width={work.width}
           height={work.height}
           alt={detail ? t('imageDescription', { species: work.species }) : ''}

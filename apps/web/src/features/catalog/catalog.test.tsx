@@ -43,6 +43,8 @@ test('ignores a late response from a previous search', async () => {
   });
   change('Aard');
   await advance(300);
+  expect(view.getByRole('status').textContent).toContain(messages.Catalog.updating);
+  expect(view.getByText('Initial')).toBeDefined();
   change('Tyranno');
   await advance(300);
   await advance(1);
@@ -92,3 +94,86 @@ test('cancels pending navigation on unmount', async () => {
   expect(location.search).toBe('?page=2');
   expect(calls).toEqual(['']);
 });
+
+test('keeps the displayed search, count and links through a prolonged failure', async () => {
+  const { view, change, advance, calls, retry } = await renderCatalog({
+    initialQuery: 'old',
+    total: 50,
+    failOnce: 'none',
+    gcTime: 1000,
+  });
+  const next = view.getByRole('link', { name: messages.Catalog.next });
+  expect(next.getAttribute('href')).toBe('/en/catalog?q=old&page=2');
+  change('none');
+  await advance(300);
+  await advance(1001);
+  expect(location.search).toBe('?q=none');
+  expect(view.getByRole('alert').textContent).toBe(messages.Catalog.error);
+  expect(view.getByRole('status').textContent).toContain('Genera found: 50');
+  expect(view.getByRole('link', { name: messages.Catalog.next })).toBe(next);
+  expect(next.getAttribute('href')).toBe('/en/catalog?q=old&page=2');
+  await retry();
+  await view.findByText(messages.Catalog.empty);
+  expect(view.queryByRole('alert')).toBeNull();
+  expect(view.queryByRole('link', { name: messages.Catalog.next })).toBeNull();
+  expect(calls).toEqual(['old', 'none', 'none']);
+});
+
+test('distinguishes initial loading from an interrupted update', async () => {
+  const { view, change, advance, resolveLate, calls } = await renderCatalog({
+    initialQuery: 'first',
+    delayedQuery: 'first',
+  });
+  expect(view.getByRole('status').textContent).toBe(messages.Catalog.loading);
+  expect(view.queryByRole('alert')).toBeNull();
+  change('second');
+  await advance(301);
+  await advance(1);
+  resolveLate('first');
+  await advance(1);
+  expect(view.getByText('second')).toBeDefined();
+  expect(view.queryByText('first')).toBeNull();
+  expect(calls).toEqual(['first', 'second']);
+});
+
+test('retains the current result on a same-key refresh failure', async () => {
+  const { view, refreshWithError, calls, retry } = await renderCatalog({ initialQuery: 'Aard' });
+  await refreshWithError();
+  expect(view.getByRole('alert').textContent).toBe(messages.Catalog.error);
+  expect(view.getByText('Aard')).toBeDefined();
+  await retry();
+  await view.findByText('Aard');
+  expect(view.queryByRole('alert')).toBeNull();
+  expect(calls).toEqual(['Aard', 'Aard', 'Aard']);
+});
+
+test('shows only an error on initial failure until retry', async () => {
+  const { view, advance, retry, calls } = await renderCatalog({
+    initialQuery: 'none',
+    failOnce: 'none',
+  });
+  await advance(1);
+  expect(view.getByRole('alert').textContent).toBe(messages.Catalog.error);
+  expect(view.queryByText(messages.Catalog.empty)).toBeNull();
+  await retry();
+  await view.findByText(messages.Catalog.empty);
+  expect(calls).toEqual(['none', 'none']);
+});
+
+for (const historyState of [
+  null,
+  42,
+  { router: 'kept' },
+  { dinowikiCatalogEntry: 42, router: 'kept' },
+  { dinowikiCatalogEntry: 'valid', router: 'kept' },
+]) {
+  test('initializes the position key for ' + JSON.stringify(historyState), async () => {
+    await renderCatalog({ historyState });
+    const state: unknown = history.state;
+    expect(state).toMatchObject({ dinowikiCatalogEntry: expect.any(String) });
+    if (historyState && typeof historyState === 'object') {
+      expect(state).toMatchObject({ router: 'kept' });
+      if (historyState.dinowikiCatalogEntry === 'valid') expect(state).toEqual(historyState);
+    }
+  });
+}

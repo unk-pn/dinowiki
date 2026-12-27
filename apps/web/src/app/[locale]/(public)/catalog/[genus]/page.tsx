@@ -12,7 +12,9 @@ import { getQueryClient } from '@/shared/lib/query-client';
 // Resolve notFound before the response starts streaming.
 export const instant = false;
 
-async function Record({ params }: Pick<PageProps<'/[locale]/catalog/[genus]'>, 'params'>) {
+type RecordProps = Pick<PageProps<'/[locale]/catalog/[genus]'>, 'params'>;
+
+async function Record({ params }: RecordProps) {
   const { locale, genus } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const client = getQueryClient();

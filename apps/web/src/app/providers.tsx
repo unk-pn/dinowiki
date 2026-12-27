@@ -6,7 +6,11 @@ import type { ReactNode } from 'react';
 
 import { getQueryClient } from '@/shared/lib/query-client';
 
-export function Providers({ children }: { children: ReactNode }) {
+interface ProvidersProps {
+  children: ReactNode;
+}
+
+export function Providers({ children }: ProvidersProps) {
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
       <QueryClientProvider client={getQueryClient()}>{children}</QueryClientProvider>

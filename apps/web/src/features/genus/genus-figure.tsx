@@ -7,17 +7,14 @@ import { TaxonName } from '@/shared/components/paleo/taxon-name';
 import { ImageLightbox } from '@/shared/components/ui/image-lightbox';
 import type { GenusImagery } from '@/shared/lib/genus-imagery';
 
-export function GenusFigure({
-  work,
-  locale,
-  displayName,
-  genus,
-}: {
+interface GenusFigureProps {
   work: GenusImagery;
   locale: PaleoLanguage;
   displayName: string;
   genus: string;
-}) {
+}
+
+export function GenusFigure({ work, locale, displayName, genus }: GenusFigureProps) {
   const t = useTranslations('Catalog');
   const caption = (
     <figcaption className="caption space-y-1 text-muted-foreground">

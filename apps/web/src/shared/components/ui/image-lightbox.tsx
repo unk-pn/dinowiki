@@ -6,19 +6,21 @@ import type { ReactNode } from 'react';
 import { Button } from './button';
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from './dialog';
 
+interface ImageLightboxProps {
+  title: ReactNode;
+  triggerLabel: string;
+  closeLabel: string;
+  thumbnail: ReactNode;
+  children: ReactNode;
+}
+
 export function ImageLightbox({
   title,
   triggerLabel,
   closeLabel,
   thumbnail,
   children,
-}: {
-  title: ReactNode;
-  triggerLabel: string;
-  closeLabel: string;
-  thumbnail: ReactNode;
-  children: ReactNode;
-}) {
+}: ImageLightboxProps) {
   return (
     <Dialog>
       <DialogTrigger aria-label={triggerLabel} className="block w-full cursor-zoom-in rounded-sm">
