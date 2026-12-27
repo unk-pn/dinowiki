@@ -3,12 +3,11 @@ import { notFound } from 'next/navigation';
 import { hasLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 
+import { GenusRecord } from '@/features/genus';
 import { routing } from '@/i18n/routing';
-import { PaleoHttpError } from '@/lib/paleo-api';
-import { paleoQueries } from '@/lib/paleo-queries';
-import { getQueryClient } from '@/lib/query-client';
-
-import { GenusRecord } from './record';
+import { PaleoHttpError } from '@/shared/lib/paleo-api';
+import { paleoQueries } from '@/shared/lib/paleo-queries';
+import { getQueryClient } from '@/shared/lib/query-client';
 
 // Resolve notFound before the response starts streaming.
 export const instant = false;

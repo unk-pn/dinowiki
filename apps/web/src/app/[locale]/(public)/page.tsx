@@ -8,8 +8,8 @@ import { Suspense } from 'react';
 import type { PaleoLanguage } from '@dinowiki/contracts';
 
 import { routing } from '@/i18n/routing';
-import { paleoQueries } from '@/lib/paleo-queries';
-import { getQueryClient } from '@/lib/query-client';
+import { paleoQueries } from '@/shared/lib/paleo-queries';
+import { getQueryClient } from '@/shared/lib/query-client';
 
 import { DinoPreview } from '../dino-preview';
 

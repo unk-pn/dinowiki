@@ -1,8 +1,11 @@
-import { expect, test } from 'bun:test';
+import { afterEach, expect, test } from 'bun:test';
 
 import messages from '@/i18n/messages/en.json';
+import { cleanupDom } from '@/shared/testing/test-utils';
 
 import { renderCatalog } from './test-utils';
+
+afterEach(cleanupDom);
 
 test('debounces successive edits and resets pagination', async () => {
   const { change, advance, calls } = await renderCatalog();

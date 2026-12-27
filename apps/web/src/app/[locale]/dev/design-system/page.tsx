@@ -2,7 +2,7 @@ import { CircleCheck, CircleX, Feather, Info, TriangleAlert } from 'lucide-react
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@/shared/components/ui/separator';
 
 import { AppShell } from '../../app-shell';
 import { Controls } from './controls';

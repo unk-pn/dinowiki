@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from 'next/server';
 import { hasLocale } from 'next-intl';
 import createMiddleware from 'next-intl/middleware';
 
-import { paleoApi, PaleoHttpError } from '@/lib/paleo-api';
+import { paleoApi, PaleoHttpError } from '@/shared/lib/paleo-api';
 
 import { routing } from './i18n/routing';
 

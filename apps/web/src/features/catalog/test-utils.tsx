@@ -5,8 +5,7 @@ import { install } from '@sinonjs/fake-timers';
 import type { ListGeneraResponse } from '@dinowiki/contracts';
 
 import messages from '@/i18n/messages/en.json';
-
-import { disposers, setupDom } from '../../test-utils';
+import { disposers, setupDom } from '@/shared/testing/test-utils';
 
 function list(genus: string) {
   return {
@@ -77,7 +76,7 @@ export async function renderCatalog({
   const { default: userEvent } = await import('@testing-library/user-event');
   const { NextIntlClientProvider } = await import('next-intl');
   const { QueryClient, QueryClientProvider } = await import('@tanstack/react-query');
-  const { TooltipProvider } = await import('@/components/ui/tooltip');
+  const { TooltipProvider } = await import('@/shared/components/ui/tooltip');
   const { Catalog } = await import('./catalog');
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false, gcTime: Infinity } },

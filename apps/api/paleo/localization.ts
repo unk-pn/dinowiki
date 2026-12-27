@@ -20,8 +20,8 @@ export type LocalizedEntity<S extends EntitySection> = DeepReadonly<
   EntityBySection[S] & { displayName: string }
 >;
 
-export const translationStatuses = ['machine-translated', 'reviewed', 'rejected'] as const;
-export interface Translation {
+const translationStatuses = ['machine-translated', 'reviewed', 'rejected'] as const;
+interface Translation {
   text: string;
   sourceHash: string;
   status: (typeof translationStatuses)[number];

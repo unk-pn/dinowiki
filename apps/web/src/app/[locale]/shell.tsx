@@ -18,9 +18,9 @@ import { Dialog, DropdownMenu } from 'radix-ui';
 import { type MouseEvent, type ReactNode, Suspense, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
-import { Button } from '@/components/ui/button';
-import { TooltipProvider } from '@/components/ui/tooltip';
 import { announceNavigation, Link } from '@/i18n/navigation';
+import { Button } from '@/shared/components/ui/button';
+import { TooltipProvider } from '@/shared/components/ui/tooltip';
 
 const icons = {
   home: House,

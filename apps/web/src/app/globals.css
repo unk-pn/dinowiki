@@ -551,7 +551,7 @@ html[data-reveal] :is([data-slot='button'], .control, .text-link, a[hreflang]) {
   min-block-size: 5rem;
 }
 
-.catalog-card-media .genus-image {
+.genus-image.genus-image-card {
   block-size: 100%;
 }
 
@@ -578,6 +578,6 @@ html[data-reveal] :is([data-slot='button'], .control, .text-link, a[hreflang]) {
   object-fit: contain;
 }
 
-.image-lightbox .genus-image {
+.genus-image.genus-image-lightbox {
   max-block-size: 64dvh;
 }

@@ -4,7 +4,7 @@ import type { OpenPaleoDataset } from '@open-paleo/types';
 
 import { catalogKey } from './catalog';
 import { loadPaleo, readDataset } from './load';
-import { createLocalization, type Translation } from './localization';
+import { createLocalization } from './localization';
 import { sourceHash, specimenSourceHash } from './source-hash';
 
 function required<T>(value: T | null | undefined, key: string): T {
@@ -65,8 +65,8 @@ function dataset(): OpenPaleoDataset {
 function translation(
   original: string,
   text: string,
-  status: Translation['status'] = 'machine-translated'
-): Translation {
+  status: 'machine-translated' | 'reviewed' | 'rejected' = 'machine-translated'
+) {
   return { text, sourceHash: sourceHash(original), status };
 }
 

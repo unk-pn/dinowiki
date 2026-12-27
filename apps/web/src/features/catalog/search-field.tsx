@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react';
 import type { ComponentProps, ReactNode } from 'react';
 
-import { Input } from '@/components/ui/input';
+import { Input } from '@/shared/components/ui/input';
 
 export function SearchField({
   action,

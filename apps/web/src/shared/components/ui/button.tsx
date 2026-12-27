@@ -2,7 +2,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { Slot } from 'radix-ui';
 import type * as React from 'react';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
 
 const buttonVariants = cva(
   'ui-m inline-flex max-w-full items-center justify-center rounded-lg border border-transparent select-none disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
@@ -61,4 +61,4 @@ function Button({
   );
 }
 
-export { Button, buttonVariants };
+export { Button };

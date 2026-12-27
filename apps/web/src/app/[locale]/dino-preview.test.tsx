@@ -1,9 +1,10 @@
-import { expect, spyOn, test } from 'bun:test';
+import { afterEach, expect, spyOn, test } from 'bun:test';
 
 import en from '@/i18n/messages/en.json';
 import ru from '@/i18n/messages/ru.json';
+import { cleanupDom, disposers, setupDom } from '@/shared/testing/test-utils';
 
-import { disposers, setupDom } from './test-utils';
+afterEach(cleanupDom);
 
 for (const locale of ['en', 'ru'] as const) {
   for (const genus of ['Therizinosaurus', 'Aardonyx']) {

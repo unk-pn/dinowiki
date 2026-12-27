@@ -6,13 +6,10 @@ import { Suspense } from 'react';
 
 import type { PaleoLanguage } from '@dinowiki/contracts';
 
+import { Catalog, CatalogLoading, pageSize, parseCatalogParams } from '@/features/catalog';
 import { routing } from '@/i18n/routing';
-import { paleoQueries } from '@/lib/paleo-queries';
-import { getQueryClient } from '@/lib/query-client';
-
-import { Catalog } from './catalog';
-import { CatalogLoading } from './loading-results';
-import { pageSize, parseCatalogParams } from './params';
+import { paleoQueries } from '@/shared/lib/paleo-queries';
+import { getQueryClient } from '@/shared/lib/query-client';
 
 async function Results({
   locale,

@@ -6,7 +6,7 @@ import { paleoApi } from './paleo-api';
 
 type CatalogParams = Omit<ListGeneraQuery, 'lang'>;
 
-export const paleoKeys = {
+const paleoKeys = {
   genera: (lang: PaleoLanguage, params: CatalogParams = {}) =>
     ['paleo', 'genera', { ...params, lang }] as const,
   genus: (name: string, lang: PaleoLanguage) => ['paleo', 'genus', name, lang] as const,

@@ -1,21 +1,8 @@
-import { Label } from '@/components/ui/label';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Label } from '@/shared/components/ui/label';
+import { Skeleton } from '@/shared/components/ui/skeleton';
 
 import { pageSize } from './params';
 import { SearchField } from './search-field';
-
-export function LoadingResults({ label }: { label: string }) {
-  return (
-    <div role="status" className="space-y-4">
-      <p className="caption text-muted-foreground">{label}</p>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 6 }, (_, index) => (
-          <Skeleton key={index} className="h-20" />
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export function CatalogSkeleton() {
   return (

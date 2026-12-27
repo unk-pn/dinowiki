@@ -6,7 +6,7 @@ import { useTheme } from 'next-themes';
 import { useRef, useSyncExternalStore } from 'react';
 import { flushSync } from 'react-dom';
 
-import { Button } from '@/components/ui/button';
+import { Button } from '@/shared/components/ui/button';
 
 const subscribe = () => () => {};
 const getSnapshot = () => true;

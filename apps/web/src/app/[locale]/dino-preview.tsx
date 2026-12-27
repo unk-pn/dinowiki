@@ -6,9 +6,9 @@ import { useTranslations } from 'next-intl';
 
 import type { PaleoLanguage } from '@dinowiki/contracts';
 
-import { Button } from '@/components/ui/button';
-import { PaleoConfigurationError, PaleoHttpError } from '@/lib/paleo-api';
-import { paleoQueries } from '@/lib/paleo-queries';
+import { Button } from '@/shared/components/ui/button';
+import { PaleoConfigurationError, PaleoHttpError } from '@/shared/lib/paleo-api';
+import { paleoQueries } from '@/shared/lib/paleo-queries';
 
 export function DinoPreview({ genus, locale }: { genus: string; locale: PaleoLanguage }) {
   const t = useTranslations('Preview');

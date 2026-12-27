@@ -1,8 +1,6 @@
-import { afterEach } from 'bun:test';
-
 import { JSDOM } from 'jsdom';
 export const disposers: Array<() => void | Promise<void>> = [];
-afterEach(async () => {
+export async function cleanupDom() {
   const errors: unknown[] = [];
   for (const dispose of disposers.splice(0).reverse()) {
     try {
@@ -12,9 +10,10 @@ afterEach(async () => {
     }
   }
   if (errors.length) throw new AggregateError(errors, 'DOM cleanup failed');
-});
+}
 
 export function setupDom(url: string) {
+  if (disposers.length) throw new Error('Unreleased DOM resources before ' + url);
   const dom = new JSDOM('<body/>', { url, pretendToBeVisual: true });
   const previous = new Map<string, PropertyDescriptor | undefined>();
   disposers.push(() => {

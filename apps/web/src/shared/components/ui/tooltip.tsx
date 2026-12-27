@@ -2,7 +2,7 @@
 import { Tooltip as Primitive } from 'radix-ui';
 import type { ComponentProps } from 'react';
 
-import { cn } from '@/lib/utils';
+import { cn } from '@/shared/lib/utils';
 export const Tooltip = Primitive.Root;
 export const TooltipTrigger = Primitive.Trigger;
 export const TooltipProvider = Primitive.Provider;

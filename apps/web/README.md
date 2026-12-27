@@ -19,8 +19,8 @@ Open [the English preview](http://localhost:3000/en) or [the Russian preview](ht
 ## Frontend conventions
 
 - Locale routes live under `src/app/[locale]`. Edit interface messages in `src/i18n/messages/en.json` and `ru.json`. Scientific text and vocabulary come from Express with the same `lang`.
-- shadcn/ui uses the workspace's `components.json`, Tailwind CSS v4 tokens in `src/app/globals.css`, and components under `src/components/ui`. Light and dark tokens follow the class managed by next-themes. The initial theme follows the system until the first manual toggle. The Sun/Moon button switches to the indicated theme and next-themes remembers that choice.
-- `src/lib/paleo-api.ts` validates successful JSON once with the matching schema from `@dinowiki/contracts` before returning data to Query or the document proxy. `PaleoContractError` distinguishes malformed JSON (`json`) from a schema mismatch (`schema`). Neither triggers an automatic retry. `PaleoHttpError` retains the status even for unreadable bodies. Only a valid error envelope with HTTP 404 and `not_found` identifies a missing genus. Render localized messages without server or validator details.
+- shadcn/ui uses the workspace's `components.json`, Tailwind CSS v4 tokens in `src/app/globals.css`, and components under `src/shared/components/ui`. Light and dark tokens follow the class managed by next-themes. The initial theme follows the system until the first manual toggle. The Sun/Moon button switches to the indicated theme and next-themes remembers that choice.
+- `src/shared/lib/paleo-api.ts` validates successful JSON once with the matching schema from `@dinowiki/contracts` before returning data to Query or the document proxy. `PaleoContractError` distinguishes malformed JSON (`json`) from a schema mismatch (`schema`). Neither triggers an automatic retry. `PaleoHttpError` retains the status even for unreadable bodies. Only a valid error envelope with HTTP 404 and `not_found` identifies a missing genus. Render localized messages without server or validator details.
 - Use `paleoQueries` for the public genera list, genus detail, metadata and vocabulary requests. Each factory uses a locale-specific key, includes its request parameters and forwards the query's cancellation signal.
 - For a server-rendered query, use a fresh server QueryClient, prefetch with the same options used by the client, and pass the dehydrated state through `HydrationBoundary`. The preview demonstrates this pattern. The browser reuses one QueryClient. Data stays fresh for 15 minutes and inactive browser entries stay cached for one hour. The server makes one attempt. The browser retries network errors and HTTP 5xx once.
 
@@ -70,3 +70,17 @@ Run from the repository root with the locked Bun version. After
 Axe checks navigation names and ARIA attributes. All selected rules are
 blocking. The language button's accessible name must include both its visible
 label and localized purpose in the desktop header and mobile drawer.
+
+## Feature boundaries
+
+The catalog and genus routes compose their respective features through
+`@/features/catalog` and `@/features/genus`. Keep route metadata, server data loading,
+hydration and the shell in app. The features cannot import one another, even for types.
+Use direct local imports within a feature. Shared scientific components belong in
+`src/shared/components/paleo` when both areas need them.
+
+Run `bun run lint:architecture` from the repository root. Review the entry contracts
+in `scripts/architecture-web.mjs` and their fixtures when changing public exports.
+Keep client directives on the interactive implementations. Use literal paths in production `import()` calls.
+The check follows local CSS imports and rejects cycles. Review selector scope and
+context values separately.

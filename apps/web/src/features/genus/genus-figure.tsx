@@ -2,11 +2,10 @@ import { useTranslations } from 'next-intl';
 
 import type { PaleoLanguage } from '@dinowiki/contracts';
 
-import { ImageLightbox } from '@/components/ui/image-lightbox';
-import type { GenusImagery } from '@/lib/genus-imagery';
-
-import { GenusImage } from '../genus-image';
-import { TaxonName } from '../taxon-name';
+import { GenusImage } from '@/shared/components/paleo/genus-image';
+import { TaxonName } from '@/shared/components/paleo/taxon-name';
+import { ImageLightbox } from '@/shared/components/ui/image-lightbox';
+import type { GenusImagery } from '@/shared/lib/genus-imagery';
 
 export function GenusFigure({
   work,

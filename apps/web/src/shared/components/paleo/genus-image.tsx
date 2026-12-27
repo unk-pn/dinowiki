@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import type { GenusImagery } from '@/lib/genus-imagery';
+import type { GenusImagery } from '@/shared/lib/genus-imagery';
 
 export function GenusImage({
   work,
@@ -19,7 +19,7 @@ export function GenusImage({
 
   return (
     <span
-      className="genus-image"
+      className={`genus-image genus-image-${size}`}
       style={detail ? { aspectRatio: work.width + ' / ' + work.height } : undefined}
       data-illustration={work.id}
     >

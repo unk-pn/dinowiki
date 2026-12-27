@@ -5,15 +5,28 @@ import { useTranslations } from 'next-intl';
 
 import type { GenusReference, PaleoLanguage } from '@dinowiki/contracts';
 
-import { Button } from '@/components/ui/button';
 import { Link } from '@/i18n/navigation';
-import { getGenusImagery } from '@/lib/genus-imagery';
-import { PaleoHttpError } from '@/lib/paleo-api';
-import { paleoQueries } from '@/lib/paleo-queries';
+import { TaxonName } from '@/shared/components/paleo/taxon-name';
+import { Button } from '@/shared/components/ui/button';
+import { Skeleton } from '@/shared/components/ui/skeleton';
+import { getGenusImagery } from '@/shared/lib/genus-imagery';
+import { PaleoHttpError } from '@/shared/lib/paleo-api';
+import { paleoQueries } from '@/shared/lib/paleo-queries';
 
-import { LoadingResults } from '../loading-results';
-import { TaxonName } from '../taxon-name';
 import { GenusFigure } from './genus-figure';
+
+function LoadingResults({ label }: { label: string }) {
+  return (
+    <div role="status" className="space-y-4">
+      <p className="caption text-muted-foreground">{label}</p>
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }, (_, index) => (
+          <Skeleton key={index} className="h-20" />
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function httpLink(value: string | null): string | undefined {
   if (!value || !URL.canParse(value)) return;
