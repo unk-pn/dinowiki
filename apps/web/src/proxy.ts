@@ -27,11 +27,7 @@ export default async function proxy(request: NextRequest) {
     // A direct document can start streaming before its page calls notFound().
     await paleoApi.getGenus(decodeURIComponent(key), locale, request.signal);
   } catch (error) {
-    if (
-      error instanceof PaleoHttpError &&
-      error.status === 404 &&
-      error.code === 'not_found'
-    ) {
+    if (error instanceof PaleoHttpError && error.status === 404 && error.code === 'not_found') {
       const missing = request.nextUrl.clone();
       // This descendant has no route and renders the application's 404 page.
       missing.pathname += '/not-found';

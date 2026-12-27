@@ -9,8 +9,7 @@ export interface CatalogParams {
 export function parseCatalogParams(q: string[], page: string[]): CatalogParams {
   const query = q.length === 1 ? q[0] : undefined;
   const value = page.length === 1 ? page[0] : undefined;
-  const number =
-    value !== undefined && decimalDigits.test(value) ? Number(value) : 1;
+  const number = value !== undefined && decimalDigits.test(value) ? Number(value) : 1;
   return {
     q: query?.trim().normalize('NFC') ?? '',
     page: Number.isSafeInteger(number) && number > 0 ? number : 1,

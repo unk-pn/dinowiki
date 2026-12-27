@@ -3,14 +3,7 @@ export default {
     'at-rule-no-unknown': [
       true,
       {
-        ignoreAtRules: [
-          'theme',
-          'apply',
-          'custom-variant',
-          'utility',
-          'source',
-          'reference',
-        ],
+        ignoreAtRules: ['theme', 'apply', 'custom-variant', 'utility', 'source', 'reference'],
       },
     ],
     'color-no-invalid-hex': true,

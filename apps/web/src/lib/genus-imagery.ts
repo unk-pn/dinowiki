@@ -34,8 +34,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Matthew Bonnan (Mbonnan1)',
     rights: 'PD',
     sourceFile: 'Fig_2_-_Aardonyx_life_restoration_by_Matthew_Bonnan.jpg',
-    originalSha256:
-      '19a02ff4e6bdc71eca2856b363ae5c95c0785517fa9002023a88550d87ec94b0',
+    originalSha256: '19a02ff4e6bdc71eca2856b363ae5c95c0785517fa9002023a88550d87ec94b0',
     width: 2000,
     height: 646,
     variantWidths: [320, 640, 1280],
@@ -49,8 +48,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Connor Ashbridge',
     rights: 'BY4',
     sourceFile: 'Achelousaurus_horneri.png',
-    originalSha256:
-      '79d4733bc1f94903f04128f66c3949886f0210bed8be87334b85fcdb5b472275',
+    originalSha256: '79d4733bc1f94903f04128f66c3949886f0210bed8be87334b85fcdb5b472275',
     width: 4000,
     height: 1779,
     variantWidths: [320, 640, 1280],
@@ -60,8 +58,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Mario Lanzas (Mariolanzas)',
     rights: 'SA4',
     sourceFile: 'Acrocanthosaurus_restoration.jpg',
-    originalSha256:
-      'd5289bca7846564669ebe335853f15b70b074a50e253d06d1e91d3679f212784',
+    originalSha256: 'd5289bca7846564669ebe335853f15b70b074a50e253d06d1e91d3679f212784',
     width: 1015,
     height: 369,
     variantWidths: [320, 640, 1015],
@@ -75,8 +72,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'PaleoNeolitic',
     rights: 'SA4',
     sourceFile: 'Adasaurus_Restoration.jpg',
-    originalSha256:
-      '84809e79b1c362e6f2e3c111768cdda9c280be7079020ea8ccbc98af733612a4',
+    originalSha256: '84809e79b1c362e6f2e3c111768cdda9c280be7079020ea8ccbc98af733612a4',
     width: 4489,
     height: 1854,
     variantWidths: [320, 640, 1280],
@@ -86,8 +82,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Fred Wierum',
     rights: 'SA4',
     sourceFile: 'Allosaurus_Revised.jpg',
-    originalSha256:
-      '7cdd303849dfb0fffe978afbf2c30b61ebb1c414193f11dfda3f9ee66b89df59',
+    originalSha256: '7cdd303849dfb0fffe978afbf2c30b61ebb1c414193f11dfda3f9ee66b89df59',
     width: 4570,
     height: 2093,
     variantWidths: [320, 640, 1280],
@@ -97,8 +92,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Levi bernardo',
     rights: 'SA3',
     sourceFile: 'Brachiosaurus_althi.jpg',
-    originalSha256:
-      '9351e2bb37975f7797804e6cf2cd659a66108c37667a8ba14a3c73e1c5679354',
+    originalSha256: '9351e2bb37975f7797804e6cf2cd659a66108c37667a8ba14a3c73e1c5679354',
     width: 6389,
     height: 4115,
     variantWidths: [320, 640, 1280],
@@ -108,8 +102,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'PaleoGeekSquared',
     rights: 'SA4',
     sourceFile: 'Spinosaurus_aegyptiacus_by_PaleoGeek.png',
-    originalSha256:
-      '386e47b10e03f4673b09cc9ad039cbe6ffb3c0ecaa507cec0235219bb1528acc',
+    originalSha256: '386e47b10e03f4673b09cc9ad039cbe6ffb3c0ecaa507cec0235219bb1528acc',
     width: 7066,
     height: 3975,
     variantWidths: [320, 640, 1280],
@@ -123,8 +116,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Slate Weasel',
     rights: 'PD',
     sourceFile: 'Stegosaurus_ungulatus_colored_final.png',
-    originalSha256:
-      'f9b840a8216888cdb85582e4706fd41e3827c2e9b36ba27d5d6dce06b01129f9',
+    originalSha256: 'f9b840a8216888cdb85582e4706fd41e3827c2e9b36ba27d5d6dce06b01129f9',
     width: 3597,
     height: 1843,
     variantWidths: [320, 640, 1280],
@@ -134,8 +126,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Connor Ashbridge',
     rights: 'BY4',
     sourceFile: 'Triceratops_prorsus.png',
-    originalSha256:
-      '5b49a92709bc5d14df7b59889d5435b453c2ae3e8b0e97de0992451714563655',
+    originalSha256: '5b49a92709bc5d14df7b59889d5435b453c2ae3e8b0e97de0992451714563655',
     width: 4000,
     height: 1553,
     variantWidths: [320, 640, 1280],
@@ -145,8 +136,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Steveoc 86',
     rights: 'SA4',
     sourceFile: 'Tyrannosaurus-rex-Profile-steveoc86.png',
-    originalSha256:
-      '3444980d52178a393e886092ab403b79333e543195d2dfde7172e73c98c3aa0e',
+    originalSha256: '3444980d52178a393e886092ab403b79333e543195d2dfde7172e73c98c3aa0e',
     width: 1024,
     height: 427,
     variantWidths: [320, 640, 1024],
@@ -166,16 +156,11 @@ export function getGenusImagery(genus: string) {
   function variant(width: number) {
     return { width, src: `/genera/${id}-${width}.webp` };
   }
-  const variants = [variant(first), ...rest.map(variant)] satisfies [
-    unknown,
-    ...unknown[],
-  ];
+  const variants = [variant(first), ...rest.map(variant)] satisfies [unknown, ...unknown[]];
   return {
     ...entry,
     id,
-    source:
-      'https://commons.wikimedia.org/wiki/File:' +
-      encodeURIComponent(entry.sourceFile),
+    source: 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(entry.sourceFile),
     rights: rights[entry.rights],
     variants,
   };

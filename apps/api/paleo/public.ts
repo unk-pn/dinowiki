@@ -11,9 +11,7 @@ import type { DeepReadonly } from './snapshot';
 
 type LocalizedGenus = DeepReadonly<Genus & { displayName: string }>;
 
-function summarizePeriod(
-  species: LocalizedGenus['species']
-): GenusPeriodSummary {
+function summarizePeriod(species: LocalizedGenus['species']): GenusPeriodSummary {
   const epochKeys = new Set<string>();
   const stageKeys = new Set<string>();
   const resolutionKeys = new Set<string>();
@@ -71,9 +69,7 @@ function toFindLocation(
 
   const regionCode = location.region_code ?? null;
   const regionLabel =
-    regionCode && regions && Object.hasOwn(regions, regionCode)
-      ? regions[regionCode]
-      : undefined;
+    regionCode && regions && Object.hasOwn(regions, regionCode) ? regions[regionCode] : undefined;
   const result = {
     countryCode: location.country ?? null,
     regionCode,

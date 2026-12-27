@@ -8,21 +8,12 @@ import type { PaleoLanguage } from '@dinowiki/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 
-export function DinoPreview({
-  genus,
-  locale,
-}: {
-  genus: string;
-  locale: PaleoLanguage;
-}) {
+export function DinoPreview({ genus, locale }: { genus: string; locale: PaleoLanguage }) {
   const t = useTranslations('Preview');
   const { data, error, isPending, isFetching, refetch } = useQuery(
     paleoQueries.genus(genus, locale)
   );
-  const errorKey =
-    error instanceof PaleoHttpError
-      ? (error.code ?? 'unavailable')
-      : 'unavailable';
+  const errorKey = error instanceof PaleoHttpError ? (error.code ?? 'unavailable') : 'unavailable';
 
   if (isPending) {
     return (
@@ -48,18 +39,12 @@ export function DinoPreview({
               <i>{data.genus}</i>
             </p>
           )}
-          <p className="body-m reading whitespace-pre-line">
-            {data.description}
-          </p>
+          <p className="body-m reading whitespace-pre-line">{data.description}</p>
         </div>
       )}
       {error && (
         <p role="alert" className="body-s flex items-start gap-2">
-          <CircleAlert
-            aria-hidden="true"
-            size={18}
-            className="mt-1 shrink-0 text-destructive"
-          />
+          <CircleAlert aria-hidden="true" size={18} className="mt-1 shrink-0 text-destructive" />
           {error instanceof PaleoConfigurationError
             ? t('errors.configuration')
             : t(`errors.${errorKey}`, { genus })}

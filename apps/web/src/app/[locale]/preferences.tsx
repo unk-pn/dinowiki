@@ -3,20 +3,11 @@ import { routing } from '@/i18n/routing';
 import { getTranslations } from 'next-intl/server';
 import { ThemeToggle } from './theme-toggle';
 const languageNames = { en: 'English', ru: 'Русский' };
-export async function Preferences({
-  locale,
-  href,
-}: {
-  locale: string;
-  href: string;
-}) {
+export async function Preferences({ locale, href }: { locale: string; href: string }) {
   const t = await getTranslations({ locale, namespace: 'Preview' });
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <nav
-        aria-label={t('language')}
-        className="flex min-w-0 flex-wrap items-center gap-3 ui-m"
-      >
+      <nav aria-label={t('language')} className="flex min-w-0 flex-wrap items-center gap-3 ui-m">
         {/* A locale change replaces the document, including its language and theme bootstrap. */}
         {routing.locales.map((language) => (
           <a

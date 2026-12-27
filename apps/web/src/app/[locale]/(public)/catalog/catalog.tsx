@@ -2,11 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { Link, navigationStart, announceNavigation } from '@/i18n/navigation';
 import { getGenusImagery } from '@/lib/genus-imagery';
 import { paleoQueries } from '@/lib/paleo-queries';
@@ -14,20 +10,10 @@ import type { ListGeneraResponse, PaleoLanguage } from '@dinowiki/contracts';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
-import {
-  useEffect,
-  useRef,
-  useState,
-  type MouseEvent as ReactMouseEvent,
-} from 'react';
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from 'react';
 import { GenusImage } from './genus-image';
 import { CatalogSkeleton } from './loading-results';
-import {
-  catalogHref,
-  pageSize,
-  parseCatalogParams,
-  type CatalogParams,
-} from './params';
+import { catalogHref, pageSize, parseCatalogParams, type CatalogParams } from './params';
 import { SearchField } from './search-field';
 import { TaxonName } from './taxon-name';
 
@@ -39,13 +25,7 @@ function currentParams() {
   return parseCatalogParams(params.getAll('q'), params.getAll('page'));
 }
 
-export function Catalog({
-  locale,
-  initial,
-}: {
-  locale: PaleoLanguage;
-  initial: CatalogParams;
-}) {
+export function Catalog({ locale, initial }: { locale: PaleoLanguage; initial: CatalogParams }) {
   const t = useTranslations('Catalog');
   const format = useFormatter();
   const path = '/' + locale + '/catalog';
@@ -56,17 +36,14 @@ export function Catalog({
   const composing = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const search = useRef<HTMLInputElement>(null);
-  const motion = useRef<
-    { kind: 'page' } | { kind: 'restore'; y: number } | null
-  >(null);
+  const motion = useRef<{ kind: 'page' } | { kind: 'restore'; y: number } | null>(null);
   const entry = useRef('');
   const query = useQuery(paleoQueries.genera(locale, { ...params, pageSize }));
   const [previous, setPrevious] = useState<{
     data: ListGeneraResponse;
     params: CatalogParams;
   }>();
-  if (query.data && query.data !== previous?.data)
-    setPrevious({ data: query.data, params });
+  if (query.data && query.data !== previous?.data) setPrevious({ data: query.data, params });
   const visible = query.data ? { data: query.data, params } : previous;
 
   useEffect(() => {
@@ -84,8 +61,7 @@ export function Catalog({
       if (location.pathname !== path) return;
       entry.current = readEntry();
       const saved = positions.get(entry.current);
-      motion.current =
-        saved === undefined ? null : { kind: 'restore', y: saved };
+      motion.current = saved === undefined ? null : { kind: 'restore', y: saved };
       const next = currentParams();
       setParams(next);
       setDraft(next.q);
@@ -124,8 +100,7 @@ export function Catalog({
     const frame = requestAnimationFrame(() => {
       if (motion.current !== action) return;
       motion.current = null;
-      if (action.kind === 'restore')
-        scrollTo({ top: action.y, behavior: 'instant' });
+      if (action.kind === 'restore') scrollTo({ top: action.y, behavior: 'instant' });
       else {
         heading.current?.focus({ preventScroll: true });
         heading.current?.scrollIntoView();
@@ -134,22 +109,14 @@ export function Catalog({
     return () => cancelAnimationFrame(frame);
   }, [params, query.data]);
 
-  function navigate(
-    next: CatalogParams,
-    replace: boolean,
-    reason: 'search' | 'page'
-  ) {
+  function navigate(next: CatalogParams, replace: boolean, reason: 'search' | 'page') {
     if (location.pathname !== path) return;
     const href = catalogHref(path, next);
     if (href === location.pathname + location.search && !location.hash) return;
     if (!motion.current) positions.set(entry.current, scrollY);
     const key = crypto.getRandomValues(new Uint32Array(2)).join('-');
     // Next.js copies its router state into entries created through the History API.
-    history[replace ? 'replaceState' : 'pushState'](
-      { [positionKey]: key },
-      '',
-      href
-    );
+    history[replace ? 'replaceState' : 'pushState']({ [positionKey]: key }, '', href);
     if (replace) positions.delete(entry.current);
     entry.current = key;
     positions.set(key, scrollY);
@@ -173,10 +140,7 @@ export function Catalog({
     const replace = editing.current;
     timer.current = setTimeout(() => apply(value, replace), 300);
   }
-  function paginate(
-    event: ReactMouseEvent<HTMLAnchorElement>,
-    next: CatalogParams
-  ) {
+  function paginate(event: ReactMouseEvent<HTMLAnchorElement>, next: CatalogParams) {
     if (
       event.defaultPrevented ||
       event.button !== 0 ||
@@ -196,32 +160,19 @@ export function Catalog({
     const next = { q: visible?.params.q ?? params.q, page };
     return (
       <Button asChild variant="outline">
-        <a
-          href={catalogHref(path, next)}
-          onClick={(event) => paginate(event, next)}
-        >
+        <a href={catalogHref(path, next)} onClick={(event) => paginate(event, next)}>
           {label}
         </a>
       </Button>
     );
   }
 
-  function pageArrow(
-    direction: 'prev' | 'next',
-    page: number,
-    disabled: boolean
-  ) {
+  function pageArrow(direction: 'prev' | 'next', page: number, disabled: boolean) {
     const Icon = direction === 'prev' ? ChevronLeft : ChevronRight;
     const label = t(direction);
     if (disabled) {
       return (
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          aria-label={label}
-          disabled
-        >
+        <Button type="button" variant="ghost" size="icon" aria-label={label} disabled>
           <Icon aria-hidden="true" />
         </Button>
       );
@@ -295,12 +246,7 @@ export function Catalog({
         />
       </form>
       <section aria-labelledby="catalog-results">
-        <h2
-          id="catalog-results"
-          ref={heading}
-          tabIndex={-1}
-          className="heading-m"
-        >
+        <h2 id="catalog-results" ref={heading} tabIndex={-1} className="heading-m">
           {t('results')}
         </h2>
         <div className="catalog-status mt-2">
@@ -311,9 +257,7 @@ export function Catalog({
               </span>
             )}
             {query.isFetching && (
-              <span className="block">
-                {t(visible ? 'updating' : 'loading')}
-              </span>
+              <span className="block">{t(visible ? 'updating' : 'loading')}</span>
             )}
           </div>
           {query.isError && (
@@ -321,11 +265,7 @@ export function Catalog({
               <p role="alert" className="caption">
                 {t('error')}
               </p>
-              <Button
-                variant="outline"
-                type="button"
-                onClick={() => void query.refetch()}
-              >
+              <Button variant="outline" type="button" onClick={() => void query.refetch()}>
                 {t('retry')}
               </Button>
             </div>
@@ -349,10 +289,7 @@ export function Catalog({
                           {work ? (
                             <GenusImage key={work.id} work={work} />
                           ) : (
-                            <span
-                              className="caption text-muted-foreground"
-                              data-image-missing
-                            >
+                            <span className="caption text-muted-foreground" data-image-missing>
                               {t('imageMissing')}
                             </span>
                           )}
@@ -387,11 +324,7 @@ export function Catalog({
                 className="mx-auto mt-7 grid w-full max-w-64 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2"
                 aria-label={t('pagination')}
               >
-                {pageArrow(
-                  'prev',
-                  visible.data.page - 1,
-                  visible.data.page === 1
-                )}
+                {pageArrow('prev', visible.data.page - 1, visible.data.page === 1)}
                 <span className="caption text-center tabular-nums">
                   {t('page', {
                     page: visible.data.page,

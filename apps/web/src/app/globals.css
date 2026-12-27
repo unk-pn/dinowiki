@@ -270,11 +270,7 @@
   }
 }
 [data-slot='skeleton'] {
-  background-color: color-mix(
-    in oklch,
-    var(--foreground) 16%,
-    var(--background)
-  );
+  background-color: color-mix(in oklch, var(--foreground) 16%, var(--background));
 }
 @media (forced-colors: active) {
   [data-slot='skeleton'] {
@@ -387,9 +383,7 @@ html[data-reveal] :is([data-slot='button'], .control, .text-link, a[hreflang]) {
   --shell-header: calc(3.25rem + env(safe-area-inset-top));
 }
 :root:has(.app-shell) {
-  scroll-padding-top: calc(
-    var(--shell-header-height, 3.25rem + env(safe-area-inset-top)) + 0.5rem
-  );
+  scroll-padding-top: calc(var(--shell-header-height, 3.25rem + env(safe-area-inset-top)) + 0.5rem);
 }
 .shell-skip {
   @apply fixed top-2 left-2 z-[80] -translate-y-[150%] rounded-lg bg-card px-4 py-2 text-brand-text focus:translate-y-0;
@@ -407,8 +401,7 @@ html[data-reveal] :is([data-slot='button'], .control, .text-link, a[hreflang]) {
     min-height: var(--shell-header);
     align-items: center;
     column-gap: 1rem;
-    padding: calc(0.25rem + env(safe-area-inset-top))
-      max(1rem, env(safe-area-inset-right)) 0.25rem
+    padding: calc(0.25rem + env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) 0.25rem
       max(1rem, env(safe-area-inset-left));
   }
   .shell-mobile {

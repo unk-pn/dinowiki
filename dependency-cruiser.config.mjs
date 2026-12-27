@@ -1,5 +1,4 @@
-const generatedFilesPattern =
-  '(^|/)(\\.next|coverage|build|out)/|next-env\\.d\\.ts$';
+const generatedFilesPattern = '(^|/)(\\.next|coverage|build|out)/|next-env\\.d\\.ts$';
 const installedDependenciesPattern = '(^|/)node_modules/';
 export default {
   options: {

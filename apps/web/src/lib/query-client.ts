@@ -12,9 +12,7 @@ function createQueryClient() {
           ? false
           : (failureCount, error) =>
               failureCount < 1 &&
-              (error instanceof PaleoHttpError
-                ? error.status >= 500
-                : error instanceof TypeError),
+              (error instanceof PaleoHttpError ? error.status >= 500 : error instanceof TypeError),
       },
     },
   });

@@ -10,12 +10,7 @@ import {
   DialogDescription,
   DialogClose,
 } from '@/components/ui/dialog';
-import {
-  TooltipProvider,
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
-} from '@/components/ui/tooltip';
+import { TooltipProvider, Tooltip, TooltipTrigger, TooltipContent } from '@/components/ui/tooltip';
 import { Eraser } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -30,11 +25,7 @@ export function Controls() {
         onReset={() => setValid(null)}
         onSubmit={(event) => {
           event.preventDefault();
-          setValid(
-            Boolean(
-              String(new FormData(event.currentTarget).get('name')).trim()
-            )
-          );
+          setValid(Boolean(String(new FormData(event.currentTarget).get('name')).trim()));
         }}
       >
         <Label htmlFor="genus">{t('name')}</Label>
@@ -58,12 +49,7 @@ export function Controls() {
           <TooltipProvider delayDuration={450}>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  type="reset"
-                  aria-label={t('reset')}
-                >
+                <Button variant="ghost" size="icon" type="reset" aria-label={t('reset')}>
                   <Eraser aria-hidden="true" />
                 </Button>
               </TooltipTrigger>
@@ -74,12 +60,7 @@ export function Controls() {
       </form>
       <div>
         <Label htmlFor="readonly">{t('read')}</Label>
-        <Input
-          id="readonly"
-          className="mt-2 mb-9"
-          readOnly
-          value="Tyrannosaurus"
-        />
+        <Input id="readonly" className="mt-2 mb-9" readOnly value="Tyrannosaurus" />
         <div className="flex flex-wrap gap-2">
           <Dialog>
             <DialogTrigger asChild>
@@ -87,9 +68,7 @@ export function Controls() {
             </DialogTrigger>
             <DialogContent>
               <DialogTitle className="heading-m">{t('about')}</DialogTitle>
-              <DialogDescription className="body-s my-4">
-                {t('description')}
-              </DialogDescription>
+              <DialogDescription className="body-s my-4">{t('description')}</DialogDescription>
               <DialogClose asChild>
                 <Button>{t('close')}</Button>
               </DialogClose>

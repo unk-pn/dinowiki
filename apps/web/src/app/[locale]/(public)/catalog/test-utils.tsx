@@ -69,12 +69,10 @@ export async function renderCatalog({
     request.mockRestore();
   });
   // React DOM must see this test's window when it first loads.
-  const { render, cleanup, act, fireEvent } =
-    await import('@testing-library/react/pure');
+  const { render, cleanup, act, fireEvent } = await import('@testing-library/react/pure');
   const { default: userEvent } = await import('@testing-library/user-event');
   const { NextIntlClientProvider } = await import('next-intl');
-  const { QueryClient, QueryClientProvider } =
-    await import('@tanstack/react-query');
+  const { QueryClient, QueryClientProvider } = await import('@tanstack/react-query');
   const { TooltipProvider } = await import('@/components/ui/tooltip');
   const { Catalog } = await import('./catalog');
   const client = new QueryClient({
@@ -128,9 +126,7 @@ export async function renderCatalog({
     async retry() {
       // RTL detects Sinon timers as Jest timers. Restore native timers for user-event.
       realTime();
-      await user.click(
-        view.getByRole('button', { name: messages.Catalog.retry })
-      );
+      await user.click(view.getByRole('button', { name: messages.Catalog.retry }));
     },
   };
 }

@@ -41,12 +41,7 @@ const commonRules = {
 };
 
 export default defineConfig([
-  globalIgnores([
-    '**/.next/**',
-    '**/out/**',
-    '**/build/**',
-    '**/next-env.d.ts',
-  ]),
+  globalIgnores(['**/.next/**', '**/out/**', '**/build/**', '**/next-env.d.ts']),
   {
     files: [
       '*.{js,cjs,mjs}',
@@ -65,8 +60,7 @@ export default defineConfig([
         'ExportAllDeclaration',
         {
           selector: 'Literal[regex]:not(VariableDeclarator > Literal)',
-          message:
-            'Declare the regular expression in a named variable describing its purpose.',
+          message: 'Declare the regular expression in a named variable describing its purpose.',
         },
       ],
       'no-unused-vars': ['error', { args: 'all', argsIgnorePattern: '^_' }],
@@ -93,19 +87,12 @@ export default defineConfig([
     linterOptions: { reportUnusedDisableDirectives: 'error' },
     rules: {
       ...commonRules,
-      'no-restricted-syntax': [
-        'error',
-        'TSEnumDeclaration',
-        'ExportAllDeclaration',
-      ],
+      'no-restricted-syntax': ['error', 'TSEnumDeclaration', 'ExportAllDeclaration'],
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/consistent-type-exports': 'error',
       '@typescript-eslint/no-import-type-side-effects': 'error',
       '@typescript-eslint/await-thenable': 'error',
-      '@typescript-eslint/no-floating-promises': [
-        'error',
-        { ignoreVoid: true },
-      ],
+      '@typescript-eslint/no-floating-promises': ['error', { ignoreVoid: true }],
     },
   },
   {

@@ -13,11 +13,7 @@ import {
 import { freezeSnapshot, type DeepReadonly } from './snapshot';
 import { isSourceHash } from './source-hash';
 
-export const translationStatuses = [
-  'machine-translated',
-  'reviewed',
-  'rejected',
-] as const;
+export const translationStatuses = ['machine-translated', 'reviewed', 'rejected'] as const;
 export interface Translation {
   text: string;
   sourceHash: string;
@@ -62,25 +58,12 @@ function isTranslation(value: unknown): value is Translation {
   );
 }
 
-function setText(
-  record: Record<string, unknown>,
-  path: TargetPath,
-  source: string,
-  text: string
-) {
+function setText(record: Record<string, unknown>, path: TargetPath, source: string, text: string) {
   function ownValue(value: unknown, key: string | number): unknown {
-    if (
-      typeof key === 'number' &&
-      Array.isArray(value) &&
-      Object.hasOwn(value, key)
-    ) {
+    if (typeof key === 'number' && Array.isArray(value) && Object.hasOwn(value, key)) {
       return value[key];
     }
-    if (
-      typeof key === 'string' &&
-      isRecord(value) &&
-      Object.hasOwn(value, key)
-    ) {
+    if (typeof key === 'string' && isRecord(value) && Object.hasOwn(value, key)) {
       return value[key];
     }
     return undefined;
@@ -142,8 +125,7 @@ function readTranslations(catalog: Catalog, documents: LocaleDocuments) {
     if (!prefixes.has(key) && path.length > 1) {
       const itemHash = path.at(-1);
       const isOldDiagnostic =
-        isSourceHash(itemHash) &&
-        catalog.diagnosticLists.has(catalogKey(path.slice(0, -1)));
+        isSourceHash(itemHash) && catalog.diagnosticLists.has(catalogKey(path.slice(0, -1)));
       issues.push({
         kind: isOldDiagnostic ? 'stale' : 'orphaned',
         path,
@@ -154,10 +136,7 @@ function readTranslations(catalog: Catalog, documents: LocaleDocuments) {
       return;
     }
 
-    if (
-      !isRecord(value) ||
-      (path.length > 1 && Object.keys(value).length === 0)
-    ) {
+    if (!isRecord(value) || (path.length > 1 && Object.keys(value).length === 0)) {
       invalidBranches.add(key);
       issues.push({
         kind: 'invalid-branch',
@@ -167,8 +146,7 @@ function readTranslations(catalog: Catalog, documents: LocaleDocuments) {
       return;
     }
 
-    for (const [part, entry] of Object.entries(value))
-      visit([...path, part], entry);
+    for (const [part, entry] of Object.entries(value)) visit([...path, part], entry);
   }
 
   for (const section of localeSections) {
@@ -183,14 +161,8 @@ export function createLocalization(
   unreadableSections: ReadonlySet<LocaleSection> = new Set()
 ) {
   const catalog = createCatalog(dataset);
-  const { issues, statuses, accepted, invalidBranches } = readTranslations(
-    catalog,
-    documents
-  );
-  const patches = new Map<
-    string,
-    { target: TargetPath; source: string; text: string }[]
-  >();
+  const { issues, statuses, accepted, invalidBranches } = readTranslations(catalog, documents);
+  const patches = new Map<string, { target: TargetPath; source: string; text: string }[]>();
   const vocabulary = {
     en: new Map<string, Map<string, string>>(),
     ru: new Map<string, Map<string, string>>(),
@@ -222,17 +194,13 @@ export function createLocalization(
         const groups = vocabulary[language];
         const terms = groups.get(id) ?? new Map<string, string>();
         if (!groups.has(id)) groups.set(id, terms);
-        terms.set(
-          label,
-          language === 'ru' ? (text ?? field.source) : field.source
-        );
+        terms.set(label, language === 'ru' ? (text ?? field.source) : field.source);
       }
     } else if (text !== undefined) {
       const entityKey = catalogKey([section, id]);
       const changes = patches.get(entityKey) ?? [];
       if (!patches.has(entityKey)) patches.set(entityKey, changes);
-      for (const target of field.targets)
-        changes.push({ target, source: field.source, text });
+      for (const target of field.targets) changes.push({ target, source: field.source, text });
     }
   }
 
@@ -240,36 +208,24 @@ export function createLocalization(
     section: Section,
     id: string,
     language: 'en' | 'ru'
-  ):
-    | DeepReadonly<EntityBySection[Section] & { displayName: string }>
-    | undefined;
-  function getEntity(
-    section: EntitySection,
-    id: string,
-    language: 'en' | 'ru'
-  ) {
+  ): DeepReadonly<EntityBySection[Section] & { displayName: string }> | undefined;
+  function getEntity(section: EntitySection, id: string, language: 'en' | 'ru') {
     const entities = dataset[section];
     if (!entities || !Object.hasOwn(entities, id)) return undefined;
     const entity = entities[id];
     if (!entity) return undefined;
 
-    const changes =
-      language === 'ru' ? patches.get(catalogKey([section, id])) : undefined;
-    const result = Object.assign(
-      changes ? structuredClone(entity) : { ...entity },
-      { displayName: id }
-    );
-    for (const { target, source, text } of changes ?? [])
-      setText(result, target, source, text);
+    const changes = language === 'ru' ? patches.get(catalogKey([section, id])) : undefined;
+    const result = Object.assign(changes ? structuredClone(entity) : { ...entity }, {
+      displayName: id,
+    });
+    for (const { target, source, text } of changes ?? []) setText(result, target, source, text);
     return freezeSnapshot(result);
   }
 
   function getVocabulary(language: 'en' | 'ru') {
     return Object.fromEntries(
-      Array.from(vocabulary[language], ([group, terms]) => [
-        group,
-        Object.fromEntries(terms),
-      ])
+      Array.from(vocabulary[language], ([group, terms]) => [group, Object.fromEntries(terms)])
     );
   }
 

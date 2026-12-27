@@ -4,10 +4,7 @@ export function sourceHash(text: string): string {
   return createHash('sha256').update(text, 'utf8').digest('hex');
 }
 
-export function specimenSourceHash(
-  text: string,
-  ids: readonly string[]
-): string {
+export function specimenSourceHash(text: string, ids: readonly string[]): string {
   return sourceHash(JSON.stringify([text, [...new Set(ids)].sort()]));
 }
 

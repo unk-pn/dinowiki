@@ -10,13 +10,7 @@ const typescriptFilePattern = /\.tsx?$/;
 function readGraph(directory) {
   const output = execFileSync(
     resolve('node_modules/.bin/depcruise'),
-    [
-      '-c',
-      resolve('dependency-cruiser.config.mjs'),
-      '-T',
-      'json',
-      ...workspaceRoots,
-    ],
+    ['-c', resolve('dependency-cruiser.config.mjs'), '-T', 'json', ...workspaceRoots],
     { cwd: directory, encoding: 'utf8', maxBuffer: 16_000_000 }
   );
   return JSON.parse(output);
@@ -30,9 +24,7 @@ function inspectGraph(directory) {
     target: to,
   }));
   for (const root of workspaceRoots) {
-    const sources = modules.filter(({ source }) =>
-      source.startsWith(root + '/')
-    );
+    const sources = modules.filter(({ source }) => source.startsWith(root + '/'));
     assert(
       sources.some(({ source }) => typescriptFilePattern.test(source)),
       root + ' missing'
@@ -40,21 +32,15 @@ function inspectGraph(directory) {
     for (const { source, dependencies } of sources) {
       for (const dependency of dependencies) {
         const rule = findViolation(source, dependency);
-        if (rule)
-          violations.push({ rule, source, target: dependency.resolved });
+        if (rule) violations.push({ rule, source, target: dependency.resolved });
       }
     }
   }
-  console.log(
-    directory === process.cwd() ? 'project' : 'fixtures',
-    modules.length,
-    'modules'
-  );
+  console.log(directory === process.cwd() ? 'project' : 'fixtures', modules.length, 'modules');
   return violations;
 }
 
 verifyBoundaries(inspectGraph);
 const violations = inspectGraph(process.cwd());
-for (const { rule, source, target } of violations)
-  console.error(rule, source, '→', target);
+for (const { rule, source, target } of violations) console.error(rule, source, '→', target);
 if (violations.length) process.exitCode = 1;

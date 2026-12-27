@@ -214,32 +214,19 @@ test('rejects missing, nested invalid and private response fields', async () => 
   }
 });
 
-const privateKeys = [
-  'sourceHash',
-  'translation',
-  'coverage',
-  'issues',
-  'warnings',
-  'glossary',
-];
+const privateKeys = ['sourceHash', 'translation', 'coverage', 'issues', 'warnings', 'glossary'];
 function expectPublic(value: unknown) {
   if (value === null || typeof value !== 'object') return;
   for (const [key, child] of Object.entries(value)) {
-    if (privateKeys.includes(key))
-      throw new Error(`Exposed editorial key: ${key}`);
+    if (privateKeys.includes(key)) throw new Error(`Exposed editorial key: ${key}`);
     expectPublic(child);
   }
 }
 
 test('serves genus detail in both languages with stable classification and species keys', async () => {
   const english = await readDetail(await api.request('/genera/Aardonyx'), 200);
-  const russian = await readDetail(
-    await api.request('/genera/Aardonyx?lang=ru'),
-    200
-  );
-  expect(english).toEqual(
-    await readDetail(await api.request('/genera/Aardonyx?lang=en'), 200)
-  );
+  const russian = await readDetail(await api.request('/genera/Aardonyx?lang=ru'), 200);
+  expect(english).toEqual(await readDetail(await api.request('/genera/Aardonyx?lang=en'), 200));
   expect(english.displayName).toBe('Aardonyx');
   expect(russian.displayName).toBe('Аардоникс');
   expect(russian.description).not.toBe(english.description);
@@ -295,8 +282,7 @@ test('serves genus detail in both languages with stable classification and speci
 });
 
 test('searches by Latin and selected display name before paging', async () => {
-  const list = (query: string) =>
-    api.request(`/genera?${query}`).then((res) => readList(res, 200));
+  const list = (query: string) => api.request(`/genera?${query}`).then((res) => readList(res, 200));
   const russian = await list(`lang=ru&q=${encodeURIComponent('  ААРД  ')}`);
   expect(russian).toEqual(await list('lang=ru&q=aArD'));
   expect(russian).toEqual({
@@ -339,8 +325,7 @@ test('searches by Latin and selected display name before paging', async () => {
 });
 
 test('paginates in canonical order across languages', async () => {
-  const list = (query: string) =>
-    api.request(`/genera?${query}`).then((res) => readList(res, 200));
+  const list = (query: string) => api.request(`/genera?${query}`).then((res) => readList(res, 200));
   const defaults = await list('');
   expect(defaults).toMatchObject({ page: 1, pageSize: 24 });
   expect(defaults.items).toHaveLength(24);
@@ -351,12 +336,7 @@ test('paginates in canonical order across languages', async () => {
   expect(pageOne.total).toBe(defaults.total);
   const keys = [...pageOne.items, ...pageTwo.items].map(({ genus }) => genus);
   expect(keys).toEqual(defaults.items.slice(0, 4).map(({ genus }) => genus));
-  expect(keys).toEqual([
-    'Aardonyx',
-    'Abdarainurus',
-    'Abditosaurus',
-    'Abelisaurus',
-  ]);
+  expect(keys).toEqual(['Aardonyx', 'Abdarainurus', 'Abditosaurus', 'Abelisaurus']);
   const last = await list(`page=${defaults.total}&pageSize=1`);
   expect(last.items).toHaveLength(1);
   expect(await list('page=9007199254740991&pageSize=100')).toMatchObject({
@@ -366,10 +346,7 @@ test('paginates in canonical order across languages', async () => {
 });
 
 test('aggregates recorded periods while preserving caveats and missing values', async () => {
-  const multi = await readDetail(
-    await api.request('/genera/Dicraeosaurus'),
-    200
-  );
+  const multi = await readDetail(await api.request('/genera/Dicraeosaurus'), 200);
   expect(multi.speciesCount).toBe(2);
   expect(multi.period).toEqual({
     epochKeys: ['Late Jurassic', 'Early Cretaceous'],
@@ -379,10 +356,7 @@ test('aggregates recorded periods while preserving caveats and missing values', 
     resolutionKeys: ['unit'],
     speciesStatusKeys: ['valid'],
   });
-  expect(multi.species.map(({ period }) => period.resolution)).toEqual([
-    null,
-    'unit',
-  ]);
+  expect(multi.species.map(({ period }) => period.resolution)).toEqual([null, 'unit']);
 
   const undated = await readDetail(await api.request('/genera/Apatodon'), 200);
   expect(undated).toMatchObject({
@@ -390,12 +364,7 @@ test('aggregates recorded periods while preserving caveats and missing values', 
     diet: null,
     locomotion: null,
     period: {
-      epochKeys: [
-        'Early Jurassic',
-        'Middle Jurassic',
-        'Late Jurassic',
-        'Early Cretaceous',
-      ],
+      epochKeys: ['Early Jurassic', 'Middle Jurassic', 'Late Jurassic', 'Early Cretaceous'],
       stageKeys: [],
       ageRangeMa: null,
       datedSpeciesCount: 0,
@@ -453,11 +422,8 @@ test('uses complete intervals when a genus contains a one-sided or undated recor
   const summary = toGenusSummary('Example', genus, getNode);
   for (const period of [{ from_ma: 1 }, { to_ma: 0 }, {}]) {
     expect(
-      toGenusSummary(
-        'Example',
-        { ...genus, species: [{ ...species, period }] },
-        getNode
-      ).period.ageRangeMa
+      toGenusSummary('Example', { ...genus, species: [{ ...species, period }] }, getNode).period
+        .ageRangeMa
     ).toBeNull();
   }
   expect(
@@ -484,17 +450,10 @@ test('falls back to English both within a translated record and for untranslated
   const localized = await readDetail(await api.request(`${path}?lang=ru`), 200);
   expect(localized.displayName).toBe('Абидозавр');
   expect(localized.species[0]?.location?.locality).toBe('DNM 16');
-  expect(localized.species[0]?.location?.notes).not.toBe(
-    original.species[0]?.location?.notes
-  );
+  expect(localized.species[0]?.location?.notes).not.toBe(original.species[0]?.location?.notes);
 
-  const untranslated = await readDetail(
-    await api.request('/genera/Achillesaurus'),
-    200
-  );
-  expect(
-    await json(await api.request('/genera/Achillesaurus?lang=ru'), 200)
-  ).toMatchObject({
+  const untranslated = await readDetail(await api.request('/genera/Achillesaurus'), 200);
+  expect(await json(await api.request('/genera/Achillesaurus?lang=ru'), 200)).toMatchObject({
     displayName: 'Achillesaurus',
     description: untranslated.description,
     etymology: untranslated.etymology,
@@ -508,14 +467,8 @@ test('falls back to English both within a translated record and for untranslated
 });
 
 test('serves vocabulary labels with fallback and public source metadata', async () => {
-  const english = await readVocabulary(
-    await api.request('/vocabulary?lang=en'),
-    200
-  );
-  const russian = await readVocabulary(
-    await api.request('/vocabulary?lang=ru'),
-    200
-  );
+  const english = await readVocabulary(await api.request('/vocabulary?lang=en'), 200);
+  const russian = await readVocabulary(await api.request('/vocabulary?lang=ru'), 200);
   expect(english.diet?.herbivore).toBe('herbivore');
   expect(russian.diet?.herbivore).toBe('растительноядный');
   expect(russian.stages?.Ypresian).toBe(english.stages?.Ypresian);
@@ -539,9 +492,7 @@ test('serves vocabulary labels with fallback and public source metadata', async 
     supportedLanguages: ['en', 'ru'],
     defaultLanguage: 'en',
   });
-  expect(await json(await api.request('/metadata?lang=ru'), 200)).toEqual(
-    metadata
-  );
+  expect(await json(await api.request('/metadata?lang=ru'), 200)).toEqual(metadata);
   expectPublic(metadata);
 });
 
@@ -584,15 +535,10 @@ test('returns JSON for bad parameters and all unmatched Paleo paths', async () =
 test('returns a generic 500 response and logs the exception on the server', async () => {
   const log = spyOn(console, 'error').mockImplementation(() => {});
   try {
-    expect(
-      await json(await api.request('/genera/TestReadFailure'), 500)
-    ).toEqual({
+    expect(await json(await api.request('/genera/TestReadFailure'), 500)).toEqual({
       error: { code: 'internal_error', message: 'Internal server error' },
     });
-    expect(log).toHaveBeenCalledWith(
-      'Open Paleo request failed',
-      expect.any(Error)
-    );
+    expect(log).toHaveBeenCalledWith('Open Paleo request failed', expect.any(Error));
   } finally {
     log.mockRestore();
   }
@@ -618,31 +564,17 @@ test('isolates an unreadable locale file and reports it as invalid-file in cover
       })
     );
     const paleo = await loadPaleo(pathToFileURL(directory + sep));
-    expect(paleo.issues).toMatchObject([
-      { kind: 'invalid-file', path: ['genera'] },
-    ]);
+    expect(paleo.issues).toMatchObject([{ kind: 'invalid-file', path: ['genera'] }]);
     expect(
-      paleo.coverage.genera.get(
-        catalogKey(['genera', 'Aardonyx', 'description'])
-      )?.status
+      paleo.coverage.genera.get(catalogKey(['genera', 'Aardonyx', 'description']))?.status
     ).toBe('invalid-file');
-    const diet = paleo.coverage.vocabulary.get(
-      catalogKey(['vocabulary', 'diet', 'herbivore'])
-    );
-    expect(
-      diet?.status === 'machine-translated' || diet?.status === 'reviewed'
-    ).toBe(true);
+    const diet = paleo.coverage.vocabulary.get(catalogKey(['vocabulary', 'diet', 'herbivore']));
+    expect(diet?.status === 'machine-translated' || diet?.status === 'reviewed').toBe(true);
 
     const server = await startServer(paleo);
     try {
-      const english = await readDetail(
-        await server.request('/genera/Aardonyx'),
-        200
-      );
-      const russian = await readDetail(
-        await server.request('/genera/Aardonyx?lang=ru'),
-        200
-      );
+      const english = await readDetail(await server.request('/genera/Aardonyx'), 200);
+      const russian = await readDetail(await server.request('/genera/Aardonyx?lang=ru'), 200);
       expect(russian).toMatchObject({
         genus: english.genus,
         displayName: english.displayName,
@@ -650,19 +582,11 @@ test('isolates an unreadable locale file and reports it as invalid-file in cover
         classification: {
           parent: { key: 'Sauropodiformes', displayName: 'Завроподиформы' },
         },
-        species: [
-          { location: { locality: english.species[0]?.location?.locality } },
-        ],
+        species: [{ location: { locality: english.species[0]?.location?.locality } }],
       });
-      expect(russian.classification.path.at(-1)).toEqual(
-        russian.classification.parent
-      );
-      expect(russian.classification.parent.key).toBe(
-        english.classification.parent.key
-      );
-      expect(
-        await json(await server.request('/genera?lang=ru&q=Aardonyx'), 200)
-      ).toMatchObject({
+      expect(russian.classification.path.at(-1)).toEqual(russian.classification.parent);
+      expect(russian.classification.parent.key).toBe(english.classification.parent.key);
+      expect(await json(await server.request('/genera?lang=ru&q=Aardonyx'), 200)).toMatchObject({
         items: [
           {
             genus: english.genus,
@@ -671,9 +595,7 @@ test('isolates an unreadable locale file and reports it as invalid-file in cover
           },
         ],
       });
-      expect(
-        await json(await server.request('/vocabulary?lang=ru'), 200)
-      ).toMatchObject({
+      expect(await json(await server.request('/vocabulary?lang=ru'), 200)).toMatchObject({
         diet: { herbivore: 'растительноядный' },
       });
     } finally {

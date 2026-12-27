@@ -1,9 +1,4 @@
-import type {
-  Reporter,
-  TestCase,
-  TestResult,
-  FullResult,
-} from '@playwright/test/reporter';
+import type { Reporter, TestCase, TestResult, FullResult } from '@playwright/test/reporter';
 export default class RequiredSuite implements Reporter {
   passed = 0;
   onTestEnd(_test: TestCase, result: TestResult) {

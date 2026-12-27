@@ -6,10 +6,7 @@ export const test = base.extend({
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     page.on('console', (message) => {
-      if (
-        message.type() === 'error' &&
-        /hydrat|Minified React error/i.test(message.text())
-      )
+      if (message.type() === 'error' && /hydrat|Minified React error/i.test(message.text()))
         errors.push(message.text());
     });
     await page.context().route('**/*', (route) => {
@@ -24,9 +21,7 @@ export const test = base.extend({
 });
 export async function ready(page: Page, path = '/en/catalog') {
   await page.goto(path);
-  await expect(
-    page.getByRole('button', { name: /Switch to|Включить/ })
-  ).toBeEnabled();
+  await expect(page.getByRole('button', { name: /Switch to|Включить/ })).toBeEnabled();
   if (new URL(page.url()).pathname.endsWith('/catalog')) {
     // The shell can hydrate before the catalog initializes its history entry.
     await expect

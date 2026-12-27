@@ -21,8 +21,7 @@ function httpLink(value: string | null): string | undefined {
 
 function Reference({ source }: { source: GenusReference }) {
   const url =
-    httpLink(source.url) ??
-    (source.doi ? 'https://doi.org/' + encodeURI(source.doi) : undefined);
+    httpLink(source.url) ?? (source.doi ? 'https://doi.org/' + encodeURI(source.doi) : undefined);
   const citation = [
     source.authors,
     source.year,
@@ -50,13 +49,7 @@ function Reference({ source }: { source: GenusReference }) {
   );
 }
 
-export function GenusRecord({
-  locale,
-  genus,
-}: {
-  locale: PaleoLanguage;
-  genus: string;
-}) {
+export function GenusRecord({ locale, genus }: { locale: PaleoLanguage; genus: string }) {
   const t = useTranslations('Catalog');
   const query = useQuery(paleoQueries.genus(genus, locale));
   const data = query.data;

@@ -7,14 +7,8 @@ if (!Number.isInteger(apiPort) || apiPort < 1 || apiPort > 65535) {
 }
 
 const webUrl = webOrigin ? URL.parse(webOrigin) : null;
-if (
-  !webUrl ||
-  !['http:', 'https:'].includes(webUrl.protocol) ||
-  webUrl.origin !== webOrigin
-) {
-  throw new Error(
-    'WEB_ORIGIN must be an HTTP(S) origin, such as http://localhost:3000.'
-  );
+if (!webUrl || !['http:', 'https:'].includes(webUrl.protocol) || webUrl.origin !== webOrigin) {
+  throw new Error('WEB_ORIGIN must be an HTTP(S) origin, such as http://localhost:3000.');
 }
 
 const allowedWebOrigin = webUrl.origin;

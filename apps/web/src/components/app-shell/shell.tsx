@@ -18,14 +18,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { Dialog, DropdownMenu } from 'radix-ui';
-import {
-  Suspense,
-  useEffect,
-  useRef,
-  useState,
-  type MouseEvent,
-  type ReactNode,
-} from 'react';
+import { Suspense, useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 
 const icons = {
@@ -44,22 +37,12 @@ interface Entry {
   icon: keyof typeof icons;
 }
 
-function LocaleLink({
-  path,
-  lang,
-  locale,
-}: {
-  path: string;
-  lang: string;
-  locale: string;
-}) {
+function LocaleLink({ path, lang, locale }: { path: string; lang: string; locale: string }) {
   const query = useSearchParams().toString();
   return (
     <DropdownMenu.Item asChild>
       <a
-        href={
-          path.replace(localePrefix, '/' + lang) + (query ? '?' + query : '')
-        }
+        href={path.replace(localePrefix, '/' + lang) + (query ? '?' + query : '')}
         hrefLang={lang}
         lang={lang}
         aria-current={lang === locale ? 'true' : undefined}
@@ -104,10 +87,7 @@ export function Shell({
     if (!element) return;
     const root = document.documentElement;
     const update = () => {
-      root.style.setProperty(
-        '--shell-header-height',
-        element.offsetHeight + 'px'
-      );
+      root.style.setProperty('--shell-header-height', element.offsetHeight + 'px');
     };
     const observer = new ResizeObserver(update);
     observer.observe(element);
@@ -198,9 +178,7 @@ export function Shell({
       <nav
         aria-label={t('navigation')}
         className={
-          topbar
-            ? 'min-w-0'
-            : 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4'
+          topbar ? 'min-w-0' : 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4'
         }
       >
         {preview && !topbar && (
@@ -209,21 +187,13 @@ export function Shell({
             <span>{t('search')}</span>
           </div>
         )}
-        <ul
-          className={
-            topbar
-              ? 'flex flex-wrap justify-center gap-x-6 gap-y-1'
-              : 'space-y-1'
-          }
-        >
+        <ul className={topbar ? 'flex flex-wrap justify-center gap-x-6 gap-y-1' : 'space-y-1'}>
           {entries.map(({ href, label, icon }) => {
             const Icon = icons[icon];
             const anchor = href?.startsWith('#');
             const current = anchor
               ? (hash || '#palette') === href
-              : href &&
-                (path === href ||
-                  (icon === 'catalog' && path.startsWith(href + '/')));
+              : href && (path === href || (icon === 'catalog' && path.startsWith(href + '/')));
             const layout = topbar
               ? 'ui-m flex min-h-11 items-center rounded-sm text-center'
               : 'ui-m flex min-h-11 items-center gap-3 rounded-lg px-3';
@@ -239,24 +209,17 @@ export function Shell({
             };
             const content = (
               <>
-                {!topbar && (
-                  <Icon size={20} className="shrink-0" aria-hidden="true" />
-                )}
+                {!topbar && <Icon size={20} className="shrink-0" aria-hidden="true" />}
                 <span>{label}</span>
               </>
             );
             return (
-              <li
-                key={icon}
-                className={topbar ? 'min-w-0 wrap-anywhere' : undefined}
-              >
+              <li key={icon} className={topbar ? 'min-w-0 wrap-anywhere' : undefined}>
                 {!href ? (
                   <span
                     role="link"
                     aria-disabled="true"
-                    className={
-                      layout + ' cursor-not-allowed text-muted-foreground'
-                    }
+                    className={layout + ' cursor-not-allowed text-muted-foreground'}
                   >
                     {content}
                   </span>
@@ -269,8 +232,7 @@ export function Shell({
                     href={href.slice(locale.length + 1) || '/'}
                     {...props}
                     onNavigate={() => {
-                      if (href === location.pathname + location.search)
-                        closeForNavigation();
+                      if (href === location.pathname + location.search) closeForNavigation();
                       else navigateFromShell();
                     }}
                   >
@@ -306,9 +268,7 @@ export function Shell({
               title={t('language')}
             >
               <Globe size={20} aria-hidden="true" />
-              <span className={topbar ? 'min-w-0 truncate' : undefined}>
-                {language}
-              </span>
+              <span className={topbar ? 'min-w-0 truncate' : undefined}>{language}</span>
             </Button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
@@ -326,12 +286,7 @@ export function Shell({
             >
               <Suspense>
                 {locales.map((lang) => (
-                  <LocaleLink
-                    key={lang}
-                    path={path}
-                    lang={lang}
-                    locale={locale}
-                  />
+                  <LocaleLink key={lang} path={path} lang={lang} locale={locale} />
                 ))}
               </Suspense>
             </DropdownMenu.Content>
@@ -348,10 +303,7 @@ export function Shell({
           {t('skip')}
         </a>
         <Dialog.Root open={open} onOpenChange={setOpen}>
-          <header
-            ref={header}
-            className="sticky top-0 z-30 border-b bg-background"
-          >
+          <header ref={header} className="sticky top-0 z-30 border-b bg-background">
             <div ref={desktop} className="shell-topbar">
               <Link
                 ref={desktopBrand}
@@ -369,12 +321,7 @@ export function Shell({
               className="shell-mobile flex items-center gap-3 px-2 pt-[env(safe-area-inset-top)]"
             >
               <Dialog.Trigger asChild>
-                <Button
-                  ref={mobileMenu}
-                  size="icon"
-                  variant="ghost"
-                  aria-label={t('menu')}
-                >
+                <Button ref={mobileMenu} size="icon" variant="ghost" aria-label={t('menu')}>
                   <Menu aria-hidden="true" />
                 </Button>
               </Dialog.Trigger>
@@ -412,9 +359,7 @@ export function Shell({
               }}
             >
               <div className="flex min-h-15 items-center justify-between gap-2 px-4 pt-[env(safe-area-inset-top)]">
-                <Dialog.Title className="sr-only">
-                  {t('navigation')}
-                </Dialog.Title>
+                <Dialog.Title className="sr-only">{t('navigation')}</Dialog.Title>
                 <Link
                   href="/"
                   onNavigate={navigateFromShell}

@@ -19,9 +19,7 @@ export function GenusImage({
   return (
     <span
       className="genus-image"
-      style={
-        detail ? { aspectRatio: work.width + ' / ' + work.height } : undefined
-      }
+      style={detail ? { aspectRatio: work.width + ' / ' + work.height } : undefined}
       data-illustration={work.id}
     >
       {failed ? (
@@ -33,9 +31,7 @@ export function GenusImage({
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={work.variants[0].src}
-          srcSet={variants
-            .map(({ src, width }) => `${src} ${width}w`)
-            .join(', ')}
+          srcSet={variants.map(({ src, width }) => `${src} ${width}w`).join(', ')}
           sizes={
             size === 'lightbox'
               ? '(max-width: 1024px) calc(100vw - 56px), 960px'
@@ -51,11 +47,7 @@ export function GenusImage({
           ref={(image) => {
             // Recover errors that occurred before hydration. A newly inserted
             // responsive image can be complete before it has selected a URL.
-            if (
-              image?.currentSrc &&
-              image.complete &&
-              image.naturalWidth === 0
-            ) {
+            if (image?.currentSrc && image.complete && image.naturalWidth === 0) {
               setFailed(true);
             }
           }}

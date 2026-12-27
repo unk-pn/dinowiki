@@ -2,8 +2,5 @@
   "extends": "../tsconfig.json",
   "files": [],
   "include": [],
-  "references": [
-    { "path": "../tsconfig.json" },
-    { "path": "../tsconfig.tests.json" }
-  ]
+  "references": [{ "path": "../tsconfig.json" }, { "path": "../tsconfig.tests.json" }]
 }

@@ -11,11 +11,7 @@ checkImports(layout, block);
 const css = "import '../globals.css';";
 const provider = "import { Providers } from '../providers';";
 assert.throws(
-  () =>
-    checkImports(
-      layout,
-      block.replace(css, '').replace(provider, provider + '\n' + css)
-    ),
+  () => checkImports(layout, block.replace(css, '').replace(provider, provider + '\n' + css)),
   orderError
 );
 const fixture = 'sample.ts';
@@ -26,11 +22,7 @@ for (const statement of [
   "import 'setup'; import 'reset';",
 ]) {
   assert.throws(
-    () =>
-      checkImports(
-        fixture,
-        "import z from 'z';" + statement + "import a from 'a';"
-      ),
+    () => checkImports(fixture, "import z from 'z';" + statement + "import a from 'a';"),
     effectError
   );
 }

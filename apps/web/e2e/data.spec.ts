@@ -1,9 +1,7 @@
 import { test, expect, ready } from './browser';
 for (const path of ['/en/catalog', '/en/catalog/Aardonyx']) {
   test(
-    'renders ' +
-      path +
-      ' with system theme before interaction and reuses fresh data',
+    'renders ' + path + ' with system theme before interaction and reuses fresh data',
     async ({ page, browserName }) => {
       // WebKit can defer the streamed HTML reveal frame until blocked scripts load.
       if (browserName === 'webkit') await page.clock.install();
@@ -20,13 +18,9 @@ for (const path of ['/en/catalog', '/en/catalog/Aardonyx']) {
       try {
         const response = await page.goto(path, { waitUntil: 'commit' });
         expect(response?.status()).toBe(200);
-        await expect(
-          page.getByText('Aardonyx', { exact: true }).first()
-        ).toBeVisible();
+        await expect(page.getByText('Aardonyx', { exact: true }).first()).toBeVisible();
         await expect(page.locator('html')).toHaveClass(/dark/);
-        await expect(
-          page.getByRole('button', { name: 'Theme', exact: true })
-        ).toBeDisabled();
+        await expect(page.getByRole('button', { name: 'Theme', exact: true })).toBeDisabled();
       } finally {
         scripts.resolve();
       }
@@ -40,24 +34,14 @@ for (const path of ['/en/catalog', '/en/catalog/Aardonyx']) {
     }
   );
 }
-test('recovers in the browser after failed server prefetch', async ({
-  page,
-}) => {
-  const response = page.waitForResponse(
-    (r) => r.url().includes('/api/paleo/genera?') && r.ok()
-  );
+test('recovers in the browser after failed server prefetch', async ({ page }) => {
+  const response = page.waitForResponse((r) => r.url().includes('/api/paleo/genera?') && r.ok());
   await ready(page, '/en/catalog?q=Aardonyx');
   expect(new URL((await response).url()).searchParams.get('lang')).toBe('en');
   await expect(page.getByText('Aardonyx', { exact: true })).toBeVisible();
 });
-test('returns real 404 for missing genus and production demo', async ({
-  request,
-}) => {
-  for (const path of [
-    '/en/catalog/NoSuchGenus',
-    '/ru/dev/design-system',
-    '/en/dev/design-system',
-  ])
+test('returns real 404 for missing genus and production demo', async ({ request }) => {
+  for (const path of ['/en/catalog/NoSuchGenus', '/ru/dev/design-system', '/en/dev/design-system'])
     expect((await request.get(path)).status()).toBe(404);
 });
 for (const status of [400, 404, 503, 'network'] as const) {
@@ -66,14 +50,10 @@ for (const status of [400, 404, 503, 'network'] as const) {
     let attempts = 0;
     await page.route('**/api/paleo/genera?*', (route) => {
       attempts++;
-      return status === 'network'
-        ? route.abort()
-        : route.fulfill({ status, body: '<html>' });
+      return status === 'network' ? route.abort() : route.fulfill({ status, body: '<html>' });
     });
     await page.getByRole('textbox').fill('Missing');
-    await expect(page.getByRole('main').getByRole('alert')).toHaveText(
-      'Could not load data.'
-    );
+    await expect(page.getByRole('main').getByRole('alert')).toHaveText('Could not load data.');
     expect(attempts).toBe(status === 503 || status === 'network' ? 2 : 1);
     await expect(page.getByText('Aardonyx', { exact: true })).toBeVisible();
   });

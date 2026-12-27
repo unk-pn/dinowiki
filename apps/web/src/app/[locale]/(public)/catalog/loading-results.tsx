@@ -53,10 +53,7 @@ export function CatalogLoading({
         <SearchField id="catalog-search-loading" disabled />
       </div>
       <h2 className="heading-m">{results}</h2>
-      <div
-        className="catalog-status caption mt-2 text-muted-foreground"
-        role="status"
-      >
+      <div className="catalog-status caption mt-2 text-muted-foreground" role="status">
         {label}
       </div>
       <CatalogSkeleton />

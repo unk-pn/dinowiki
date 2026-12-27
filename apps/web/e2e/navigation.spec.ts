@@ -37,9 +37,10 @@ test('restores refinements, pagination, reading position and draft on history tr
   expect(y).toBeGreaterThan(0);
   await card.click();
   await expect(page.getByRole('heading', { name: 'Adasaurus' })).toBeVisible();
-  await expect(
-    page.getByRole('link', { name: 'Catalogue', exact: true })
-  ).toHaveAttribute('aria-current', /page|location/);
+  await expect(page.getByRole('link', { name: 'Catalogue', exact: true })).toHaveAttribute(
+    'aria-current',
+    /page|location/
+  );
   await page.goBack();
   await expect(card).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(y, 0);
@@ -67,8 +68,7 @@ for (const locale of ['en', 'ru'] as const) {
     async ({ page, browserName }) => {
       await ready(page, '/' + locale + '/catalog?page=2');
       // macOS WebKit includes links in the tab order with Option+Tab.
-      const tabLinks =
-        browserName === 'webkit' && process.platform === 'darwin';
+      const tabLinks = browserName === 'webkit' && process.platform === 'darwin';
       await page.keyboard.press(tabLinks ? 'Alt+Tab' : 'Tab');
       await expect(page.getByRole('link', { name: labels.skip })).toBeFocused();
       for (const mobile of [false, true]) {
@@ -78,19 +78,13 @@ for (const locale of ['en', 'ru'] as const) {
           const drawer = page.getByRole('dialog');
           await expect(drawer).toBeVisible();
           await drawer.evaluate(async (el) => {
-            await Promise.all(
-              el.getAnimations().map((animation) => animation.finished)
-            );
+            await Promise.all(el.getAnimations().map((animation) => animation.finished));
           });
         }
         const area = page.getByRole(mobile ? 'dialog' : 'banner');
         const language = area.getByRole('button').filter({ hasText: visible });
-        await expect
-          .soft(language)
-          .toHaveAccessibleName(new RegExp(visible), { timeout: 750 });
-        await expect(language).toHaveAccessibleName(
-          new RegExp(labels.language)
-        );
+        await expect.soft(language).toHaveAccessibleName(new RegExp(visible), { timeout: 750 });
+        await expect(language).toHaveAccessibleName(new RegExp(labels.language));
         const scope = mobile ? '[role="dialog"]' : 'header';
         const scan = await new AxeBuilder({ page })
           .include(scope)
@@ -117,9 +111,7 @@ for (const locale of ['en', 'ru'] as const) {
             .click();
       }
       const other = locale === 'en' ? 'ru' : 'en';
-      await expect(page).toHaveURL(
-        new RegExp('/' + other + '/catalog\\?page=2$')
-      );
+      await expect(page).toHaveURL(new RegExp('/' + other + '/catalog\\?page=2$'));
       await expect(page.locator('html')).toHaveAttribute('lang', other);
       await page.goto('/');
       await expect(page).toHaveURL(new RegExp('/' + other + '$'));
@@ -208,9 +200,7 @@ for (const action of ['new tab', 'prevented', 'slow departure']) {
     expect(new URL(page.url()).search).toBe('?q=Tyranno');
     await page.clock.resume();
     await expect(input).toHaveValue('Tyranno');
-    await expect(
-      page.getByRole('link', { name: /Tyrannosaurus/ }).first()
-    ).toBeVisible();
+    await expect(page.getByRole('link', { name: /Tyrannosaurus/ }).first()).toBeVisible();
     await page.goBack();
     await expect(page).toHaveURL(/\/en\/catalog$/);
     await page.goForward();
@@ -244,9 +234,7 @@ for (const locale of ['en', 'ru'] as const) {
   });
 }
 
-test('keeps a pending search when clicking the current catalog URL', async ({
-  page,
-}) => {
+test('keeps a pending search when clicking the current catalog URL', async ({ page }) => {
   await ready(page);
   await pauseSearchClock(page);
   await page.getByRole('textbox').fill('Tyranno');
@@ -254,8 +242,6 @@ test('keeps a pending search when clicking the current catalog URL', async ({
   await page.clock.runFor(300);
   expect(new URL(page.url()).search).toBe('?q=Tyranno');
   await page.clock.resume();
-  await expect(
-    page.getByRole('link', { name: /Tyrannosaurus/ }).first()
-  ).toBeVisible();
+  await expect(page.getByRole('link', { name: /Tyrannosaurus/ }).first()).toBeVisible();
   await expect(page.getByRole('textbox')).toHaveValue('Tyranno');
 });

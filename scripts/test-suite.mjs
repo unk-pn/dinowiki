@@ -11,20 +11,14 @@ function discover(directory) {
     const path = directory + '/' + entry.name;
     if (
       entry.name.startsWith('.') ||
-      ['node_modules', 'out', 'build', 'dist', 'e2e', 'coverage'].includes(
-        entry.name
-      )
+      ['node_modules', 'out', 'build', 'dist', 'e2e', 'coverage'].includes(entry.name)
     )
       return [];
     if (entry.isDirectory()) return discover(path);
-    return tests.test(path) &&
-      components.test(path) === (suite === 'components')
-      ? [path]
-      : [];
+    return tests.test(path) && components.test(path) === (suite === 'components') ? [path] : [];
   });
 }
-if (!['unit', 'components'].includes(suite))
-  throw new Error('Unknown test suite');
+if (!['unit', 'components'].includes(suite)) throw new Error('Unknown test suite');
 const files = ['./apps', './packages'].flatMap(discover).sort();
 if (!files.length) throw new Error('No tests discovered in ' + suite);
 const result = spawnSync('bun', ['test', ...files], {
@@ -35,5 +29,4 @@ if (result.error) throw result.error;
 process.stdout.write(result.stdout);
 process.stderr.write(result.stderr);
 if (result.status !== 0) process.exit(result.status ?? 1);
-if (!passed.test(result.stderr + result.stdout))
-  throw new Error('No tests passed in ' + suite);
+if (!passed.test(result.stderr + result.stdout)) throw new Error('No tests passed in ' + suite);

@@ -30,9 +30,7 @@ export class PaleoHttpError extends Error {
   }
 }
 
-function readPaleoError(
-  value: unknown
-): PaleoErrorResponse['error'] | undefined {
+function readPaleoError(value: unknown): PaleoErrorResponse['error'] | undefined {
   if (!value || typeof value !== 'object' || !('error' in value)) return;
   const { error } = value;
   if (
@@ -46,11 +44,7 @@ function readPaleoError(
   }
 
   const { code, message } = error;
-  if (
-    code === 'bad_request' ||
-    code === 'not_found' ||
-    code === 'internal_error'
-  ) {
+  if (code === 'bad_request' || code === 'not_found' || code === 'internal_error') {
     return { code, message };
   }
   return undefined;
@@ -71,8 +65,7 @@ async function getJson<T>(
   url.searchParams.set('lang', lang);
   if (q !== undefined) url.searchParams.set('q', q);
   if (page !== undefined) url.searchParams.set('page', String(page));
-  if (pageSize !== undefined)
-    url.searchParams.set('pageSize', String(pageSize));
+  if (pageSize !== undefined) url.searchParams.set('pageSize', String(pageSize));
 
   const response = await fetch(url, {
     ...(signal !== undefined && { signal }),
@@ -90,31 +83,16 @@ async function getJson<T>(
 }
 
 export const paleoApi = {
-  listGenera(
-    query: ListGeneraQuery & { lang: PaleoLanguage },
-    signal?: AbortSignal
-  ) {
+  listGenera(query: ListGeneraQuery & { lang: PaleoLanguage }, signal?: AbortSignal) {
     return getJson<ListGeneraResponse>('/api/paleo/genera', query, signal);
   },
   getGenus(name: string, lang: PaleoLanguage, signal?: AbortSignal) {
-    return getJson<GenusDetail>(
-      `/api/paleo/genera/${encodeURIComponent(name)}`,
-      { lang },
-      signal
-    );
+    return getJson<GenusDetail>(`/api/paleo/genera/${encodeURIComponent(name)}`, { lang }, signal);
   },
   getMetadata(lang: PaleoLanguage, signal?: AbortSignal) {
-    return getJson<PaleoMetadataResponse>(
-      '/api/paleo/metadata',
-      { lang },
-      signal
-    );
+    return getJson<PaleoMetadataResponse>('/api/paleo/metadata', { lang }, signal);
   },
   getVocabulary(lang: PaleoLanguage, signal?: AbortSignal) {
-    return getJson<VocabularyResponse>(
-      '/api/paleo/vocabulary',
-      { lang },
-      signal
-    );
+    return getJson<VocabularyResponse>('/api/paleo/vocabulary', { lang }, signal);
   },
 };

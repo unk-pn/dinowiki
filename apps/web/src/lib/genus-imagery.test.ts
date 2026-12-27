@@ -13,10 +13,7 @@ test('rejects missing and inherited illustration keys', () => {
 
 test('the published illustration registry matches canonical genera and local variants', async () => {
   const snapshot: unknown = JSON.parse(
-    await readFile(
-      new URL('../../../api/data/raw/open-paleo.json', import.meta.url),
-      'utf8'
-    )
+    await readFile(new URL('../../../api/data/raw/open-paleo.json', import.meta.url), 'utf8')
   );
   assert.ok(snapshot && typeof snapshot === 'object' && 'genera' in snapshot);
   const genera = snapshot.genera;
@@ -26,24 +23,15 @@ test('the published illustration registry matches canonical genera and local var
   for (const genus of Object.keys(genusImagery)) {
     const work = getGenusImagery(genus);
     assert.ok(work);
-    const entry: unknown = Object.getOwnPropertyDescriptor(
-      genera,
-      genus
-    )?.value;
+    const entry: unknown = Object.getOwnPropertyDescriptor(genera, genus)?.value;
     assert.ok(
-      entry &&
-        typeof entry === 'object' &&
-        'species' in entry &&
-        Array.isArray(entry.species),
+      entry && typeof entry === 'object' && 'species' in entry && Array.isArray(entry.species),
       genus
     );
     assert.ok(
       entry.species.some(
         (item: unknown) =>
-          item &&
-          typeof item === 'object' &&
-          'name' in item &&
-          item.name === work.species
+          item && typeof item === 'object' && 'name' in item && item.name === work.species
       ),
       genus
     );

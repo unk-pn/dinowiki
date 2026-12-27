@@ -46,10 +46,7 @@ export function setupDom(url: string) {
     Object.defineProperty(globalThis, key, {
       configurable: true,
       writable: true,
-      value:
-        typeof value === 'function' && /^[a-z]/.test(key)
-          ? value.bind(dom.window)
-          : value,
+      value: typeof value === 'function' && /^[a-z]/.test(key) ? value.bind(dom.window) : value,
     });
   }
   const origin = process.env.NEXT_PUBLIC_API_URL;

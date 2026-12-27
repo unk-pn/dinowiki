@@ -1,20 +1,12 @@
 import { Separator } from '@/components/ui/separator';
 import { LoadingDemo } from './loading-demo';
-import {
-  CircleCheck,
-  TriangleAlert,
-  CircleX,
-  Info,
-  Feather,
-} from 'lucide-react';
+import { CircleCheck, TriangleAlert, CircleX, Info, Feather } from 'lucide-react';
 import { Controls } from './controls';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { AppShell } from '../../app-shell';
 
-export default async function DesignSystem({
-  params,
-}: PageProps<'/[locale]/dev/design-system'>) {
+export default async function DesignSystem({ params }: PageProps<'/[locale]/dev/design-system'>) {
   if (process.env.NODE_ENV !== 'development') notFound();
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Design' });
@@ -24,14 +16,8 @@ export default async function DesignSystem({
         <div className="@container">
           <h1 className="display-m mt-12 mb-8">{t('title')}</h1>
           <nav className="ui-m flex flex-wrap gap-x-6 gap-y-2">
-            {(
-              ['palette', 'type', 'geometry', 'controls', 'feedback'] as const
-            ).map((key) => (
-              <a
-                key={key}
-                href={'#' + key}
-                className="text-link inline-flex min-h-11 items-center"
-              >
+            {(['palette', 'type', 'geometry', 'controls', 'feedback'] as const).map((key) => (
+              <a key={key} href={'#' + key} className="text-link inline-flex min-h-11 items-center">
                 {t(key)}
               </a>
             ))}
@@ -70,9 +56,7 @@ export default async function DesignSystem({
               {t('range')} · 0 · {t('unknown')} · × ± ≈ − ²
             </p>
             <details className="mt-6">
-              <summary className="ui-m cursor-pointer py-3 text-brand-text">
-                {t('scale')}
-              </summary>
+              <summary className="ui-m cursor-pointer py-3 text-brand-text">{t('scale')}</summary>
               {[
                 'display-l',
                 'display-m',
@@ -89,13 +73,8 @@ export default async function DesignSystem({
                 'caption',
                 'micro',
               ].map((role) => (
-                <div
-                  key={role}
-                  className="flex flex-wrap items-baseline gap-x-6 border-t py-3"
-                >
-                  <code className="caption w-24 text-muted-foreground">
-                    {role}
-                  </code>
+                <div key={role} className="flex flex-wrap items-baseline gap-x-6 border-t py-3">
+                  <code className="caption w-24 text-muted-foreground">{role}</code>
                   <p className={role}>{t('type')}</p>
                 </div>
               ))}
@@ -129,10 +108,7 @@ export default async function DesignSystem({
             <div className="my-6 flex flex-wrap items-end gap-5">
               {[4, 8, 12, 16, 24, 32, 40, 64].map((space) => (
                 <div className="caption" key={space}>
-                  <div
-                    className="mb-2 h-2 bg-foreground"
-                    style={{ width: space / 16 + 'rem' }}
-                  />
+                  <div className="mb-2 h-2 bg-foreground" style={{ width: space / 16 + 'rem' }} />
                   {space}
                 </div>
               ))}

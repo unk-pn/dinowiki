@@ -114,9 +114,7 @@ test('isolates server requests, languages, names and pages across the four endpo
     const client = getQueryClient();
     for (const lang of ['en', 'ru'] as const) {
       const queries = paleoQueries;
-      await client.fetchQuery(
-        queries.genera(lang, { q: 'a b', page: 2, pageSize: 24 })
-      );
+      await client.fetchQuery(queries.genera(lang, { q: 'a b', page: 2, pageSize: 24 }));
       await client.fetchQuery(queries.genus('A/B', lang));
       await client.fetchQuery(queries.metadata(lang));
       await client.fetchQuery(queries.vocabulary(lang));
@@ -141,14 +139,10 @@ test('isolates server requests, languages, names and pages across the four endpo
       { q: 'b', page: 2 },
     ]) {
       expect(
-        client.getQueryData(
-          paleoQueries.genera('en', { ...params, pageSize: 24 }).queryKey
-        )
+        client.getQueryData(paleoQueries.genera('en', { ...params, pageSize: 24 }).queryKey)
       ).toBeUndefined();
     }
-    expect(
-      client.getQueryData(paleoQueries.genus('Other', 'en').queryKey)
-    ).toBeUndefined();
+    expect(client.getQueryData(paleoQueries.genus('Other', 'en').queryKey)).toBeUndefined();
   }));
 test('preserves status and rejects invalid JSON without a server retry', () =>
   localApi(async (requests) => {
@@ -160,9 +154,7 @@ test('preserves status and rejects invalid JSON without a server retry', () =>
       else {
         await expect(result).rejects.toBeInstanceOf(PaleoHttpError);
         await expect(result).rejects.toMatchObject(
-          q === 'known'
-            ? { status: 400, code: 'bad_request' }
-            : { status: Number(q) }
+          q === 'known' ? { status: 400, code: 'bad_request' } : { status: Number(q) }
         );
       }
       expect(client.getQueryData(options.queryKey)).toBeUndefined();
@@ -176,13 +168,11 @@ test('cancels a pending body without caching or retrying', () =>
     const started = Promise.withResolvers<void>();
     const finish = Promise.withResolvers<void>();
     const transport = spyOn(globalThis, 'fetch');
-    const body = spyOn(Response.prototype, 'json').mockImplementation(
-      async () => {
-        started.resolve();
-        await finish.promise;
-        throw new SyntaxError('cancelled');
-      }
-    );
+    const body = spyOn(Response.prototype, 'json').mockImplementation(async () => {
+      started.resolve();
+      await finish.promise;
+      throw new SyntaxError('cancelled');
+    });
     try {
       const result = client.fetchQuery(options);
       const rejected = result.catch((error: unknown) => error);

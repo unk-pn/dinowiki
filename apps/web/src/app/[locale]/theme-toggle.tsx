@@ -15,8 +15,7 @@ const getServerSnapshot = () => false;
 // Forward only clicks inside the original control, never native button clicks.
 function captureRepeat(button: HTMLButtonElement) {
   function repeat(event: MouseEvent) {
-    if (event.target !== document.documentElement || !button.isConnected)
-      return;
+    if (event.target !== document.documentElement || !button.isConnected) return;
     const { left, right, top, bottom } = button.getBoundingClientRect();
     if (
       event.clientX >= left &&
@@ -47,17 +46,12 @@ export function ThemeToggle() {
   const t = useTranslations('Theme');
   const active = useRef<Reveal | null>(null);
   const { setTheme, resolvedTheme } = useTheme();
-  const hydrated = useSyncExternalStore(
-    subscribe,
-    getSnapshot,
-    getServerSnapshot
-  );
+  const hydrated = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const dark = hydrated && resolvedTheme === 'dark';
   const label = hydrated ? t(dark ? 'toLight' : 'toDark') : t('label');
   function toggle(button: HTMLButtonElement) {
-    const target =
-      (active.current?.target ?? resolvedTheme) === 'dark' ? 'light' : 'dark';
+    const target = (active.current?.target ?? resolvedTheme) === 'dark' ? 'light' : 'dark';
     const root = document.documentElement;
     const previous = active.current;
     if (
@@ -80,10 +74,7 @@ export function ThemeToggle() {
     const box = button.getBoundingClientRect();
     const x = box.left + box.width / 2;
     const y = box.top + box.height / 2;
-    const reach = Math.hypot(
-      Math.max(x, innerWidth - x),
-      Math.max(y, innerHeight - y)
-    );
+    const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     root.style.setProperty('--reveal-x', x + 'px');
     root.style.setProperty('--reveal-y', y + 'px');
     root.style.setProperty('--reveal-reach', reach + 'px');
@@ -104,18 +95,14 @@ export function ThemeToggle() {
       active.current = reveal;
       function commit() {
         if (active.current !== reveal) return;
-        if (!root.classList.contains(reveal.target))
-          flushSync(() => setTheme(reveal.target));
+        if (!root.classList.contains(reveal.target)) flushSync(() => setTheme(reveal.target));
       }
       void transition.ready.then(
         () => {
           if (active.current !== reveal) return;
           const animation = document
             .getAnimations()
-            .find(
-              (a) =>
-                a instanceof CSSAnimation && a.animationName === 'theme-reveal'
-            );
+            .find((a) => a instanceof CSSAnimation && a.animationName === 'theme-reveal');
           if (!animation) return;
           reveal.animation = animation;
           // Commit the source theme before the reversed snapshot disappears.

@@ -48,9 +48,7 @@ export function LoadingDemo() {
           )}
         >
           <p className="heading-s">{t('sample')}</p>
-          <p className="body-m mt-2">
-            {t.rich('prose', { i: (chunks) => <i>{chunks}</i> })}
-          </p>
+          <p className="body-m mt-2">{t.rich('prose', { i: (chunks) => <i>{chunks}</i> })}</p>
         </div>
       </div>
     </div>

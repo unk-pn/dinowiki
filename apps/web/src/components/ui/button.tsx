@@ -14,8 +14,7 @@ const buttonVariants = cva(
           'border-input [&:not(:disabled)]:hover:bg-muted [&:not(:disabled)]:active:bg-accent',
         secondary:
           'bg-secondary [&:not(:disabled)]:hover:bg-accent [&:not(:disabled)]:active:bg-border',
-        ghost:
-          '[&:not(:disabled)]:hover:bg-muted [&:not(:disabled)]:active:bg-accent',
+        ghost: '[&:not(:disabled)]:hover:bg-muted [&:not(:disabled)]:active:bg-accent',
         destructive:
           'text-destructive border-current [&:not(:disabled)]:hover:bg-card [&:not(:disabled)]:active:bg-muted',
         link: 'text-link',

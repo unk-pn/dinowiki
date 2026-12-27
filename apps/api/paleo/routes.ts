@@ -35,9 +35,7 @@ const handleError: ErrorRequestHandler = (error: unknown, _req, res, next) => {
     next(error);
     return;
   }
-  const status = isRecord(error)
-    ? (error.status ?? error.statusCode)
-    : undefined;
+  const status = isRecord(error) ? (error.status ?? error.statusCode) : undefined;
   if (status === 400) {
     sendError(res, 400, 'bad_request', 'Invalid Open Paleo request');
   } else if (status === 404) {
@@ -90,10 +88,8 @@ function prepareLanguage(paleo: Paleo, language: PaleoLanguage) {
     if (cached) return cached;
 
     const treeNodes = vocabulary.treeNodes;
-    const treeLabel =
-      treeNodes && Object.hasOwn(treeNodes, key) ? treeNodes[key] : undefined;
-    const displayName =
-      paleo.getEntity('clades', key, language)?.displayName ?? treeLabel ?? key;
+    const treeLabel = treeNodes && Object.hasOwn(treeNodes, key) ? treeNodes[key] : undefined;
+    const displayName = paleo.getEntity('clades', key, language)?.displayName ?? treeLabel ?? key;
     const node = { key, displayName };
     nodes.set(key, node);
     return node;
@@ -122,101 +118,86 @@ export function createPaleoRouter(paleo: Paleo) {
     ru: prepareLanguage(paleo, 'ru'),
   };
 
-  router.get(
-    '/metadata',
-    (req, res: Response<PaleoMetadataResponse | PaleoErrorResponse>) => {
-      if (!readLanguage(req.query.lang, res)) return;
-      const { version, schema_version, license, attribution, paleogeography } =
-        paleo.metadata;
-      res.json({
-        version,
-        schemaVersion: schema_version,
-        source: {
-          name: 'Open Paleo',
-          url: 'https://github.com/open-paleo/data',
-          attribution,
+  router.get('/metadata', (req, res: Response<PaleoMetadataResponse | PaleoErrorResponse>) => {
+    if (!readLanguage(req.query.lang, res)) return;
+    const { version, schema_version, license, attribution, paleogeography } = paleo.metadata;
+    res.json({
+      version,
+      schemaVersion: schema_version,
+      source: {
+        name: 'Open Paleo',
+        url: 'https://github.com/open-paleo/data',
+        attribution,
+      },
+      license,
+      ...(paleogeography && {
+        paleogeography: {
+          model: paleogeography.model,
+          citation: paleogeography.citation,
+          license: paleogeography.license,
         },
-        license,
-        ...(paleogeography && {
-          paleogeography: {
-            model: paleogeography.model,
-            citation: paleogeography.citation,
-            license: paleogeography.license,
-          },
-        }),
-        supportedLanguages: [...supportedLanguages],
-        defaultLanguage,
-      });
+      }),
+      supportedLanguages: [...supportedLanguages],
+      defaultLanguage,
+    });
+  });
+
+  router.get('/vocabulary', (req, res: Response<VocabularyResponse | PaleoErrorResponse>) => {
+    const language = readLanguage(req.query.lang, res);
+    if (!language) return;
+    res.json(languages[language].vocabulary);
+  });
+
+  router.get('/genera', (req, res: Response<ListGeneraResponse | PaleoErrorResponse>) => {
+    const language = readLanguage(req.query.lang, res);
+    if (!language) return;
+
+    const page = positiveInteger(req.query.page, 1);
+    const pageSize = positiveInteger(req.query.pageSize, 24);
+    const { q } = req.query;
+    if (page === undefined || pageSize === undefined || pageSize > 100) {
+      sendError(
+        res,
+        400,
+        'bad_request',
+        'page must be a positive integer and pageSize must be between 1 and 100'
+      );
+      return;
     }
-  );
-
-  router.get(
-    '/vocabulary',
-    (req, res: Response<VocabularyResponse | PaleoErrorResponse>) => {
-      const language = readLanguage(req.query.lang, res);
-      if (!language) return;
-      res.json(languages[language].vocabulary);
+    if (q !== undefined && typeof q !== 'string') {
+      sendError(res, 400, 'bad_request', 'q must be a single string');
+      return;
     }
-  );
 
-  router.get(
-    '/genera',
-    (req, res: Response<ListGeneraResponse | PaleoErrorResponse>) => {
-      const language = readLanguage(req.query.lang, res);
-      if (!language) return;
+    const query = normalizeSearch(q ?? '');
+    const summaries = [...languages[language].summaries.values()];
+    const matches = query
+      ? summaries.filter(
+          ({ genus, displayName }) =>
+            normalizeSearch(genus).includes(query) || normalizeSearch(displayName).includes(query)
+        )
+      : summaries;
+    const total = matches.length;
+    const offset = (page - 1) * pageSize;
+    const items = offset < total ? matches.slice(offset, offset + pageSize) : [];
+    res.json({ items, page, pageSize, total });
+  });
 
-      const page = positiveInteger(req.query.page, 1);
-      const pageSize = positiveInteger(req.query.pageSize, 24);
-      const { q } = req.query;
-      if (page === undefined || pageSize === undefined || pageSize > 100) {
-        sendError(
-          res,
-          400,
-          'bad_request',
-          'page must be a positive integer and pageSize must be between 1 and 100'
-        );
-        return;
-      }
-      if (q !== undefined && typeof q !== 'string') {
-        sendError(res, 400, 'bad_request', 'q must be a single string');
-        return;
-      }
+  router.get<GenusPathParams, GenusDetail | PaleoErrorResponse>('/genera/:name', (req, res) => {
+    const language = readLanguage(req.query.lang, res);
+    if (!language) return;
 
-      const query = normalizeSearch(q ?? '');
-      const summaries = [...languages[language].summaries.values()];
-      const matches = query
-        ? summaries.filter(
-            ({ genus, displayName }) =>
-              normalizeSearch(genus).includes(query) ||
-              normalizeSearch(displayName).includes(query)
-          )
-        : summaries;
-      const total = matches.length;
-      const offset = (page - 1) * pageSize;
-      const items =
-        offset < total ? matches.slice(offset, offset + pageSize) : [];
-      res.json({ items, page, pageSize, total });
+    const { name } = req.params;
+    const { summaries, getNode, vocabulary } = languages[language];
+    const genus = paleo.getEntity('genera', name, language);
+    const summary = summaries.get(name);
+    if (!genus || !summary) {
+      sendError(res, 404, 'not_found', 'Open Paleo record not found');
+      return;
     }
-  );
 
-  router.get<GenusPathParams, GenusDetail | PaleoErrorResponse>(
-    '/genera/:name',
-    (req, res) => {
-      const language = readLanguage(req.query.lang, res);
-      if (!language) return;
-
-      const { name } = req.params;
-      const { summaries, getNode, vocabulary } = languages[language];
-      const genus = paleo.getEntity('genera', name, language);
-      const summary = summaries.get(name);
-      if (!genus || !summary) {
-        sendError(res, 404, 'not_found', 'Open Paleo record not found');
-        return;
-      }
-
-      res.json(toGenusDetail(summary, genus, getNode, vocabulary));
-    }
-  );
+    res.json(toGenusDetail(summary, genus, getNode, vocabulary));
+  });
 
   router.get('/:section/:id', (req, res) => {
     const { section, id } = req.params;
