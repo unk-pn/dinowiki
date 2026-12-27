@@ -83,3 +83,11 @@ Zod Mini 4.6.7 сэкономил 14774 байта gzip. Потребовало�
 ## Финальная проверка перед Archive
 
 Реализация 55e122b4f06cb68e83c30fa689f306d35e045829. Повторно прошли bun run check (51 модульный и 10 компонентных тестов, 0 проблем локализации), bun run build, bun run build:e2e, Chromium 36/36 за 22,3 с и WebKit 36/36 за 26,3 с. Всего 97 уникальных тестов. До переноса S1–S7 openspec validate --all --strict прошёл 8/8.
+
+## Archive и GitHub Actions
+
+27 декабря 2026 года требование и сценарии S1–S7 перенесены в web-foundation. Текст блока совпал с согласованной дельтой, остальные требования сохранены. После Archive локально прошли все 7 основных спецификаций в строгом режиме.
+
+[Quality, попытка 1](https://github.com/unk-pn/dinowiki/actions/runs/52121338106/attempts/1) для `ab4c2215ca284e043191bc1aadeeb86b0c80ed77` в chore/code-conventions завершился со статусом success. Прошли проверка коммитов, bun run check (51 модульный тест, 10 компонентных тестов, 0 проблем локализации), production build, Chromium 36/36 за 49,6 с, загрузка артефактов, OpenSpec 7/7 и git diff --exit-code HEAD. WebKit проверен локально.
+
+GitHub предупредил о запуске actions/checkout@v4, actions/setup-node@v4 и actions/upload-artifact@v4 на Node.js 24 в связи с прекращением поддержки Node.js 20. Workflow в рамках H не менялся.
