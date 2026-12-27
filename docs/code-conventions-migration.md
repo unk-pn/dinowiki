@@ -20,7 +20,7 @@ Audit выполнен на 2880e8e. Владелец согласовал [ре
 
 Этап P завершён и согласован. Реализация 907fec7. [Проверка align-paleo-responses](../openspec/changes/archive/2026-12-27-align-paleo-responses/verification.md) фиксирует совместимость 21 типа K, совпадение 23 контрольных ответов и 1476 ответов справочников, 2872 пары путей к роду и 81 уникальный тест. Владелец согласовал переход от исходной записи к GenusDetail для закодированного имени секции genera. D2 и T5 закрыты в реализации.
 
-Следующий шаг — начать в отдельном чате Explore и Propose `validate-web-responses` (H) для D1. До Apply H отдельно согласовать спецификацию.
+Этап H завершён и архивирован. Реализация 55e122b. [Проверка validate-web-responses](../openspec/changes/archive/2026-12-27-validate-web-responses/verification.md) фиксирует закрытие D1 и дополнительное ревью сборки. Zod Mini остаётся возможной будущей оптимизацией вне обязательной очереди. Следующий шаг — Explore и Propose isolate-web-features (F).
 
 ## Порядок работы в новом чате
 
@@ -88,3 +88,4 @@ Audit выполнен на 2880e8e. Владелец согласовал [ре
 | 6 · M | Архивирован | [Проверка](../openspec/changes/archive/2026-12-27-normalize-format-and-imports/verification.md) | Этап K завершён |
 | 7 · K | Архивирован | [Проверка](../openspec/changes/archive/2026-12-27-define-public-schemas/verification.md), 11/11 задач, 77 уникальных тестов | Новый чат для align-paleo-responses |
 | 8 · P | Архивирован | [Проверка](../openspec/changes/archive/2026-12-27-align-paleo-responses/verification.md), 14/14 задач, 81 уникальный тест | Новый чат для validate-web-responses |
+| 9 · H | Архивирован | [Проверка](../openspec/changes/archive/2026-12-27-validate-web-responses/verification.md), 9/9 задач, 97 уникальных тестов | Новый чат для isolate-web-features |

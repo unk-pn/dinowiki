@@ -57,7 +57,7 @@ Consider full scientific species names, common abbreviations, alternative names,
 
 These items remain open until the indicated regression checks pass. Finding IDs refer to the audit-code-conventions report.
 
-- [ ] D1 — reject malformed success bodies before Query caches them. Verify all four clients, retry counts and HTTP status preservation.
+- [x] D1 — All four web methods validate successful responses before Query. Verified HTTP status preservation, retries and cancellation.
 - [x] R1 — pending search survives a new tab, a prevented click and same-URL navigation. Confirmed departure, delayed routing and history in Chromium.
 - [x] R2 — loading and 404 name the requested genus in both locales. A failed refresh retains the description.
 - [x] X1 — verified both name fragments and the selected axe rules in the header and drawer in EN/RU. Removed the exception.
