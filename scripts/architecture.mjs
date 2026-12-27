@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
 
+import { inspectStyles } from './architecture-css.mjs';
 import { verifyBoundaries } from './architecture-fixtures.mjs';
 import { findViolation, workspaceRoots } from './architecture-rules.mjs';
+import { inspectWeb } from './architecture-web.mjs';
 
 const typescriptFilePattern = /\.tsx?$/;
 
@@ -16,7 +18,7 @@ function readGraph(directory) {
   return JSON.parse(output);
 }
 
-function inspectGraph(directory) {
+async function inspectGraph(directory) {
   const { modules, summary } = readGraph(directory);
   const violations = summary.violations.map(({ rule, from, to }) => ({
     rule: rule.name,
@@ -36,11 +38,16 @@ function inspectGraph(directory) {
       }
     }
   }
+  function report(rule, source, target) {
+    violations.push({ rule, source, target });
+  }
+  inspectWeb(directory, modules, report);
+  await inspectStyles(directory, report);
   console.log(directory === process.cwd() ? 'project' : 'fixtures', modules.length, 'modules');
   return violations;
 }
 
-verifyBoundaries(inspectGraph);
-const violations = inspectGraph(process.cwd());
+await verifyBoundaries(inspectGraph);
+const violations = await inspectGraph(process.cwd());
 for (const { rule, source, target } of violations) console.error(rule, source, '→', target);
 if (violations.length) process.exitCode = 1;

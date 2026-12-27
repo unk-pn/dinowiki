@@ -1,6 +1,7 @@
 const webRoot = 'apps/web';
 const apiRoot = 'apps/api';
 const contractsRoot = 'packages/contracts';
+export const src = webRoot + '/src/';
 const appRoot = webRoot + '/src/app/';
 const sharedRoot = webRoot + '/src/shared/';
 const featureNamePattern = /^apps\/web\/src\/features\/([^/]+)\//;
@@ -21,11 +22,47 @@ function crossesApplications(source, target) {
   );
 }
 
+export const testModule = /(?:\.test|\/test-utils)\.tsx?$|\/shared\/testing\//;
+const registryConsumers = new Set([
+  sharedRoot + 'lib/genus-imagery.ts',
+  sharedRoot + 'lib/genus-imagery.test.ts',
+]);
+
+export function serverRoot(path) {
+  return path === src + 'proxy.ts' || path === src + 'i18n/request.ts';
+}
+
+export function knownZone(path) {
+  return (
+    path.startsWith(appRoot) ||
+    path.startsWith(sharedRoot) ||
+    getFeatureName(path) ||
+    path.startsWith(src + 'i18n/') ||
+    path === src + 'proxy.ts'
+  );
+}
+
 function checkFrontendBoundary(source, target) {
   const owner = getFeatureName(source);
   const dependency = getFeatureName(target);
-  if (source.startsWith(sharedRoot) && (dependency || target.startsWith(appRoot))) return 'shared';
-  if (owner && target.startsWith(appRoot)) return 'upstream';
+  if (target === sharedRoot + 'lib/illustrations.ts' && !registryConsumers.has(source))
+    return 'registry';
+  if (source.startsWith(src) && !testModule.test(source) && testModule.test(target))
+    return 'test-only';
+  if (source.startsWith(sharedRoot + 'lib/') && target.startsWith(sharedRoot + 'components/'))
+    return 'infrastructure';
+  if (
+    source.startsWith(sharedRoot + 'components/ui/') &&
+    target.startsWith(sharedRoot + 'components/paleo/')
+  )
+    return 'ui';
+  if (
+    (source.startsWith(sharedRoot) || source.startsWith(src + 'i18n/') || serverRoot(source)) &&
+    (dependency || target.startsWith(appRoot) || serverRoot(target))
+  )
+    return 'shared';
+  if (owner && (target.startsWith(appRoot) || serverRoot(target))) return 'upstream';
+  if (owner && owner === dependency && publicEntryPattern.test(target)) return 'self-entry';
   if (!dependency || owner === dependency) return undefined;
   if (owner) return 'independent';
   if (!source.startsWith(appRoot) || !publicEntryPattern.test(target)) return 'private';
@@ -46,5 +83,14 @@ export function findViolation(source, { module: specifier, resolved: target, cou
     (target.startsWith(contractsRoot + '/') || specifier.startsWith('@dinowiki/contracts/'))
   )
     return 'contracts-entry';
+  if (
+    source.startsWith(src) &&
+    specifier !== '@dinowiki/contracts' &&
+    !knownZone(target) &&
+    (projectImportPattern.test(specifier) ||
+      target.startsWith('apps/') ||
+      target.startsWith('scripts/'))
+  )
+    return 'outside';
   return checkFrontendBoundary(source, target);
 }
