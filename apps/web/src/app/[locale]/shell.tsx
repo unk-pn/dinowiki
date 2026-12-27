@@ -21,6 +21,9 @@ import { flushSync } from 'react-dom';
 import { announceNavigation, Link } from '@/i18n/navigation';
 import { Button } from '@/shared/components/ui/button';
 import { TooltipProvider } from '@/shared/components/ui/tooltip';
+import { cn } from '@/shared/lib/utils';
+
+import styles from './shell.module.css';
 
 const icons = {
   home: House,
@@ -361,13 +364,16 @@ export function Shell({ locale, locales, entries, theme, preview, children }: Sh
   };
   return (
     <TooltipProvider delayDuration={450}>
-      <div className="app-shell" onClick={followPreviewAnchor}>
-        <a className="shell-skip" href="#main-content">
+      <div className={cn('app-shell', styles.container)} onClick={followPreviewAnchor}>
+        <a
+          className="fixed top-2 left-2 z-80 translate-y-[-150%] rounded-lg bg-card px-4 py-2 text-brand-text focus:translate-y-0"
+          href="#main-content"
+        >
           {t('skip')}
         </a>
         <Dialog.Root open={open} onOpenChange={setOpen}>
           <header ref={header} className="sticky top-0 z-30 border-b bg-background">
-            <div ref={desktop} className="shell-topbar">
+            <div ref={desktop} className={styles.topbar}>
               <Link
                 ref={desktopBrand}
                 onNavigate={announceNavigation}
@@ -381,7 +387,10 @@ export function Shell({ locale, locales, entries, theme, preview, children }: Sh
             </div>
             <div
               ref={mobile}
-              className="shell-mobile flex items-center gap-3 px-2 pt-[env(safe-area-inset-top)]"
+              className={cn(
+                styles.mobile,
+                'flex items-center gap-3 px-2 pt-[env(safe-area-inset-top)]'
+              )}
             >
               <Dialog.Trigger asChild>
                 <Button ref={mobileMenu} size="icon" variant="ghost" aria-label={t('menu')}>
@@ -398,9 +407,14 @@ export function Shell({ locale, locales, entries, theme, preview, children }: Sh
             </div>
           </header>
           <Dialog.Portal>
-            <Dialog.Overlay className="shell-backdrop fixed inset-0 z-40 bg-black/45" />
+            <Dialog.Overlay
+              className={cn(styles.backdrop, 'veil fixed inset-0 z-40 bg-black/45')}
+            />
             <Dialog.Content
-              className="shell-drawer fixed inset-y-0 left-0 z-50 flex w-[min(16rem,calc(100vw-2rem))] flex-col bg-sidebar text-sidebar-foreground"
+              className={cn(
+                styles.drawer,
+                'fixed inset-y-0 left-0 z-50 flex w-[min(16rem,calc(100vw-2rem))] flex-col bg-sidebar text-sidebar-foreground'
+              )}
               aria-describedby={undefined}
               onCloseAutoFocus={(event) => {
                 const target = closeTarget.current;

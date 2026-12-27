@@ -65,6 +65,30 @@ for (const statement of [
   );
 }
 
+const field = 'apps/web/src/features/catalog/search-field.tsx';
+const moduleImport = "import styles from './catalog.module.css';";
+const fieldBlock = `import { Search } from 'lucide-react';
+import type { ComponentProps } from 'react';
+import { Input } from '@/shared/components/ui/input';
+import { cn } from '@/shared/lib/utils';
+${moduleImport}`;
+checkImports(field, fieldBlock);
+for (const invalid of [
+  moduleImport + '\n' + fieldBlock.replace(moduleImport, ''),
+  fieldBlock.replace(moduleImport, ''),
+  fieldBlock.replace('catalog.module.css', 'other.module.css'),
+  fieldBlock + '\n' + moduleImport,
+  fieldBlock + "\nimport 'setup';",
+]) {
+  assert.throws(() => checkImports(field, invalid), orderError);
+}
+for (const replacement of ['import', 'import type styles from', 'import * as styles from']) {
+  assert.throws(
+    () => checkImports(field, fieldBlock.replace('import styles from', replacement)),
+    effectError
+  );
+}
+
 for (const path of sourcePaths()) {
   if (path !== layout) checkImports(path, readSource(path));
 }

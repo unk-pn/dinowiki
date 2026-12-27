@@ -127,6 +127,10 @@ for (const locale of ['en', 'ru'] as const) {
 
 test('keeps the search icon at 18px when the root font changes', async ({ page }) => {
   await page.goto('/en/catalog');
+  const input = page.getByRole('textbox');
+  await expect(input).toHaveCSS('min-height', '44px');
+  await expect(input).toHaveCSS('padding-inline-start', '40px');
+  await expect(input).toHaveCSS('padding-inline-end', '44px');
   const icon = page.locator('svg:has(+ #catalog-search)');
   for (const size of [16, 20]) {
     await page.locator('html').evaluate((root, px) => {

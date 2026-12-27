@@ -1,0 +1,30 @@
+.image.card {
+  block-size: 100%;
+}
+
+.image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: white;
+  text-align: center;
+}
+
+.image:has([role='status']) {
+  background: var(--muted);
+}
+
+.image img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.image.lightbox {
+  max-block-size: 64dvh;
+}

@@ -4,11 +4,16 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
 import type { GenusImagery } from '@/shared/lib/genus-imagery';
+import { cn } from '@/shared/lib/utils';
+
+import styles from './genus-image.module.css';
 
 interface GenusImageProps {
   work: GenusImagery;
   size?: 'card' | 'detail' | 'lightbox';
 }
+
+const sizeClasses = { card: styles.card, detail: undefined, lightbox: styles.lightbox };
 
 const imageSizes = {
   card: 'auto, (max-width: 640px) calc(100vw - 56px), 280px',
@@ -24,7 +29,7 @@ export function GenusImage({ work, size = 'card' }: GenusImageProps) {
 
   return (
     <span
-      className={`genus-image genus-image-${size}`}
+      className={cn(styles.image, sizeClasses[size])}
       style={detail ? { aspectRatio: work.width + ' / ' + work.height } : undefined}
       data-illustration={work.id}
     >

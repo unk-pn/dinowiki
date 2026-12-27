@@ -8,7 +8,9 @@ import type { PaleoLanguage } from '@dinowiki/contracts';
 import { Button } from '@/shared/components/ui/button';
 import { Label } from '@/shared/components/ui/label';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/shared/components/ui/tooltip';
+import { cn } from '@/shared/lib/utils';
 
+import styles from './catalog.module.css';
 import { CatalogResults } from './catalog-results';
 import { CatalogSkeleton } from './loading-results';
 import type { CatalogParams } from './params';
@@ -65,7 +67,7 @@ export function Catalog({ locale, initial }: CatalogProps) {
                   <Button
                     variant="ghost"
                     size="icon"
-                    className="catalog-clear size-10"
+                    className={cn(styles.clear, 'size-10')}
                     type="button"
                     aria-label={t('clear')}
                     onClick={clear}
@@ -83,7 +85,7 @@ export function Catalog({ locale, initial }: CatalogProps) {
         <h2 id="catalog-results" ref={heading} tabIndex={-1} className="heading-m">
           {t('results')}
         </h2>
-        <div className="catalog-status mt-2">
+        <div className={cn(styles.status, 'mt-2')}>
           <div role="status" className="caption text-muted-foreground">
             {visible && (
               <span className="block">

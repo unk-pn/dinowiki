@@ -1,20 +1,22 @@
 import { Label } from '@/shared/components/ui/label';
 import { Skeleton } from '@/shared/components/ui/skeleton';
+import { cn } from '@/shared/lib/utils';
 
+import styles from './catalog.module.css';
 import { pageSize } from './params';
 import { SearchField } from './search-field';
 
 export function CatalogSkeleton() {
   return (
-    <ul className="catalog-grid mt-4" aria-hidden="true">
+    <ul className={cn(styles.grid, 'mt-4')} aria-hidden="true">
       {Array.from({ length: pageSize }, (_, index) => (
         <li key={index}>
-          <div className="catalog-cell">
-            <Skeleton className="catalog-card-media h-auto" />
-            <div className="catalog-card-credit caption">
+          <div className={styles.cell}>
+            <Skeleton className={cn(styles.cardMedia, 'h-auto')} />
+            <div className={cn(styles.cardCredit, 'caption')}>
               <Skeleton className="h-3 w-2/3" />
             </div>
-            <div className="catalog-card-details">
+            <div className={styles.cardDetails}>
               <Skeleton className="h-6 w-3/4" />
               <Skeleton className="mt-2 h-3 w-1/2" />
             </div>
@@ -39,7 +41,7 @@ export function CatalogLoading({ label, search, results }: CatalogLoadingProps) 
         <SearchField id="catalog-search-loading" disabled />
       </div>
       <h2 className="heading-m">{results}</h2>
-      <div className="catalog-status caption mt-2 text-muted-foreground" role="status">
+      <div className={cn(styles.status, 'caption mt-2 text-muted-foreground')} role="status">
         {label}
       </div>
       <CatalogSkeleton />

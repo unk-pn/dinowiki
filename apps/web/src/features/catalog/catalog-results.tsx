@@ -9,7 +9,9 @@ import { GenusImage } from '@/shared/components/paleo/genus-image';
 import { TaxonName } from '@/shared/components/paleo/taxon-name';
 import { Button } from '@/shared/components/ui/button';
 import { getGenusImagery } from '@/shared/lib/genus-imagery';
+import { cn } from '@/shared/lib/utils';
 
+import styles from './catalog.module.css';
 import { catalogHref, type CatalogParams, pageSize } from './params';
 
 interface CatalogCardProps {
@@ -24,9 +26,9 @@ function CatalogCard({ item }: CatalogCardProps) {
       <Link
         href={'/catalog/' + encodeURIComponent(item.genus)}
         onNavigate={announceNavigation}
-        className="catalog-card catalog-cell"
+        className={cn(styles.card, styles.cell)}
       >
-        <span className="catalog-card-media">
+        <span className={styles.cardMedia}>
           {work ? (
             <GenusImage key={work.id} work={work} />
           ) : (
@@ -35,17 +37,17 @@ function CatalogCard({ item }: CatalogCardProps) {
             </span>
           )}
         </span>
-        <span className="catalog-card-credit caption text-muted-foreground">
+        <span className={cn(styles.cardCredit, 'caption text-muted-foreground')}>
           {work && (
             <>
               {work.author} · {work.rights.label}
             </>
           )}
         </span>
-        <span className="catalog-card-details">
-          <span className="catalog-card-name heading-s">
+        <span className={styles.cardDetails}>
+          <span className="heading-s">
             <TaxonName
-              primaryClassName="catalog-directional-underline"
+              primaryClassName={cn(styles.directionalUnderline)}
               genus={item.genus}
               displayName={item.displayName}
             />
@@ -133,7 +135,7 @@ export function CatalogResults({ data, onClear, ...pagination }: CatalogResultsP
   }
   return (
     <>
-      <ul className="catalog-grid mt-4">
+      <ul className={cn(styles.grid, 'mt-4')}>
         {data.items.map((item) => (
           <CatalogCard key={item.genus} item={item} />
         ))}

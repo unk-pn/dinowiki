@@ -14,6 +14,92 @@ const layoutOrder = [
   'next/font/local',
 ];
 
+const catalog = 'apps/web/src/features/catalog/';
+const moduleOrders = new Map([
+  [
+    'apps/web/src/app/[locale]/shell.tsx',
+    [
+      'lucide-react',
+      'next/navigation',
+      'next-intl',
+      'radix-ui',
+      'react',
+      'react-dom',
+      '@/i18n/navigation',
+      '@/shared/components/ui/button',
+      '@/shared/components/ui/tooltip',
+      '@/shared/lib/utils',
+      './shell.module.css',
+    ],
+  ],
+  [
+    catalog + 'catalog-results.tsx',
+    [
+      'lucide-react',
+      'next-intl',
+      'react',
+      '@dinowiki/contracts',
+      '@/i18n/navigation',
+      '@/shared/components/paleo/genus-image',
+      '@/shared/components/paleo/taxon-name',
+      '@/shared/components/ui/button',
+      '@/shared/lib/genus-imagery',
+      '@/shared/lib/utils',
+      './catalog.module.css',
+      './params',
+    ],
+  ],
+  [
+    catalog + 'catalog.tsx',
+    [
+      'lucide-react',
+      'next-intl',
+      '@dinowiki/contracts',
+      '@/shared/components/ui/button',
+      '@/shared/components/ui/label',
+      '@/shared/components/ui/tooltip',
+      '@/shared/lib/utils',
+      './catalog.module.css',
+      './catalog-results',
+      './loading-results',
+      './params',
+      './search-field',
+      './use-catalog-navigation',
+    ],
+  ],
+  [
+    catalog + 'loading-results.tsx',
+    [
+      '@/shared/components/ui/label',
+      '@/shared/components/ui/skeleton',
+      '@/shared/lib/utils',
+      './catalog.module.css',
+      './params',
+      './search-field',
+    ],
+  ],
+  [
+    catalog + 'search-field.tsx',
+    [
+      'lucide-react',
+      'react',
+      '@/shared/components/ui/input',
+      '@/shared/lib/utils',
+      './catalog.module.css',
+    ],
+  ],
+  [
+    'apps/web/src/shared/components/paleo/genus-image.tsx',
+    [
+      'next-intl',
+      'react',
+      '@/shared/lib/genus-imagery',
+      '@/shared/lib/utils',
+      './genus-image.module.css',
+    ],
+  ],
+]);
+
 export function checkImports(path, text) {
   const file = ts.createSourceFile(path, text, ts.ScriptTarget.Latest);
   const imports = file.statements.filter(ts.isImportDeclaration);
@@ -21,10 +107,24 @@ export function checkImports(path, text) {
   if (path === layout && !isDeepStrictEqual(sources, layoutOrder)) {
     throw new Error(path + ': review import order around globals.css');
   }
+  const order = moduleOrders.get(path);
+  if (order && !isDeepStrictEqual(sources, order)) {
+    throw new Error(path + ': review import order around CSS module');
+  }
   for (const node of imports) {
     const source = node.moduleSpecifier.text;
     if (path === layout && source === '../globals.css' && !node.importClause) {
       continue;
+    }
+    if (order && stylesheet.test(source)) {
+      const clause = node.importClause;
+      if (
+        clause?.name?.text === 'styles' &&
+        !clause.isTypeOnly &&
+        !clause.namedBindings &&
+        !node.attributes
+      )
+        continue;
     }
     if (!node.importClause || stylesheet.test(source)) {
       throw new Error(path + ': review side effects before sorting ' + source);
