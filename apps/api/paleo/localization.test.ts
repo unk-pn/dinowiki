@@ -331,3 +331,24 @@ test('loads the checked-in pilot by genus and species names', async () => {
     paleo.getEntity('genera', 'Achillesaurus', 'en')
   );
 });
+
+test('rejects invalid translation values without losing valid siblings', () => {
+  const valid = translation('Original etymology.', 'Этимология.');
+  for (const etymology of [
+    { ...valid, text: '  ' },
+    { ...valid, extra: true },
+    { ...valid, status: 'pending' },
+    { ...valid, sourceHash: 'abc' },
+  ]) {
+    const localization = createLocalization(dataset(), {
+      genera: {
+        Aardonyx: { etymology, description: translation('Original description.', 'Описание.') },
+      },
+    });
+    expect(localization.coverage.genera.get(etymologyPath)?.status).toBe('invalid');
+    expect(localization.getEntity('genera', 'Aardonyx', 'ru')).toMatchObject({
+      etymology: 'Original etymology.',
+      description: 'Описание.',
+    });
+  }
+});

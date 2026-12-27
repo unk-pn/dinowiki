@@ -1,24 +1,29 @@
 import { type ErrorRequestHandler, type Response, Router } from 'express';
 
 import {
+  type CladeResponse,
   defaultPaleoLanguage as defaultLanguage,
   type GenusDetail,
   type GenusPathParams,
   type GenusSummary,
+  type LanguageQuery,
+  type ListGeneraQuery,
   type ListGeneraResponse,
   type PaleoErrorCode,
   type PaleoErrorResponse,
   type PaleoLanguage,
   paleoLanguages as supportedLanguages,
   type PaleoMetadataResponse,
+  type SectionPathParams,
+  type StratigraphyResponse,
   type TaxonomyNode,
   type VocabularyResponse,
 } from '@dinowiki/contracts';
 
-import { entitySections } from './catalog';
 import type { loadPaleo } from './load';
 import { isRecord } from './localization';
 import { toGenusDetail, toGenusSummary } from './public';
+import { toClade, toStratigraphy } from './public-sections';
 
 type Paleo = Awaited<ReturnType<typeof loadPaleo>>;
 
@@ -47,15 +52,13 @@ const handleError: ErrorRequestHandler = (error: unknown, _req, res, next) => {
   }
 };
 
-function readLanguage(
-  value: unknown,
-  res: Response<PaleoErrorResponse>
-): PaleoLanguage | undefined {
-  if (value === undefined) return defaultLanguage;
-  const language = supportedLanguages.find((language) => language === value);
-  if (!language) sendError(res, 400, 'bad_request', 'lang must be en or ru');
-  return language;
+function readLanguage(value: unknown): Required<LanguageQuery> | undefined {
+  if (value === undefined) return { lang: defaultLanguage };
+  const lang = supportedLanguages.find((language) => language === value);
+  return lang ? { lang } : undefined;
 }
+
+const languageError = 'lang must be en or ru';
 
 const decimalDigits = /^\d+$/;
 
@@ -64,6 +67,19 @@ function positiveInteger(value: unknown, fallback: number): number | undefined {
   if (typeof value !== 'string' || !decimalDigits.test(value)) return undefined;
   const integer = Number(value);
   return Number.isSafeInteger(integer) && integer > 0 ? integer : undefined;
+}
+
+function readListQuery(query: Record<string, unknown>): Required<ListGeneraQuery> | string {
+  const language = readLanguage(query.lang);
+  if (!language) return languageError;
+  const page = positiveInteger(query.page, 1);
+  const pageSize = positiveInteger(query.pageSize, 24);
+  if (page === undefined || pageSize === undefined || pageSize > 100) {
+    return 'page must be a positive integer and pageSize must be between 1 and 100';
+  }
+  const { q } = query;
+  if (q !== undefined && typeof q !== 'string') return 'q must be a single string';
+  return { ...language, page, pageSize, q: q ?? '' };
 }
 
 function normalizeSearch(value: string) {
@@ -120,7 +136,7 @@ export function createPaleoRouter(paleo: Paleo) {
   };
 
   router.get('/metadata', (req, res: Response<PaleoMetadataResponse | PaleoErrorResponse>) => {
-    if (!readLanguage(req.query.lang, res)) return;
+    if (!readLanguage(req.query.lang)) return sendError(res, 400, 'bad_request', languageError);
     const { version, schema_version, license, attribution, paleogeography } = paleo.metadata;
     res.json({
       version,
@@ -144,33 +160,17 @@ export function createPaleoRouter(paleo: Paleo) {
   });
 
   router.get('/vocabulary', (req, res: Response<VocabularyResponse | PaleoErrorResponse>) => {
-    const language = readLanguage(req.query.lang, res);
-    if (!language) return;
+    const params = readLanguage(req.query.lang);
+    if (!params) return sendError(res, 400, 'bad_request', languageError);
+    const { lang: language } = params;
     res.json(languages[language].vocabulary);
   });
 
   router.get('/genera', (req, res: Response<ListGeneraResponse | PaleoErrorResponse>) => {
-    const language = readLanguage(req.query.lang, res);
-    if (!language) return;
-
-    const page = positiveInteger(req.query.page, 1);
-    const pageSize = positiveInteger(req.query.pageSize, 24);
-    const { q } = req.query;
-    if (page === undefined || pageSize === undefined || pageSize > 100) {
-      sendError(
-        res,
-        400,
-        'bad_request',
-        'page must be a positive integer and pageSize must be between 1 and 100'
-      );
-      return;
-    }
-    if (q !== undefined && typeof q !== 'string') {
-      sendError(res, 400, 'bad_request', 'q must be a single string');
-      return;
-    }
-
-    const query = normalizeSearch(q ?? '');
+    const parsed = readListQuery(req.query);
+    if (typeof parsed === 'string') return sendError(res, 400, 'bad_request', parsed);
+    const { lang: language, page, pageSize, q } = parsed;
+    const query = normalizeSearch(q);
     const summaries = [...languages[language].summaries.values()];
     const matches = query
       ? summaries.filter(
@@ -184,11 +184,11 @@ export function createPaleoRouter(paleo: Paleo) {
     res.json({ items, page, pageSize, total });
   });
 
-  router.get<GenusPathParams, GenusDetail | PaleoErrorResponse>('/genera/:name', (req, res) => {
-    const language = readLanguage(req.query.lang, res);
-    if (!language) return;
-
-    const { name } = req.params;
+  function sendGenus(
+    name: string,
+    language: PaleoLanguage,
+    res: Response<GenusDetail | PaleoErrorResponse>
+  ) {
     const { summaries, getNode, vocabulary } = languages[language];
     const genus = paleo.getEntity('genera', name, language);
     const summary = summaries.get(name);
@@ -198,23 +198,39 @@ export function createPaleoRouter(paleo: Paleo) {
     }
 
     res.json(toGenusDetail(summary, genus, getNode, vocabulary));
+  }
+
+  router.get<GenusPathParams, GenusDetail | PaleoErrorResponse>('/genera/:name', (req, res) => {
+    const params = readLanguage(req.query.lang);
+    if (!params) return sendError(res, 400, 'bad_request', languageError);
+    sendGenus(req.params.name, params.lang, res);
   });
 
-  router.get('/:section/:id', (req, res) => {
+  router.get<
+    SectionPathParams & { section: string },
+    CladeResponse | StratigraphyResponse | GenusDetail | PaleoErrorResponse
+  >('/:section/:id', (req, res) => {
     const { section, id } = req.params;
-    const language = readLanguage(req.query.lang, res);
-    if (!language) return;
-    const entitySection = entitySections.find((value) => value === section);
-    if (!entitySection) {
-      sendError(res, 404, 'not_found', 'Open Paleo section not found');
-      return;
+    const params = readLanguage(req.query.lang);
+    if (!params) return sendError(res, 400, 'bad_request', languageError);
+    // Encoded section names can bypass the static genus route.
+    if (section === 'genera') return sendGenus(id, params.lang, res);
+    if (section === 'clades') {
+      const clade = paleo.getEntity(section, id, params.lang);
+      if (clade) {
+        res.json(toClade(clade));
+        return;
+      }
+    } else if (section === 'stratigraphy') {
+      const unit = paleo.getEntity(section, id, params.lang);
+      if (unit) {
+        res.json(toStratigraphy(unit));
+        return;
+      }
+    } else {
+      return sendError(res, 404, 'not_found', 'Open Paleo section not found');
     }
-    const entity = paleo.getEntity(entitySection, id, language);
-    if (!entity) {
-      sendError(res, 404, 'not_found', 'Open Paleo record not found');
-      return;
-    }
-    res.json(entity);
+    sendError(res, 404, 'not_found', 'Open Paleo record not found');
   });
 
   router.use((_req, res) => {

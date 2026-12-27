@@ -1,5 +1,7 @@
 import type { OpenPaleoDataset } from '@open-paleo/types';
 
+import { type PaleoLanguage, paleoLanguages } from '@dinowiki/contracts';
+
 import {
   type Catalog,
   catalogKey,
@@ -13,6 +15,10 @@ import {
 } from './catalog';
 import { type DeepReadonly, freezeSnapshot } from './snapshot';
 import { isSourceHash } from './source-hash';
+
+export type LocalizedEntity<S extends EntitySection> = DeepReadonly<
+  EntityBySection[S] & { displayName: string }
+>;
 
 export const translationStatuses = ['machine-translated', 'reviewed', 'rejected'] as const;
 export interface Translation {
@@ -45,18 +51,23 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
-function isTranslation(value: unknown): value is Translation {
-  return (
-    isRecord(value) &&
-    Object.keys(value).length === 3 &&
-    Object.hasOwn(value, 'text') &&
-    Object.hasOwn(value, 'status') &&
-    Object.hasOwn(value, 'sourceHash') &&
-    typeof value.text === 'string' &&
-    value.text.trim().length > 0 &&
-    isSourceHash(value.sourceHash) &&
-    translationStatuses.some((status) => status === value.status)
-  );
+function readTranslation(value: unknown): Translation | undefined {
+  if (
+    !isRecord(value) ||
+    Object.keys(value).length !== 3 ||
+    !Object.hasOwn(value, 'text') ||
+    !Object.hasOwn(value, 'status') ||
+    !Object.hasOwn(value, 'sourceHash') ||
+    typeof value.text !== 'string' ||
+    !value.text.trim() ||
+    typeof value.sourceHash !== 'string' ||
+    !isSourceHash(value.sourceHash)
+  )
+    return undefined;
+
+  const status = translationStatuses.find((candidate) => candidate === value.status);
+  if (!status) return undefined;
+  return { text: value.text, sourceHash: value.sourceHash, status };
 }
 
 function setText(record: Record<string, unknown>, path: TargetPath, source: string, text: string) {
@@ -102,14 +113,15 @@ function readTranslations(catalog: Catalog, documents: LocaleDocuments) {
     const key = catalogKey(path);
     const field = catalog.fields.get(key);
     if (field) {
-      if (!isTranslation(value)) {
+      const translation = readTranslation(value);
+      if (!translation) {
         statuses.set(key, 'invalid');
         issues.push({
           kind: 'invalid',
           path,
           message: 'Expected text, SHA-256 sourceHash, and a valid status.',
         });
-      } else if (value.sourceHash !== field.hash) {
+      } else if (translation.sourceHash !== field.hash) {
         statuses.set(key, 'stale');
         issues.push({
           kind: 'stale',
@@ -117,8 +129,8 @@ function readTranslations(catalog: Catalog, documents: LocaleDocuments) {
           message: 'The original field has changed.',
         });
       } else {
-        statuses.set(key, value.status);
-        if (value.status !== 'rejected') accepted.set(key, value.text);
+        statuses.set(key, translation.status);
+        if (translation.status !== 'rejected') accepted.set(key, translation.text);
       }
       return;
     }
@@ -191,7 +203,7 @@ export function createLocalization(
     coverage[section].set(key, { path, status });
     const text = accepted.get(key);
     if (section === 'vocabulary' && label !== undefined) {
-      for (const language of ['en', 'ru'] as const) {
+      for (const language of paleoLanguages) {
         const groups = vocabulary[language];
         const terms = groups.get(id) ?? new Map<string, string>();
         if (!groups.has(id)) groups.set(id, terms);
@@ -208,9 +220,9 @@ export function createLocalization(
   function getEntity<Section extends EntitySection>(
     section: Section,
     id: string,
-    language: 'en' | 'ru'
-  ): DeepReadonly<EntityBySection[Section] & { displayName: string }> | undefined;
-  function getEntity(section: EntitySection, id: string, language: 'en' | 'ru') {
+    language: PaleoLanguage
+  ): LocalizedEntity<Section> | undefined;
+  function getEntity(section: EntitySection, id: string, language: PaleoLanguage) {
     const entities = dataset[section];
     if (!entities || !Object.hasOwn(entities, id)) return undefined;
     const entity = entities[id];
@@ -224,7 +236,7 @@ export function createLocalization(
     return freezeSnapshot(result);
   }
 
-  function getVocabulary(language: 'en' | 'ru') {
+  function getVocabulary(language: PaleoLanguage) {
     return Object.fromEntries(
       Array.from(vocabulary[language], ([group, terms]) => [group, Object.fromEntries(terms)])
     );

@@ -1,4 +1,4 @@
-import type { Genus, Location } from '@open-paleo/types';
+import type { Location } from '@open-paleo/types';
 
 import type {
   FindLocation,
@@ -9,9 +9,10 @@ import type {
   VocabularyResponse,
 } from '@dinowiki/contracts';
 
+import type { LocalizedEntity } from './localization';
 import type { DeepReadonly } from './snapshot';
 
-type LocalizedGenus = DeepReadonly<Genus & { displayName: string }>;
+type LocalizedGenus = LocalizedEntity<'genera'>;
 
 function summarizePeriod(species: LocalizedGenus['species']): GenusPeriodSummary {
   const epochKeys = new Set<string>();

@@ -10,6 +10,6 @@ export function specimenSourceHash(text: string, ids: readonly string[]): string
 
 const sha256Pattern = /^[a-f0-9]{64}$/;
 
-export function isSourceHash(value: unknown): value is string {
+export function isSourceHash(value: unknown): boolean {
   return typeof value === 'string' && sha256Pattern.test(value);
 }

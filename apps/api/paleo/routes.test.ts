@@ -9,9 +9,11 @@ import Ajv from 'ajv';
 import express from 'express';
 
 import {
+  cladeResponseSchema,
   defaultPaleoLanguage,
   type GenusDetail,
   genusDetailSchema,
+  healthResponseSchema,
   type ListGeneraResponse,
   listGeneraResponseSchema,
   paleoErrorCodes,
@@ -19,19 +21,23 @@ import {
   paleoLanguages,
   type PaleoMetadataResponse,
   paleoMetadataResponseSchema,
+  stratigraphyResponseSchema,
   type VocabularyResponse,
   vocabularyResponseSchema,
 } from '@dinowiki/contracts';
 
+import { registerHealth } from '../health';
 import { catalogKey } from './catalog';
 import { isDatasetDateTime } from './date-time';
 import { loadPaleo } from './load';
+import { createLocalization } from './localization';
 import { toGenusSummary } from './public';
 import { createPaleoRouter } from './routes';
 import { isSourceHash, sourceHash } from './source-hash';
 
 async function startServer(paleo: Awaited<ReturnType<typeof loadPaleo>>) {
   const app = express();
+  registerHealth(app);
   app.use('/api/paleo', createPaleoRouter(paleo));
   const server = app.listen(0, '127.0.0.1');
   await once(server, 'listening');
@@ -41,6 +47,9 @@ async function startServer(paleo: Awaited<ReturnType<typeof loadPaleo>>) {
     throw new Error('Expected an HTTP address');
   }
   return {
+    health() {
+      return fetch(`http://127.0.0.1:${address.port}/api/health`);
+    },
     request(path: string) {
       return fetch(`http://127.0.0.1:${address.port}/api/paleo${path}`);
     },
@@ -347,6 +356,7 @@ test('paginates in canonical order across languages', async () => {
   const defaults = await list('');
   expect(defaults).toMatchObject({ page: 1, pageSize: 24 });
   expect(defaults.items).toHaveLength(24);
+  expect(await list('page=01&other=x&q=')).toEqual(defaults);
   expect(await list('q=%20%20')).toEqual(defaults);
   const pageOne = await list('pageSize=2');
   const pageTwo = await list('lang=ru&page=2&pageSize=2');
@@ -522,6 +532,13 @@ test('returns JSON for bad parameters and all unmatched Paleo paths', async () =
     '/genera?lang=en&lang=ru',
     '/genera?page=',
     '/genera?page=-1',
+    '/genera?page=%2B1',
+    '/genera?page=%201',
+    '/genera?page=0',
+    '/genera?pageSize=1&pageSize=2',
+    '/%67enera/Aardonyx?lang=xx',
+    '/clades/%FF',
+    '/stratigraphy/Aguja?lang=en&lang=ru',
     '/genera?page=1.5',
     '/genera?page=1e2',
     '/genera?page=9007199254740992',
@@ -539,6 +556,11 @@ test('returns JSON for bad parameters and all unmatched Paleo paths', async () =
   for (const path of [
     '',
     '/missing/path',
+    '/%2567enera/Aardonyx',
+    '/%67enera/UnknownGenus',
+    '/clades/Unknown',
+    '/stratigraphy/Unknown',
+    '/Clades/Abelisauridae',
     '/genera/UnknownGenus',
     '/genera/aardonyx',
     '/genera/__proto__',
@@ -645,6 +667,7 @@ test('requires a valid dataset timestamp with an explicit zone', () => {
 });
 
 test('accepts only lowercase SHA-256 source hashes', () => {
+  expect(isSourceHash('abc')).toBe(false);
   expect(isSourceHash('a'.repeat(64))).toBe(true);
   expect(isSourceHash('A'.repeat(64))).toBe(false);
   expect(isSourceHash('a'.repeat(63))).toBe(false);
@@ -724,4 +747,147 @@ test('retains additional vocabulary groups and rejects malformed or lossy dictio
   ]) {
     expect(vocabularyResponseSchema.safeParse(invalid).success).toBe(false);
   }
+});
+
+test('reports only service health', async () => {
+  const body = await json(await api.health(), 200);
+  expect(body).toEqual({ status: 'ok' });
+  expect(body).toEqual(healthResponseSchema.parse(body));
+  for (const invalid of [{}, { status: 'unknown' }, { status: 'ok', version: 'private' }]) {
+    expect(healthResponseSchema.safeParse(invalid).success).toBe(false);
+  }
+});
+
+test('uses the public projection for decoded paths and preserves error precedence', async () => {
+  for (const suffix of ['', '?lang=en', '?lang=ru']) {
+    const genus = await readDetail(await api.request('/genera/Aardonyx' + suffix), 200);
+    for (const path of ['/%67enera/%41ardonyx', '/Genera/Aardonyx']) {
+      expect(await readDetail(await api.request(path + suffix), 200)).toEqual(genus);
+    }
+    for (const [path, encoded, schema] of [
+      ['/clades/Abelisauridae', '/%63lades/%41belisauridae', cladeResponseSchema],
+      ['/stratigraphy/Aguja', '/%73tratigraphy/%41guja', stratigraphyResponseSchema],
+    ] as const) {
+      const body = await json(await api.request(path + suffix), 200);
+      expect(await json(await api.request(encoded + suffix), 200)).toEqual(body);
+      expect(body).toEqual(schema.parse(body));
+    }
+  }
+  for (const [invalid, first] of [
+    ['/genera?lang=x&page=0&q=a&q=b', '/genera?lang=x'],
+    ['/genera?page=0&q=a&q=b', '/genera?page=0'],
+    ['/missing/path?lang=x', '/genera?lang=x'],
+  ] as const) {
+    expect(await json(await api.request(invalid), 400)).toEqual(
+      await json(await api.request(first), 400)
+    );
+  }
+});
+
+test('selects section fields recursively and preserves partial translations', async () => {
+  const paleo = await loadPaleo();
+  const extra = { internal: 'private' };
+  const ref = { id: 'r', year: 2020, also_cited_as: [{ title: 'Other' }] };
+  const dispute = { summary: 'Uncertain' };
+  const clade = {
+    rank: 'family',
+    taxonomy: ['Root'],
+    description: 'Original',
+    dispute,
+    identifiers: [{ id: 'one' }],
+    synonyms: [{ name: 'Alias', type: 'junior subjective' }],
+    references: [ref],
+  } as const;
+  const unit = {
+    description: 'Original',
+    period: { to_ma: 0 },
+    informal: false,
+    dispute,
+    references: [ref],
+  };
+  const privateRef = { ...ref, ...extra, also_cited_as: [{ title: 'Other', ...extra }] };
+  const sourceClade = {
+    ...clade,
+    ...extra,
+    dispute: { ...dispute, ...extra },
+    identifiers: [{ id: 'one', ...extra }],
+    synonyms: [{ ...clade.synonyms[0], ...extra }],
+    references: [privateRef],
+  };
+  const sourceUnit = {
+    ...unit,
+    ...extra,
+    period: { ...unit.period, ...extra },
+    dispute: { ...dispute, ...extra },
+    references: [privateRef],
+  };
+  const translations = {
+    Example: {
+      description: { text: 'Описание', sourceHash: sourceHash('Original'), status: 'reviewed' },
+    },
+  };
+  const localization = createLocalization(
+    {
+      _metadata: paleo.metadata,
+      tree: { Life: {} },
+      genera: {},
+      clades: { Example: sourceClade },
+      stratigraphy: { Example: sourceUnit },
+    },
+    { clades: translations, stratigraphy: translations }
+  );
+  const server = await startServer({ ...paleo, ...localization, genusKeys: [] });
+  try {
+    for (const [suffix, description] of [
+      ['', 'Original'],
+      ['?lang=en', 'Original'],
+      ['?lang=ru', 'Описание'],
+    ] as const) {
+      for (const [path, expected, schema] of [
+        ['/clades/Example', clade, cladeResponseSchema],
+        ['/stratigraphy/Example', unit, stratigraphyResponseSchema],
+      ] as const) {
+        const body = await json(await server.request(path + suffix), 200);
+        expect(body).toEqual({ ...expected, description, displayName: 'Example' });
+        expect(body).toEqual(schema.parse(body));
+      }
+    }
+  } finally {
+    await server.close();
+  }
+  for (const [expected, schema] of [
+    [clade, cladeResponseSchema],
+    [unit, stratigraphyResponseSchema],
+  ] as const) {
+    const good = { ...expected, displayName: 'Example' };
+    for (const patch of [
+      extra,
+      { description: null },
+      { displayName: 42 },
+      { dispute: { ...dispute, ...extra } },
+      { references: [{ ...ref, ...extra }] },
+      { references: [{ ...ref, also_cited_as: [{ title: 'Other', ...extra }] }] },
+      { references: [{ year: 2020 }] },
+      { references: [{ id: 'r', year: '2020' }] },
+    ]) {
+      expect(schema.safeParse({ ...good, ...patch }).success).toBe(false);
+    }
+    expect(schema.safeParse(expected).success).toBe(false);
+  }
+  for (const patch of [
+    { identifiers: sourceClade.identifiers },
+    { synonyms: sourceClade.synonyms },
+    { authors: undefined },
+  ]) {
+    expect(
+      cladeResponseSchema.safeParse({ ...clade, displayName: 'Example', ...patch }).success
+    ).toBe(false);
+  }
+  expect(
+    stratigraphyResponseSchema.safeParse({
+      ...unit,
+      displayName: 'Example',
+      period: sourceUnit.period,
+    }).success
+  ).toBe(false);
 });

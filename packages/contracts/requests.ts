@@ -15,3 +15,7 @@ export interface GenusPathParams {
   /** Exact canonical genus key, such as Aardonyx. */
   name: string;
 }
+
+export interface SectionPathParams {
+  id: string;
+}
