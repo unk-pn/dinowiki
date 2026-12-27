@@ -18,7 +18,9 @@ Audit выполнен на 2880e8e. Владелец согласовал [ре
 
 Этап K завершён и согласован. [Архив и проверка](../openspec/changes/archive/2026-12-27-define-public-schemas/verification.md) фиксируют 11/11 задач, реализацию a32770f, правило type и interface, 84 проверки совместимости 21 публичного типа, совпадение 23 HTTP-ответов и проверку 2872 подробных записей. Клиентский JS вырос на 46 байт gzip. Импорт констант не включил Zod в клиентские чанки. Локально прошли 77 уникальных тестов, Chromium и WebKit по 31/31.
 
-Следующий этап в отдельном чате — Explore и Propose `align-paleo-responses` (P). Для закрытия D2 и T5 сверить входы API, health и проекции clades и stratigraphy. D1 остаётся за H. До Apply отдельно согласовать спецификацию.
+Этап P завершён и согласован. Реализация 907fec7. [Проверка align-paleo-responses](../openspec/changes/archive/2026-12-27-align-paleo-responses/verification.md) фиксирует совместимость 21 типа K, совпадение 23 контрольных ответов и 1476 ответов справочников, 2872 пары путей к роду и 81 уникальный тест. Владелец согласовал переход от исходной записи к GenusDetail для закодированного имени секции genera. D2 и T5 закрыты в реализации.
+
+Следующий шаг — начать в отдельном чате Explore и Propose `validate-web-responses` (H) для D1. До Apply H отдельно согласовать спецификацию.
 
 ## Порядок работы в новом чате
 
@@ -85,3 +87,4 @@ Audit выполнен на 2880e8e. Владелец согласовал [ре
 | 5 · T | Архивирован | [Проверка](../openspec/changes/archive/2026-12-27-align-workspace-types/verification.md), 14/14 задач, 71 уникальный тест | Этап M завершён |
 | 6 · M | Архивирован | [Проверка](../openspec/changes/archive/2026-12-27-normalize-format-and-imports/verification.md) | Этап K завершён |
 | 7 · K | Архивирован | [Проверка](../openspec/changes/archive/2026-12-27-define-public-schemas/verification.md), 11/11 задач, 77 уникальных тестов | Новый чат для align-paleo-responses |
+| 8 · P | Архивирован | [Проверка](../openspec/changes/archive/2026-12-27-align-paleo-responses/verification.md), 14/14 задач, 81 уникальный тест | Новый чат для validate-web-responses |

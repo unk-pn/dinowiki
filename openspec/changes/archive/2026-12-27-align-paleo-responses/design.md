@@ -2,7 +2,7 @@
 
 ## Context
 
-Исходная точка 3c683ca, chore/code-conventions. Основание — [Audit D2 и T5](../archive/2026-12-26-audit-code-conventions/audit.md), [проверка K](../archive/2026-12-27-define-public-schemas/verification.md), §§ 07.05, 14.01–02. Локально поднят createPaleoRouter(loadPaleo()) на случайном порту loopback. Для всех 187 клад и 551 единицы в en и ru статус 200 и текст тела совпали с JSON.stringify результата getEntity, всего 1476/1476. Состав вложенных полей проверен по всему снимку. Это измерение текущей выдачи, не доказательство потребности внешних клиентов.
+Исходная точка 3c683ca, chore/code-conventions. Основание — [Audit D2 и T5](../2026-12-26-audit-code-conventions/audit.md), [проверка K](../2026-12-27-define-public-schemas/verification.md), §§ 07.05, 14.01–02. Локально поднят createPaleoRouter(loadPaleo()) на случайном порту loopback. Для всех 187 клад и 551 единицы в en и ru статус 200 и текст тела совпали с JSON.stringify результата getEntity, всего 1476/1476. Состав вложенных полей проверен по всему снимку. Это измерение текущей выдачи, не доказательство потребности внешних клиентов.
 
 ### Маршруты и модели до и после P
 
