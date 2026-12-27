@@ -2,7 +2,7 @@
 
 ## Context
 
-Исходная точка — 990c929, чистая chore/code-conventions, [Quality](https://github.com/unk-pn/dinowiki/actions/runs/52088918910) прошёл на том же SHA. Активных changes до K не было. Основание — [план](../../../docs/code-conventions-migration.md), §07, 12–14, 18 и архивы establish (решения 278–306 и 348–380), Audit (D1/D2), G (независимые проверки), B (состояния ошибок), T (точные optional), M (защита импортов).
+Исходная точка — 990c929, чистая chore/code-conventions, [Quality](https://github.com/unk-pn/dinowiki/actions/runs/52088918910) прошёл на том же SHA. Активных changes до K не было. Основание — [план](../../../../docs/code-conventions-migration.md), §07, 12–14, 18 и архивы establish (решения 278–306 и 348–380), Audit (D1/D2), G (независимые проверки), B (состояния ошибок), T (точные optional), M (защита импортов).
 
 В packages/contracts один index.ts без импортов, package.json объявляет только types как точку входа. Сейчас производственного пути от contracts обратно в приложения нет. В apps/api/paleo/routes.ts readLanguage повторяет набор из apps/web/src/i18n/routing.ts. В lib/paleo-api.ts readPaleoError вручную перечисляет коды, а getJson<T> возвращает response.json() без доказательства T. Это разные проблемы. Совпадение списков сегодня не гарантирует синхронного изменения завтра.
 

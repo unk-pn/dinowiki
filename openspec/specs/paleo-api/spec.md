@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Публичный доступ к каталогу и справочным данным Open Paleo. Форматы запросов и ответов определены в [@dinowiki/contracts](../../../packages/contracts/README.md).
+Публичный доступ к каталогу и справочным данным Open Paleo. Форматы запросов и ответов определены в [@dinowiki/contracts](../../../packages/contracts/README.md). Правила проверки исходного JSON и совместимости DTO приведены в [требованиях к общим контрактам](../code-conventions/spec.md#requirement-общие-контракты).
 
 ## Requirements
 
