@@ -91,3 +91,11 @@ Chromium, reduced motion, один прогон на сборку. Наблюд�
 ## Сверка OpenSpec
 
 19/19 задач выполнены. Четыре сценария дельты сопоставлены с проверками выше. В рамках локальной проверки полноты, корректности и соответствия Design блокирующих расхождений не выявлено. openspec validate simplify-web-components --strict прошёл, openspec validate --all --strict — 8/8. git diff --check без замечаний. Владелец одобрил результат и архивирование. Оба требования с четырьмя сценариями перенесены в dinosaur-catalog.
+
+## Проверка после архивирования и GitHub Actions
+
+Коммит `42e6e58` содержит реализацию, тесты, архив и перенос требований. В `a56c3c2` уточнено обозначение следующего этапа C в плане. Оба требования и сценарии R-A–R-D дословно совпадают с добавленным блоком dinosaur-catalog. Активных changes нет. Локально повторно прошли bun run check, bun run build и openspec validate --all --strict (7/7).
+
+[Quality для a56c3c2af0717b261c521c6d5e825598ad03b056](https://github.com/unk-pn/dinowiki/actions/runs/52144356057) в chore/code-conventions завершился успешно. Пройдены все 17 шагов единственного задания quality, включая установку по lockfile, проверку сообщений коммитов, bun run check (51 unit и 23 компонентных теста), сборку, Chromium 38/38 за 47,8 с, загрузку артефактов, OpenSpec strict 7/7 и git diff --exit-code HEAD. Итоговая проверка Open Paleo 2026.12.19.2 выявила 0 проблем локализации. WebKit проверялся локально.
+
+GitHub предупредил о переходе с Node.js 20 на принудительный запуск actions/checkout@v4, actions/setup-node@v4 и actions/upload-artifact@v4 на Node.js 24. Workflow не менялся. Запуск для коммита с этой записью можно найти в [истории Quality](https://github.com/unk-pn/dinowiki/actions/workflows/quality.yml?query=branch%3Achore%2Fcode-conventions).
