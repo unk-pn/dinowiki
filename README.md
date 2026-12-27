@@ -68,7 +68,8 @@ Use Node 24 (CI) and the Bun version in package.json. Run commands from the root
 | `openspec validate --all --strict` | Specifications and changes |
 | `bun run lint:architecture` | Resolved dependency edges and runtime cycles |
 | `bun run lint:styles` | Web CSS correctness |
-| `bun run lint:imports`, `bun run format:target` | Migration diagnostics only. Differences return nonzero until mechanical commits. |
+| `bun run sort:imports` | Check side effects, sort imports and finish with Prettier. Review new bare or CSS imports first. |
+| `bun run format`, `bun run format:check` | Write or check Prettier formatting at width 100, including Tailwind class order. |
 
 The pre-commit hook formats staged files and checks relevant code and CSS.
 Check the staged diff. Use English Conventional Commits such as
