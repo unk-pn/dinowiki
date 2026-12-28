@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server';
 
 import { Separator } from '@/shared/components/ui/separator';
 
-import { AppShell } from '../../app-shell';
+import { AppShell } from '../../shell/app-shell';
 import { Controls } from './controls';
 import { LoadingDemo } from './loading-demo';
 

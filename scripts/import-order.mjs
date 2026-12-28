@@ -17,7 +17,7 @@ const layoutOrder = [
 const catalog = 'apps/web/src/features/catalog/';
 const moduleOrders = new Map([
   [
-    'apps/web/src/app/[locale]/shell.tsx',
+    'apps/web/src/app/[locale]/shell/shell.tsx',
     [
       'lucide-react',
       'next/navigation',
@@ -30,6 +30,10 @@ const moduleOrders = new Map([
       '@/shared/components/ui/tooltip',
       '@/shared/lib/utils',
       './shell.module.css',
+      './shell-navigation',
+      './shell-settings',
+      './use-preview-anchors',
+      './use-shell-header-height',
     ],
   ],
   [

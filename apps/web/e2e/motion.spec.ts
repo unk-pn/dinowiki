@@ -50,6 +50,14 @@ for (const mode of ['normal', 'reduce', 'disabled']) {
     await expect(dialog).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'DinoWiki' })).toBeFocused();
     await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+    await page.setViewportSize({ width: 1023, height: 800 });
+    await menu.press('Enter');
+    await expect(dialog).toBeVisible();
+    await page.setViewportSize({ width: 1024, height: 800 });
+    await expect(page.locator('[role=dialog][data-state=open]')).toHaveCount(0);
+    await page.setViewportSize({ width: 1023, height: 800 });
+    await expect(menu).toBeFocused();
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
     await page.setViewportSize({ width: 320, height: 800 });
     await expect(menu).toBeFocused();
     await menu.tap();

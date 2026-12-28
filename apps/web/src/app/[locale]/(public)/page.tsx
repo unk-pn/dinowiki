@@ -46,7 +46,7 @@ export default async function PreviewPage({ params }: PageProps<'/[locale]'>) {
   const t = await getTranslations({ locale, namespace: 'Preview' });
 
   return (
-    <article className="mx-auto flex w-full max-w-[46.5rem] flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14">
+    <article className="mx-auto flex w-full max-w-186 flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14">
       <header className="flex flex-col gap-5 border-b pb-5">
         <h1 className="heading-m">{t('heading')}</h1>
       </header>
