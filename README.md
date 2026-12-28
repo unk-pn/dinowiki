@@ -1,8 +1,18 @@
-# DinoWiki
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/web/public/brand/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="apps/web/public/brand/logo-light.svg">
+    <img src="apps/web/public/brand/logo-light.svg" alt="" width="128" height="128">
+  </picture>
+</p>
 
-An open-source, interactive encyclopedia of dinosaurs and the prehistoric world.
+<h1 align="center">DinoWiki</h1>
 
-DinoWiki aims to make paleontology more accessible, visual, and engaging through a modern interface and interconnected scientific data.
+<p align="center"><strong>Interactive Scientific Atlas</strong></p>
+
+<p align="center">An open-source, interactive encyclopedia of dinosaurs and the prehistoric world.</p>
+
+<p align="center">DinoWiki aims to make paleontology more accessible, visual, and engaging through a modern interface and interconnected scientific data.</p>
 
 ## Vision
 

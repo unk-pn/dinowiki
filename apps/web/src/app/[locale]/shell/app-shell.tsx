@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 
+import { BrandMark } from './brand-mark';
 import { Shell } from './shell';
 import { ThemeToggle } from './theme-toggle';
 
@@ -46,6 +47,7 @@ export async function AppShell({ locale, preview = false, children }: AppShellPr
       locales={routing.locales}
       entries={entries}
       theme={<ThemeToggle />}
+      brandMark={<BrandMark />}
       preview={preview}
     >
       {children}
