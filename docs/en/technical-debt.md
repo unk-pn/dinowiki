@@ -11,7 +11,7 @@ On `/ru/dev/design-system`, switch themes with the Sun/Moon button using the nor
 ### Checks and changes so far
 
 - Interrupting the transition reproduced a jump in an area far from the button. Forcing completion removed the mask, so the next snapshot could capture a fully recolored page. Passing the radius to a new pair of snapshots added an extra frame in WebKit.
-- In the [theme toggle](../../apps/web/src/app/[locale]/theme-toggle.tsx), another click reverses the active animation on the same pair of snapshots. The next-themes update is synchronized with snapshot capture and transition completion. The fix checks that handlers are current, handles repeated clicks in the button area, and cleans up temporary styles.
+- In the [theme toggle](../../apps/web/src/app/[locale]/shell/theme-toggle.tsx), another click reverses the active animation on the same pair of snapshots. The next-themes update is synchronized with snapshot capture and transition completion. The fix checks that handlers are current, handles repeated clicks in the button area, and cleans up temporary styles.
 - The [global styles](../../apps/web/src/app/globals.css) disable the default group animations and snapshot blending. The new snapshot's mask holds its boundary values before the animation starts and after it ends.
 - Automated runs in Chromium 162 and WebKit 27.2 checked 20 complete transitions, 10 rapid pairs, and a sequence of 21 clicks in each browser. Sampled frames showed no recurrence. A single-frame flicker could still have gone undetected. The cause of the residual flicker in Chrome Dev remains unknown.
 
@@ -33,12 +33,12 @@ When [establish-design-system](../../openspec/changes/archive/2026-12-22-establi
 
 ## Outstanding App Shell checks
 
-Tasks 1.1 and 4.2 remain open in the change. [establish-app-shell archive](../../openspec/changes/archive/2026-12-22-establish-app-shell/tasks.md)
+Historical tasks are tracked in the [original archive](../../openspec/changes/archive/2026-12-22-establish-app-shell/tasks.md). Verify the current Topbar and Drawer against app-shell.
 
-- [ ] **1.1 — navigation between public sections in the same locale.** Once there is a second public section, verify shell and sidebar preference persistence, the current item, and Back/Forward behavior. There is currently one public route. History navigation on the preview and home pages was tested separately.
+- [x] **1.1 — navigation.** Home and Catalogue are public. Verified active links, locale and Back/Forward in EN/RU in Chromium and WebKit on 7156029. Repeat after menu changes. The former sidebar preference no longer applies.
 - [ ] **4.2 — browser zoom.** With user zoom, verify mode switching, focus visibility, overflow, and access to the menu and settings. Viewport width checks were carried out separately.
 - [ ] **4.2 — physical mobile device.** Verify safe areas, the menu, touch interaction, background scroll lock, and focus restoration. Earlier checks used touch emulation.
-- [ ] **4.2 — real screen reader.** In both locales, verify button names and states, including forced Compact mode, the current item, the modal panel, and focus movement. Keyboard testing is complete.
+- [ ] **4.2 — real screen reader.** In both locales, verify button names and states, including the menu trigger, the current item, the modal panel, and focus movement. See Z-Shell for interrupted keyboard navigation.
 
 ## Outstanding dinosaur catalog checks
 
@@ -53,7 +53,7 @@ Visual review is complete. Task 4.1 remains open in the [archived task list](../
 
 Consider full scientific species names, common abbreviations, alternative names, and transliteration. Define query normalization and relevance ranking. Test both locales across multiple genera and species while keeping each result addressable by the canonical genus key. Use shared rules for this behavior.
 
-## Open migration risks at 2880e8e
+## Migration follow-up at 7156029
 
 These items remain open until the indicated regression checks pass. Finding IDs refer to the audit-code-conventions report.
 
@@ -63,4 +63,8 @@ These items remain open until the indicated regression checks pass. Finding IDs 
 - [x] X1 — verified both name fragments and the selected axe rules in the header and drawer in EN/RU. Removed the exception.
 - [x] X2 — localized titles distinguish public routes and preserve the canonical genus across locale and history changes.
 - [ ] B — verify native Safari, physical touch, browser zoom at 200%, screen reader announcements and voice control by visible language name. See the correct-web-interactions verification report for the emulated coverage.
-- [ ] [T](../../openspec/changes/archive/2026-12-27-align-workspace-types/verification.md) — Early catalog input may be lost before hydration. The E2E readiness check only stabilizes the test. Application behavior is unchanged. Review this separately with delayed JavaScript in EN and RU. Type before hydration and verify the draft, URL and results after hydration.
+- [ ] **Z-Catalog · P1 · web/catalog.** Confirmed in both engines and locales. Block JS, type Tyranno and release JS. The field clears and the original results remain. Before acceptance, preserve the draft and apply it once with correct history, pagination and IME handling. Keep a delayed-script regression alongside the normal readiness check.
+- [ ] **Z-Shell · P1 · web/app.** After Escape and a rapid 1023 → 1024 → 1023 resize, Chromium can leave focus on body with reduced or disabled motion. Verify visible focus and background access after keyboard and touch dismissal before acceptance.
+- [ ] **Z-CI · tooling.** An empty suite fails, a partial skip may pass. Review scenario lists on suite or runner changes. Require an explanation for skips.
+- [ ] **Z-Perf · web.** Aardonyx needs two server GETs. After 500 page changes and leaving the catalog, 501 position keys remain. Reassess on proxy or history changes or measured user impact. Preserve real 404s and Back restoration. No leak established.
+- [ ] **Z-Review · web tests.** Review dynamic DOM bindings, hydration error patterns and any complex test expressions when touching the harness. Simple locator expressions are accepted. Revisit ignoreVoid on Query upgrades or changes to refetch error handling.

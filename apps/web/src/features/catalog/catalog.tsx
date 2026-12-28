@@ -58,6 +58,11 @@ export function Catalog({ locale, initial }: CatalogProps) {
           value={draft}
           onChange={(event) => change(event.currentTarget.value)}
           onCompositionStart={startComposition}
+          onCompositionUpdate={startComposition}
+          onInputCapture={({ nativeEvent }) => {
+            if ('isComposing' in nativeEvent && nativeEvent.isComposing === true)
+              startComposition();
+          }}
           onCompositionEnd={(event) => endComposition(event.currentTarget.value)}
           onBlur={finishEditing}
           action={

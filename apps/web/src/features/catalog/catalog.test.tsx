@@ -177,3 +177,15 @@ for (const historyState of [
     }
   });
 }
+
+test('hydrates an edited search exactly once in Strict Mode', async () => {
+  const { input, advance, calls } = await renderCatalog({ earlyInput: 'Tyranno' });
+  expect(document.activeElement).toBe(input);
+  await advance(299);
+  expect(location.search).toBe('?page=2');
+  await advance(1);
+  expect(location.search).toBe('?q=Tyranno');
+  await advance(400);
+  expect(calls.filter((q) => q === 'Tyranno')).toHaveLength(1);
+  expect(document.activeElement).toBe(input);
+});

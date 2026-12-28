@@ -1,5 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { type MouseEvent as ReactMouseEvent, useEffect, useRef, useState } from 'react';
+import {
+  type MouseEvent as ReactMouseEvent,
+  useEffect,
+  useEffectEvent,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import type { PaleoLanguage } from '@dinowiki/contracts';
 
@@ -67,7 +74,23 @@ export function useCatalogNavigation({ locale, initial }: CatalogNavigationOptio
   });
   const data = query.data ?? (previous ? retained.data : undefined);
   const visible = data ? { data, params: previous ?? params } : undefined;
-  useEffect(() => {
+  // A restored catalog may still hold an abandoned draft. Only adopt browser
+  // edits that React has not already rendered into the controlled field.
+  const connectSearch = useEffectEvent((next: CatalogParams) => {
+    const value = search.current?.value;
+    if (
+      value !== undefined &&
+      value !== draft &&
+      next.q === initial.q &&
+      next.page === initial.page
+    ) {
+      change(value);
+    } else {
+      setDraft(next.q);
+    }
+  });
+
+  useLayoutEffect(() => {
     function readEntry() {
       const state: unknown = history.state;
       const key = entryKey(state);
@@ -79,7 +102,7 @@ export function useCatalogNavigation({ locale, initial }: CatalogNavigationOptio
       );
       return next;
     }
-    function sync() {
+    function sync(event?: PopStateEvent) {
       clearTimeout(timer.current);
       editing.current = false;
       composing.current = false;
@@ -90,7 +113,8 @@ export function useCatalogNavigation({ locale, initial }: CatalogNavigationOptio
       const next = currentParams();
       setFallback(lastSuccess.current);
       setParams(next);
-      setDraft(next.q);
+      if (event) setDraft(next.q);
+      else connectSearch(next);
     }
     function save() {
       if (

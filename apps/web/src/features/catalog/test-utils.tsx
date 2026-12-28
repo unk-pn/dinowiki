@@ -35,6 +35,7 @@ function list(genus: string, total = 1) {
 }
 
 interface CatalogOptions {
+  earlyInput?: string;
   total?: number;
   gcTime?: number;
   historyState?: unknown;
@@ -44,6 +45,7 @@ interface CatalogOptions {
 }
 
 export async function renderCatalog({
+  earlyInput,
   total = 1,
   gcTime = Infinity,
   historyState = null,
@@ -108,7 +110,7 @@ export async function renderCatalog({
     cleanup
   );
   const user = userEvent.setup({ document: dom.window.document });
-  const view = render(
+  const tree = (
     <NextIntlClientProvider locale="en" messages={messages} timeZone="UTC">
       <QueryClientProvider client={client}>
         <TooltipProvider>
@@ -117,6 +119,20 @@ export async function renderCatalog({
       </QueryClientProvider>
     </NextIntlClientProvider>
   );
+  const container = document.body.appendChild(document.createElement('div'));
+  if (earlyInput !== undefined) {
+    const { renderToString } = await import('react-dom/server');
+    container.innerHTML = renderToString(tree);
+    const field = container.querySelector('input');
+    if (!field) throw new Error('Missing SSR search field');
+    field.value = earlyInput;
+    field.focus();
+  }
+  const view = render(tree, {
+    container,
+    hydrate: earlyInput !== undefined,
+    reactStrictMode: earlyInput !== undefined,
+  });
   async function advance(ms: number) {
     await act(async () => {
       await clock.tickAsync(ms);
