@@ -4,6 +4,7 @@ import { readdirSync } from 'node:fs';
 const suite = process.argv[2];
 const tests = /\.test\.tsx?$/;
 const components = /\.test\.tsx$/;
+const skipped = /^\s*[1-9]\d* (?:skip|todo)\s*$/m;
 const passed = /^\s*[1-9]\d* pass\s*$/m;
 
 function discover(directory) {
@@ -29,4 +30,6 @@ if (result.error) throw result.error;
 process.stdout.write(result.stdout);
 process.stderr.write(result.stderr);
 if (result.status !== 0) process.exit(result.status ?? 1);
-if (!passed.test(result.stderr + result.stdout)) throw new Error('No tests passed in ' + suite);
+const output = result.stderr + result.stdout;
+if (skipped.test(output)) throw new Error('Skipped or pending tests in ' + suite);
+if (!passed.test(output)) throw new Error('No tests passed in ' + suite);

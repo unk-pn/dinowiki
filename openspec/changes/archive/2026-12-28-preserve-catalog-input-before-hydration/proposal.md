@@ -2,7 +2,7 @@
 
 ## Why
 
-В [проверке Z-Catalog](../../verify-conventions-migration/verification.md) доступное поле теряет текст при задержке JavaScript в Chromium и WebKit на обоих языках. Пользователь видит исходную выдачу и вынужден набирать запрос повторно.
+В [проверке Z-Catalog](../2026-12-28-verify-conventions-migration/verification.md) доступное поле теряет текст при задержке JavaScript в Chromium и WebKit на обоих языках. Пользователь видит исходную выдачу и вынужден набирать запрос повторно.
 
 ## What Changes
 

@@ -2,7 +2,7 @@
 
 ## Context
 
-[Z-Catalog](../../verify-conventions-migration/verification.md) на 7156029 зафиксировал 4 потери из 4 и 4 успешных контроля после готовности. В Explore отдельно проверена имеющаяся локальная production-сборка без пересборки. В свежих контекстах Playwright задержаны внешние скрипты, включён clock. После последовательного ввода обёртки над history.replaceState и сеттером HTMLInputElement.prototype.value записали порядок событий для исходного узла.
+[Z-Catalog](../2026-12-28-verify-conventions-migration/verification.md) на 7156029 зафиксировал 4 потери из 4 и 4 успешных контроля после готовности. В Explore отдельно проверена имеющаяся локальная production-сборка без пересборки. В свежих контекстах Playwright задержаны внешние скрипты, включён clock. После последовательного ввода обёртки над history.replaceState и сеттером HTMLInputElement.prototype.value записали порядок событий для исходного узла.
 
 | Движок | Язык | До JS | При появлении dinowikiCatalogEntry | Следующая запись в поле | URL после записи |
 | --- | --- | --- | --- | --- | --- |

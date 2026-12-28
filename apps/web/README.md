@@ -55,6 +55,11 @@ Run from the repository root with the locked Bun version. After
   `./browser` for traffic and page error checks. Filter with
   `bun run test:e2e geometry.spec.ts`. Only the Shell focus suite runs in
   WebKit. Run it independently with `bun run test:e2e --project=webkit-shell`.
+  The default run requires a passing test in every configured project.
+  Local file, title (`-g`) and project filters only require the selected
+  tests. CI always requires every configured project. Keep the configured
+  reporter for verification. A skipped test (including fixme) fails the
+  browser run, and the Bun suites reject skip and todo.
   Two workers are the default.
   Compare concurrency with
   `--workers=1` and `--workers=2` on separate runs. Do not start

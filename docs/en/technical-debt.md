@@ -53,7 +53,7 @@ Visual review is complete. Task 4.1 remains open in the [archived task list](../
 
 Consider full scientific species names, common abbreviations, alternative names, and transliteration. Define query normalization and relevance ranking. Test both locales across multiple genera and species while keeping each result addressable by the canonical genus key. Use shared rules for this behavior.
 
-## Migration follow-up at 7156029
+## Migration follow-up at 31488e3
 
 These items remain open until the indicated regression checks pass. Finding IDs refer to the audit-code-conventions report.
 
@@ -63,8 +63,8 @@ These items remain open until the indicated regression checks pass. Finding IDs 
 - [x] X1 — verified both name fragments and the selected axe rules in the header and drawer in EN/RU. Removed the exception.
 - [x] X2 — localized titles distinguish public routes and preserve the canonical genus across locale and history changes.
 - [ ] B — verify native Safari, physical touch, browser zoom at 200%, screen reader announcements and voice control by visible language name. See the correct-web-interactions verification report for the emulated coverage.
-- [ ] **Z-Catalog · P1 · web/catalog.** Confirmed in both engines and locales. Block JS, type Tyranno and release JS. The field clears and the original results remain. Before acceptance, preserve the draft and apply it once with correct history, pagination and IME handling. Keep a delayed-script regression alongside the normal readiness check.
-- [ ] **Z-Shell · P1 · web/app.** After Escape and a rapid 1023 → 1024 → 1023 resize, Chromium can leave focus on body with reduced or disabled motion. Verify visible focus and background access after keyboard and touch dismissal before acceptance.
-- [ ] **Z-CI · tooling.** An empty suite fails, a partial skip may pass. Review scenario lists on suite or runner changes. Require an explanation for skips.
+- [x] **Z-Catalog · P1 · web/catalog.** Fixed in b64d5ae. Early typing, clearing, history and IME signals are covered in both locales. The accepted H5b limitation remains when no composition event reaches the hydrated field.
+- [x] **Z-Shell · P1 · web/app.** Fixed in 31488e3. Chromium and WebKit cover focus after interrupted closure, reopening and delayed callbacks.
+- [x] **Z-CI · tooling.** Stage Z rejects partial skips and empty required projects locally. Verify the change in the next Quality run. Review deleted tests and changes to discovery separately.
 - [ ] **Z-Perf · web.** Aardonyx needs two server GETs. After 500 page changes and leaving the catalog, 501 position keys remain. Reassess on proxy or history changes or measured user impact. Preserve real 404s and Back restoration. No leak established.
 - [ ] **Z-Review · web tests.** Review dynamic DOM bindings, hydration error patterns and any complex test expressions when touching the harness. Simple locator expressions are accepted. Revisit ignoreVoid on Query upgrades or changes to refetch error handling.
