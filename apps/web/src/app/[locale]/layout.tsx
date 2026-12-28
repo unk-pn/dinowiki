@@ -65,7 +65,20 @@ const literatacyrillic = localFont({
   adjustFontFallback: false,
   preload: false,
 });
-export const metadata: Metadata = { title: 'DinoWiki' };
+export const metadata: Metadata = {
+  title: 'DinoWiki',
+  icons: {
+    icon: [
+      { url: '/brand/favicon-light.svg', type: 'image/svg+xml', sizes: 'any' },
+      {
+        url: '/brand/favicon-dark.svg',
+        type: 'image/svg+xml',
+        sizes: 'any',
+        media: '(prefers-color-scheme: dark)',
+      },
+    ],
+  },
+};
 export const viewport: Viewport = { viewportFit: 'cover' };
 
 export function generateStaticParams() {

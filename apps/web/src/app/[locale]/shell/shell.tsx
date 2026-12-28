@@ -25,11 +25,20 @@ interface ShellProps {
   locales: readonly string[];
   entries: readonly Entry[];
   theme: ReactNode;
+  brandMark: ReactNode;
   preview: boolean;
   children: ReactNode;
 }
 
-export function Shell({ locale, locales, entries, theme, preview, children }: ShellProps) {
+export function Shell({
+  locale,
+  locales,
+  entries,
+  theme,
+  brandMark,
+  preview,
+  children,
+}: ShellProps) {
   const t = useTranslations('Shell');
   const path = usePathname();
   const main = useRef<HTMLElement>(null);
@@ -161,6 +170,7 @@ export function Shell({ locale, locales, entries, theme, preview, children }: Sh
                 href="/"
                 className="ui-l inline-flex min-h-11 min-w-0 items-center gap-2 justify-self-start rounded-sm font-semibold wrap-anywhere"
               >
+                {brandMark}
                 <span>DinoWiki</span>
               </Link>
               <Navigation placement="topbar" {...navigationProps} />
@@ -187,9 +197,10 @@ export function Shell({ locale, locales, entries, theme, preview, children }: Sh
               <Link
                 href="/"
                 onNavigate={announceNavigation}
-                className="ui-l rounded-sm font-semibold"
+                className="ui-l inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold"
               >
-                DinoWiki
+                {brandMark}
+                <span>DinoWiki</span>
               </Link>
             </div>
           </header>
