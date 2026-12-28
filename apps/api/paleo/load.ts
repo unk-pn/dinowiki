@@ -2,14 +2,14 @@ import type { OpenPaleoDataset } from '@open-paleo/types';
 import typesPackage from '@open-paleo/types/package.json';
 import openPaleoSchema from '@open-paleo/types/schema.json';
 import Ajv2020 from 'ajv/dist/2020';
-import { localeSections, type LocaleSection } from './catalog';
-import {
-  createLocalization,
-  isRecord,
-  type LocaleDocuments,
-} from './localization';
-import { freezeSnapshot, type DeepReadonly } from './snapshot';
 
+import { type LocaleSection, localeSections } from './catalog';
+import { isDatasetDateTime } from './date-time';
+import { createLocalization, isRecord, type LocaleDocuments } from './localization';
+import { type DeepReadonly, freezeSnapshot } from './snapshot';
+
+const datasetVersionPattern = '^\\d{4}\\.\\d{2}\\.\\d{2}(\\.\\d+)?$';
+const schemaVersionPattern = '^\\d+\\.\\d+\\.\\d+$';
 const ajv = new Ajv2020({
   allErrors: true,
   strict: false,
@@ -17,10 +17,7 @@ const ajv = new Ajv2020({
 });
 ajv.addFormat('date-time', {
   type: 'string',
-  validate: (value: string) =>
-    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/i.test(
-      value
-    ) && Number.isFinite(Date.parse(value)),
+  validate: isDatasetDateTime,
 });
 const validateDataset = ajv.compile<OpenPaleoDataset>(openPaleoSchema);
 
@@ -47,9 +44,9 @@ const validateMetadata = ajv.compile<{
       properties: {
         version: {
           type: 'string',
-          pattern: '^\\d{4}\\.\\d{2}\\.\\d{2}(\\.\\d+)?$',
+          pattern: datasetVersionPattern,
         },
-        schemaVersion: { type: 'string', pattern: '^\\d+\\.\\d+\\.\\d+$' },
+        schemaVersion: { type: 'string', pattern: schemaVersionPattern },
         attribution: { type: 'string', minLength: 1 },
         license: { type: 'string', minLength: 1 },
       },
@@ -71,8 +68,7 @@ function isGlossary(value: unknown) {
   return (
     isRecord(value) &&
     Object.entries(value).every(
-      ([english, russian]) =>
-        english.trim() && typeof russian === 'string' && russian.trim()
+      ([english, russian]) => english.trim() && typeof russian === 'string' && russian.trim()
     )
   );
 }
@@ -80,9 +76,7 @@ function isGlossary(value: unknown) {
 export async function readDataset(): Promise<DeepReadonly<OpenPaleoDataset>> {
   const value: unknown = await Bun.file(datasetFile).json();
   if (!validateDataset(value)) {
-    throw new Error(
-      `Invalid Open Paleo dataset: ${ajv.errorsText(validateDataset.errors)}`
-    );
+    throw new Error(`Invalid Open Paleo dataset: ${ajv.errorsText(validateDataset.errors)}`);
   }
   if (value._metadata.schema_version !== typesPackage.version) {
     throw new Error(
@@ -101,9 +95,7 @@ export async function loadPaleo(directory = localeDirectory) {
   const files = await Promise.all(
     ([...localeSections, 'metadata', 'glossary'] as const).map(async (name) => {
       try {
-        const value: unknown = await Bun.file(
-          new URL(`${name}.json`, directory)
-        ).json();
+        const value: unknown = await Bun.file(new URL(`${name}.json`, directory)).json();
         return { name, ok: true as const, value };
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
@@ -120,8 +112,7 @@ export async function loadPaleo(directory = localeDirectory) {
         path: [name],
         message: file.error,
       });
-      if (name !== 'metadata' && name !== 'glossary')
-        unreadableSections.add(name);
+      if (name !== 'metadata' && name !== 'glossary') unreadableSections.add(name);
       continue;
     }
     const { value } = file;
@@ -133,8 +124,7 @@ export async function loadPaleo(directory = localeDirectory) {
           message: ajv.errorsText(validateMetadata.errors),
         });
       } else {
-        const { version, schema_version, license, attribution } =
-          dataset._metadata;
+        const { version, schema_version, license, attribution } = dataset._metadata;
         if (value.source.version !== version) {
           warnings.push(
             `Localization was prepared against ${value.source.version}; loaded ${version}.`
@@ -145,13 +135,8 @@ export async function loadPaleo(directory = localeDirectory) {
             `Localization was prepared against schema ${value.source.schemaVersion}; loaded ${schema_version}.`
           );
         }
-        if (
-          value.source.license !== license ||
-          value.source.attribution !== attribution
-        ) {
-          warnings.push(
-            'Source attribution or license in metadata.json differs from the dataset.'
-          );
+        if (value.source.license !== license || value.source.attribution !== attribution) {
+          warnings.push('Source attribution or license in metadata.json differs from the dataset.');
         }
       }
     } else if (name === 'glossary') {
@@ -167,11 +152,7 @@ export async function loadPaleo(directory = localeDirectory) {
     }
   }
 
-  const localization = createLocalization(
-    dataset,
-    documents,
-    unreadableSections
-  );
+  const localization = createLocalization(dataset, documents, unreadableSections);
   return {
     ...localization,
     genusKeys: Object.freeze(Object.keys(dataset.genera).sort()),

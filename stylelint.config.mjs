@@ -1,0 +1,16 @@
+export default {
+  rules: {
+    'at-rule-no-unknown': [
+      true,
+      {
+        ignoreAtRules: ['theme', 'apply', 'custom-variant', 'utility', 'source', 'reference'],
+      },
+    ],
+    'color-no-invalid-hex': true,
+    'block-no-empty': true,
+    'declaration-block-no-duplicate-properties': true,
+    'property-no-unknown': true,
+    'unit-no-unknown': true,
+    'keyframe-declaration-no-important': true,
+  },
+};

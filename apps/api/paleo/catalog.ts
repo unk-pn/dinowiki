@@ -8,6 +8,7 @@ import type {
   TreeNode,
   TypeSpecimen,
 } from '@open-paleo/types';
+
 import type { DeepReadonly } from './snapshot';
 import { sourceHash, specimenSourceHash } from './source-hash';
 
@@ -21,17 +22,17 @@ export type LocaleSection = (typeof localeSections)[number];
 export type CatalogPath = readonly [LocaleSection, string, ...string[]];
 export type TargetPath = readonly (string | number)[];
 
-type Field = {
+interface Field {
   path: CatalogPath;
   source: string;
   hash: string;
   targets: TargetPath[];
-};
+}
 
-export type Catalog = {
+export interface Catalog {
   fields: Map<string, Field>;
   diagnosticLists: Set<string>;
-};
+}
 
 export function catalogKey(path: readonly string[]): string {
   return JSON.stringify(path);
@@ -55,9 +56,7 @@ function uniqueEntries<T>(
   }
   return (entries ?? []).flatMap((entry, index) => {
     const key = keys[index];
-    return key !== undefined && counts.get(key) === 1
-      ? [{ entry, index, key }]
-      : [];
+    return key !== undefined && counts.get(key) === 1 ? [{ entry, index, key }] : [];
   });
 }
 
@@ -95,9 +94,7 @@ function collectFormerIds(
   }
 }
 
-export function createCatalog(
-  dataset: DeepReadonly<OpenPaleoDataset>
-): Catalog {
+export function createCatalog(dataset: DeepReadonly<OpenPaleoDataset>): Catalog {
   const fields: Catalog['fields'] = new Map();
   const diagnosticLists: Catalog['diagnosticLists'] = new Set();
 
@@ -150,16 +147,11 @@ export function createCatalog(
   }
 
   function collectLocation(location: DeepReadonly<Location>) {
-    if (location.region)
-      label('regions', location.region_code, location.region);
+    if (location.region) label('regions', location.region_code, location.region);
     label('locationPart', location.part);
   }
 
-  function collectSpecies(
-    species: DeepReadonly<Species>,
-    path: CatalogPath,
-    target: TargetPath
-  ) {
+  function collectSpecies(species: DeepReadonly<Species>, path: CatalogPath, target: TargetPath) {
     for (const field of ['description', 'etymology'] as const) {
       add([...path, field], [...target, field], species[field]);
     }
@@ -172,11 +164,7 @@ export function createCatalog(
     if (species.location) {
       collectLocation(species.location);
       for (const field of ['locality', 'notes'] as const) {
-        add(
-          [...path, 'location', field],
-          [...target, 'location', field],
-          species.location[field]
-        );
+        add([...path, 'location', field], [...target, 'location', field], species.location[field]);
       }
     }
 
@@ -217,10 +205,7 @@ export function createCatalog(
     label('integumentEvidence', genus.appearance?.evidence);
     labels('appearanceFeatures', genus.appearance?.features);
 
-    for (const { entry, index, key } of uniqueEntries(
-      genus.species,
-      (species) => species.name
-    )) {
+    for (const { entry, index, key } of uniqueEntries(genus.species, (species) => species.name)) {
       collectSpecies(entry, [...path, 'species', key], ['species', index]);
     }
 
@@ -228,23 +213,14 @@ export function createCatalog(
       label('specimenCategory', specimen.category);
       label('specimenStatus', specimen.status);
     }
-    for (const { entry, index, key } of uniqueEntries(
-      genus.notable_specimens,
-      (specimen) => {
-        if (specimen.specimen_id?.length)
-          return catalogKey([...new Set(specimen.specimen_id)].sort());
-        return specimen.nickname
-          ? catalogKey(['nickname', specimen.nickname])
-          : undefined;
-      }
-    )) {
+    for (const { entry, index, key } of uniqueEntries(genus.notable_specimens, (specimen) => {
+      if (specimen.specimen_id?.length)
+        return catalogKey([...new Set(specimen.specimen_id)].sort());
+      return specimen.nickname ? catalogKey(['nickname', specimen.nickname]) : undefined;
+    })) {
       const entryPath: CatalogPath = [...path, 'notable_specimens', key];
       const target = ['notable_specimens', index];
-      add(
-        [...entryPath, 'significance'],
-        [...target, 'significance'],
-        entry.significance
-      );
+      add([...entryPath, 'significance'], [...target, 'significance'], entry.significance);
       collectFormerIds(entry.former_ids, entryPath, target, add);
     }
 
@@ -256,11 +232,7 @@ export function createCatalog(
       genus.iczn_cases,
       (item) => item.case ?? item.petition ?? item.ruling
     )) {
-      add(
-        [...path, 'iczn_cases', key, 'notes'],
-        ['iczn_cases', index, 'notes'],
-        entry.notes
-      );
+      add([...path, 'iczn_cases', key, 'notes'], ['iczn_cases', index, 'notes'], entry.notes);
     }
   }
 
@@ -278,15 +250,13 @@ export function createCatalog(
   }
 
   for (const section of entitySections) {
-    for (const [id, entity] of Object.entries(dataset[section] ?? {})) {
+    const entities: Readonly<Record<string, DeepReadonly<EntityBySection[EntitySection]>>> =
+      dataset[section] ?? {};
+    for (const [id, entity] of Object.entries(entities)) {
       const path: CatalogPath = [section, id];
       add([...path, 'displayName'], ['displayName'], id);
       add([...path, 'description'], ['description'], entity.description);
-      add(
-        [...path, 'dispute', 'summary'],
-        ['dispute', 'summary'],
-        entity.dispute?.summary
-      );
+      add([...path, 'dispute', 'summary'], ['dispute', 'summary'], entity.dispute?.summary);
     }
   }
 

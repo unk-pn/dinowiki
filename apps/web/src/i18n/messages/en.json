@@ -2,12 +2,12 @@
   "Preview": {
     "heading": "DinoWiki preview",
     "language": "Language",
-    "loading": "Loading Tyrannosaurus…",
+    "loading": "Loading {genus}…",
     "refresh": "Refresh data",
     "refreshing": "Refreshing…",
     "errors": {
       "bad_request": "The data request was invalid.",
-      "not_found": "Tyrannosaurus is unavailable.",
+      "not_found": "{genus} is unavailable.",
       "internal_error": "The data service is temporarily unavailable.",
       "configuration": "The data service address is missing or invalid.",
       "unavailable": "Could not load data from the service."

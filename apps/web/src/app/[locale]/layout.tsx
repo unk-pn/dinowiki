@@ -1,3 +1,4 @@
+// eslint-disable-next-line simple-import-sort/imports -- Preserve globals.css initialization order. Review with scripts/check-imports.mjs when imports change.
 import { routing } from '@/i18n/routing';
 import type { Metadata, Viewport } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
@@ -71,10 +72,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: LayoutProps<'/[locale]'>) {
+export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
 

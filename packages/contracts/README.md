@@ -1,22 +1,64 @@
 # DinoWiki API contracts
 
+Follow the [engineering conventions](../../docs/en/code-conventions.md) and [root checks](../../README.md#contributing).
+
 Express and Next.js share the public Paleo request and response types from [`@dinowiki/contracts`](./index.ts). All successful requests and application errors use JSON.
 
-| Method and path                   | Successful response                         |
-| --------------------------------- | ------------------------------------------- |
-| `GET /api/health`                 | `200` with `{ "status": "ok" }`             |
-| `GET /api/paleo/genera`           | `200 ListGeneraResponse`                    |
-| `GET /api/paleo/genera/:name`     | `200 GenusDetail`                           |
-| `GET /api/paleo/metadata`         | `200 PaleoMetadataResponse`                 |
-| `GET /api/paleo/vocabulary`       | `200 VocabularyResponse`                    |
-| `GET /api/paleo/clades/:id`       | `200` with one localized clade              |
-| `GET /api/paleo/stratigraphy/:id` | `200` with one localized stratigraphic unit |
+| Method and path                   | Successful response         |
+| --------------------------------- | --------------------------- |
+| `GET /api/health`                 | `200 HealthResponse`        |
+| `GET /api/paleo/genera`           | `200 ListGeneraResponse`    |
+| `GET /api/paleo/genera/:name`     | `200 GenusDetail`           |
+| `GET /api/paleo/metadata`         | `200 PaleoMetadataResponse` |
+| `GET /api/paleo/vocabulary`       | `200 VocabularyResponse`    |
+| `GET /api/paleo/clades/:id`       | `200 CladeResponse`         |
+| `GET /api/paleo/stratigraphy/:id` | `200 StratigraphyResponse`  |
+
+## Runtime contracts
+
+Import types, constants and schemas from the package root only. The package has no
+module side effects. Keep schema construction local and review the sideEffects
+declaration before introducing any initialization with external effects.
+Use type-only imports where no runtime value is needed. The language and error
+constants have no validator dependency.
+
+| Schema                                              | Unknown input policy                                                                                                                                                  |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `healthResponseSchema`                              | Accept only `{"status":"ok"}`.                                                                                                                                        |
+| `cladeResponseSchema`, `stratigraphyResponseSchema` | Reject extra fields at every level. Omit absent optional keys.                                                                                                        |
+| `paleoLanguageSchema`, `paleoErrorCodeSchema`       | Accept only members of `paleoLanguages` and `paleoErrorCodes`.                                                                                                        |
+| `listGeneraResponseSchema`, `genusDetailSchema`     | Reject extra fields at every object level, including nested species and references.                                                                                   |
+| `paleoMetadataResponseSchema`                       | Reject extra fields including nested credits. Omit missing paleogeography. Explicit undefined and null are invalid.                                                   |
+| `paleoErrorResponseSchema`                          | Reject extra envelope and error fields. HTTP status remains separate.                                                                                                 |
+| `vocabularyResponseSchema`                          | Require the seven documented groups. Validate and preserve additional groups and labels. Reject an own `__proto__` key at either level because parsing would drop it. |
+
+Coordinate additions to closed DTOs with consumers before deployment. No schema
+silently removes extra fields. Input at a trust boundary is unknown. Use safeParse
+for expected failures and parse for invariants. Test raw responses independently
+before parsing. The web client validates the four consumed
+success responses before returning them to Query or the document proxy. Only a
+valid Paleo error envelope supplies a code. The HTTP status is always retained.
+
+The public type of a dictionary allows missing lookups, including indexed type
+access. Its JSON entries must still be strings. The public response derives its
+required keys from the schema definition and retains a string index signature
+so that keyof includes numeric keys. Request parameters remain static interfaces.
+API query decoding, source validation and localization stay in the API.
 
 ## Language selection
 
 Paleo requests accept one optional `lang` query parameter. Use `en` for English or `ru` for Russian. Omitting `lang` selects English. An empty, repeated, or unsupported value returns `400`. Metadata has the same body in both languages and advertises the supported languages and default.
 
 Russian responses use an available, valid translation and fall back to the source text field by field. Use the same `genus` or taxonomy node `key` when switching languages. These keys refer to the current dataset and can change when a later release renames a taxon.
+
+## Service health and reference records
+
+`GET /api/health` returns `{"status":"ok"}`. It does not report dataset versions or localization diagnostics.
+
+- `GET /api/paleo/clades/Abelisauridae?lang=en` returns the clade rank, taxonomy path, description and display name. Optional fields include identifiers, naming history, diagnoses, synonyms, dispute summary and references.
+- `GET /api/paleo/stratigraphy/Aguja?lang=ru` returns the unit description, display name, period and references. Rank, informal status, parent, variants, lithology and dispute summary can be absent.
+
+Use the canonical section key as `SectionPathParams.id` and encode it once as a path segment. These records retain their existing field names, including `type_genus`, `from_ma` and `to_ma`. Either age boundary can be absent. Bibliographic fields and alternate citations follow the [section schemas](sections.ts). Review additions to the source before publishing new fields.
 
 ## Genus catalog
 

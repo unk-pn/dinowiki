@@ -1,10 +1,11 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import { Skeleton } from '@/components/ui/skeleton';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+
+import { Button } from '@/shared/components/ui/button';
+import { Skeleton } from '@/shared/components/ui/skeleton';
+import { cn } from '@/shared/lib/utils';
 
 export function LoadingDemo() {
   const t = useTranslations('Design');
@@ -48,9 +49,7 @@ export function LoadingDemo() {
           )}
         >
           <p className="heading-s">{t('sample')}</p>
-          <p className="body-m mt-2">
-            {t.rich('prose', { i: (chunks) => <i>{chunks}</i> })}
-          </p>
+          <p className="body-m mt-2">{t.rich('prose', { i: (chunks) => <i>{chunks}</i> })}</p>
         </div>
       </div>
     </div>

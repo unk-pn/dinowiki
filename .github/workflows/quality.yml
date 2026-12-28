@@ -1,0 +1,48 @@
+name: Quality
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: '0'
+      NEXT_TELEMETRY_DISABLED: '1'
+      WEB_PORT: '3219'
+      API_PORT: '5219'
+      WEB_ORIGIN: http://localhost:3219
+      NEXT_PUBLIC_API_URL: http://127.0.0.1:5219
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: Check commit messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          bash scripts/check-commits.sh
+      - run: bun run check
+      - run: bun run build
+      - run: apps/web/node_modules/.bin/playwright install --with-deps --only-shell chromium webkit
+      - run: bun run test:e2e
+        env:
+          DINO_BASELINES: ${{ runner.temp }}/catalog
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: catalog-and-traces
+          path: |
+            ${{ runner.temp }}/catalog
+            apps/web/coverage/e2e/**/trace.zip
+          retention-days: 7
+      - run: bunx --package @fission-ai/openspec@2.4.1 openspec validate --all --strict
+      - run: git diff --exit-code HEAD

@@ -1,10 +1,19 @@
 import { expect, test } from 'bun:test';
+
 import type { OpenPaleoDataset } from '@open-paleo/types';
+
 import { catalogKey } from './catalog';
 import { loadPaleo, readDataset } from './load';
-import { createLocalization, type Translation } from './localization';
+import { createLocalization } from './localization';
 import { sourceHash, specimenSourceHash } from './source-hash';
 
+function required<T>(value: T | null | undefined, key: string): T {
+  if (value == null) throw new Error('Missing fixture: ' + key);
+  return value;
+}
+test('identifies a missing fixture by key', () => {
+  expect(() => required(undefined, 'Example')).toThrow('Missing fixture: Example');
+});
 function dataset(): OpenPaleoDataset {
   return {
     _metadata: {
@@ -56,8 +65,8 @@ function dataset(): OpenPaleoDataset {
 function translation(
   original: string,
   text: string,
-  status: Translation['status'] = 'machine-translated'
-): Translation {
+  status: 'machine-translated' | 'reviewed' | 'rejected' = 'machine-translated'
+) {
   return { text, sourceHash: sourceHash(original), status };
 }
 
@@ -74,9 +83,7 @@ test('uses English for missing fields while using Russian for other fields', () 
   const result = localization.getEntity('genera', 'Aardonyx', 'ru');
   expect(result?.description).toBe('Описание.');
   expect(result?.etymology).toBe('Original etymology.');
-  expect(localization.coverage.genera.get(etymologyPath)?.status).toBe(
-    'missing'
-  );
+  expect(localization.coverage.genera.get(etymologyPath)?.status).toBe('missing');
   expect(localization.issues).toEqual([]);
 });
 
@@ -88,9 +95,7 @@ test('reports stale translations and returns the current source text', () => {
       },
     },
   });
-  expect(localization.getEntity('genera', 'Aardonyx', 'ru')?.etymology).toBe(
-    'Original etymology.'
-  );
+  expect(localization.getEntity('genera', 'Aardonyx', 'ru')?.etymology).toBe('Original etymology.');
   expect(localization.coverage.genera.get(etymologyPath)?.status).toBe('stale');
   expect(localization.issues).toMatchObject([
     { kind: 'stale', path: ['genera', 'Aardonyx', 'etymology'] },
@@ -101,20 +106,12 @@ test('keeps a rejected translation in coverage and serves English', () => {
   const localization = createLocalization(dataset(), {
     genera: {
       Aardonyx: {
-        etymology: translation(
-          'Original etymology.',
-          'Этимология.',
-          'rejected'
-        ),
+        etymology: translation('Original etymology.', 'Этимология.', 'rejected'),
       },
     },
   });
-  expect(localization.getEntity('genera', 'Aardonyx', 'ru')?.etymology).toBe(
-    'Original etymology.'
-  );
-  expect(localization.coverage.genera.get(etymologyPath)?.status).toBe(
-    'rejected'
-  );
+  expect(localization.getEntity('genera', 'Aardonyx', 'ru')?.etymology).toBe('Original etymology.');
+  expect(localization.coverage.genera.get(etymologyPath)?.status).toBe('rejected');
   expect(localization.issues).toEqual([]);
 });
 
@@ -137,9 +134,7 @@ test('reports invalid leaves and protected source fields while accepting valid s
     description: 'Описание.',
     etymology: 'Original etymology.',
   });
-  expect(localization.coverage.genera.get(etymologyPath)?.status).toBe(
-    'invalid'
-  );
+  expect(localization.coverage.genera.get(etymologyPath)?.status).toBe('invalid');
   expect(localization.issues).toMatchObject([
     { kind: 'invalid', path: ['genera', 'Aardonyx', 'etymology'] },
     { kind: 'orphaned', path: ['genera', 'Aardonyx', 'taxonomy'] },
@@ -148,8 +143,8 @@ test('reports invalid leaves and protected source fields while accepting valid s
 
 test('applies reviewed and machine translations by stable keys and leaves the original intact', () => {
   const source = dataset();
-  const original = source.genera.Aardonyx!;
-  original.species = [original.species[1]!, original.species[0]];
+  const original = required(source.genera.Aardonyx, 'source.genera.Aardonyx');
+  original.species = [required(original.species[1], 'original.species[1]'), original.species[0]];
   original.diagnostic_features?.reverse();
   const localization = createLocalization(source, {
     genera: {
@@ -157,17 +152,11 @@ test('applies reviewed and machine translations by stable keys and leaves the or
         displayName: translation('Aardonyx', 'Аардоникс', 'reviewed'),
         etymology: translation('Original etymology.', 'Этимология.'),
         diagnostic_features: {
-          [sourceHash('First feature.')]: translation(
-            'First feature.',
-            'Первый признак.'
-          ),
+          [sourceHash('First feature.')]: translation('First feature.', 'Первый признак.'),
         },
         species: {
           'Aardonyx celestae': {
-            etymology: translation(
-              'Original species etymology.',
-              'Этимология вида.'
-            ),
+            etymology: translation('Original species etymology.', 'Этимология вида.'),
           },
         },
       },
@@ -197,10 +186,7 @@ test('applies reviewed and machine translations by stable keys and leaves the or
   });
   expect(english).toEqual({ ...original, displayName: 'Aardonyx' });
   expect(original.etymology).toBe('Original etymology.');
-  expect(original.diagnostic_features).toEqual([
-    'Second feature.',
-    'First feature.',
-  ]);
+  expect(original.diagnostic_features).toEqual(['Second feature.', 'First feature.']);
   expect(original.species[1]?.etymology).toBe('Original species etymology.');
   expect(localization.getVocabulary('ru')).toMatchObject({
     diet: { herbivore: 'растительноядный' },
@@ -212,8 +198,8 @@ test('applies reviewed and machine translations by stable keys and leaves the or
 
 test('flags old diagnostic items and type material whose catalogue number changed', () => {
   const source = dataset();
-  const species = source.genera.Aardonyx!.species[0];
-  species.type_specimen!.specimen_id = ['NEW-ID'];
+  const species = required(source.genera.Aardonyx, 'source.genera.Aardonyx').species[0];
+  required(species.type_specimen, 'species.type_specimen').specimen_id = ['NEW-ID'];
   const oldItem = sourceHash('Old feature.');
   const localization = createLocalization(source, {
     genera: {
@@ -248,14 +234,7 @@ test('flags old diagnostic items and type material whose catalogue number change
     },
     {
       kind: 'stale',
-      path: [
-        'genera',
-        'Aardonyx',
-        'species',
-        'Aardonyx celestae',
-        'type_specimen',
-        'material',
-      ],
+      path: ['genera', 'Aardonyx', 'species', 'Aardonyx celestae', 'type_specimen', 'material'],
     },
   ]);
 });
@@ -276,30 +255,29 @@ test('marks descendants of an invalid locale branch and applies its valid siblin
     'Aardonyx celestae',
     'etymology',
   ]);
-  expect(localization.coverage.genera.get(speciesPath)?.status).toBe(
-    'invalid-branch'
-  );
-  expect(localization.coverage.genera.get(etymologyPath)?.status).toBe(
-    'missing'
-  );
+  expect(localization.coverage.genera.get(speciesPath)?.status).toBe('invalid-branch');
+  expect(localization.coverage.genera.get(etymologyPath)?.status).toBe('missing');
   expect(localization.issues).toMatchObject([
     { kind: 'invalid-branch', path: ['genera', 'Aardonyx', 'species'] },
   ]);
   expect(localization.getEntity('genera', 'Aardonyx', 'ru')).toMatchObject({
     description: 'Описание.',
-    species: [
-      { etymology: 'Original species etymology.' },
-      { name: 'Aardonyx sp.' },
-    ],
+    species: [{ etymology: 'Original species etymology.' }, { name: 'Aardonyx sp.' }],
   });
 });
 
 test('freezes the source snapshot and keeps other consumers isolated', async () => {
   const source = await readDataset();
   const localization = createLocalization(source, {});
-  const sourceSpecies = source.genera.Aardonyx!.species[0];
-  const english = localization.getEntity('genera', 'Aardonyx', 'en')!;
-  const russian = localization.getEntity('genera', 'Aardonyx', 'ru')!;
+  const sourceSpecies = required(source.genera.Aardonyx, 'source.genera.Aardonyx').species[0];
+  const english = required(
+    localization.getEntity('genera', 'Aardonyx', 'en'),
+    "localization.getEntity('genera', 'Aardonyx', 'en')"
+  );
+  const russian = required(
+    localization.getEntity('genera', 'Aardonyx', 'ru'),
+    "localization.getEntity('genera', 'Aardonyx', 'ru')"
+  );
   const original = sourceSpecies.etymology;
 
   expect(Object.isFrozen(source._metadata)).toBe(true);
@@ -307,15 +285,9 @@ test('freezes the source snapshot and keeps other consumers isolated', async () 
   expect(Object.isFrozen(english.species)).toBe(true);
   expect(Object.isFrozen(russian)).toBe(true);
   expect(Reflect.set(sourceSpecies, 'etymology', 'Changed source')).toBe(false);
-  expect(
-    Reflect.set(english.species[0], 'etymology', 'Changed by consumer')
-  ).toBe(false);
-  expect(
-    Reflect.set(russian, 'description', 'Changed by another consumer')
-  ).toBe(false);
-  expect(
-    localization.getEntity('genera', 'Aardonyx', 'ru')?.species[0].etymology
-  ).toBe(original);
+  expect(Reflect.set(english.species[0], 'etymology', 'Changed by consumer')).toBe(false);
+  expect(Reflect.set(russian, 'description', 'Changed by another consumer')).toBe(false);
+  expect(localization.getEntity('genera', 'Aardonyx', 'ru')?.species[0].etymology).toBe(original);
   expect(structuredClone(english)).toEqual(russian);
 });
 
@@ -344,21 +316,39 @@ test('loads the checked-in pilot by genus and species names', async () => {
   expect(paleo.issues).toEqual([]);
   expect(paleo.warnings).toEqual([]);
   for (const id of translated) {
-    const english = paleo.getEntity('genera', id, 'en')!;
-    const russian = paleo.getEntity('genera', id, 'ru')!;
+    const english = required(paleo.getEntity('genera', id, 'en'), id);
+    const russian = required(paleo.getEntity('genera', id, 'ru'), id);
     expect(russian.description).not.toBe(english.description);
     expect(russian.references).toEqual(english.references);
     for (const species of english.species) {
-      const localized = russian.species.find(
-        ({ name }) => name === species.name
-      );
+      const localized = russian.species.find(({ name }) => name === species.name);
       expect(localized?.period).toEqual(species.period);
-      if (species.etymology)
-        expect(localized?.etymology).not.toBe(species.etymology);
+      if (species.etymology) expect(localized?.etymology).not.toBe(species.etymology);
     }
   }
 
   expect(paleo.getEntity('genera', 'Achillesaurus', 'ru')).toEqual(
     paleo.getEntity('genera', 'Achillesaurus', 'en')
   );
+});
+
+test('rejects invalid translation values without losing valid siblings', () => {
+  const valid = translation('Original etymology.', 'Этимология.');
+  for (const etymology of [
+    { ...valid, text: '  ' },
+    { ...valid, extra: true },
+    { ...valid, status: 'pending' },
+    { ...valid, sourceHash: 'abc' },
+  ]) {
+    const localization = createLocalization(dataset(), {
+      genera: {
+        Aardonyx: { etymology, description: translation('Original description.', 'Описание.') },
+      },
+    });
+    expect(localization.coverage.genera.get(etymologyPath)?.status).toBe('invalid');
+    expect(localization.getEntity('genera', 'Aardonyx', 'ru')).toMatchObject({
+      etymology: 'Original etymology.',
+      description: 'Описание.',
+    });
+  }
 });

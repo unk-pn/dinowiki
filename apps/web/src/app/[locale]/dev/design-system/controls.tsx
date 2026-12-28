@@ -1,28 +1,31 @@
 'use client';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import {
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-} from '@/components/ui/dialog';
-import {
-  TooltipProvider,
-  Tooltip,
-  TooltipTrigger,
-  TooltipContent,
-} from '@/components/ui/tooltip';
 import { Eraser } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
+import { Button } from '@/shared/components/ui/button';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from '@/shared/components/ui/dialog';
+import { Input } from '@/shared/components/ui/input';
+import { Label } from '@/shared/components/ui/label';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/shared/components/ui/tooltip';
+
 export function Controls() {
   const t = useTranslations('Design');
   const [valid, setValid] = useState<boolean | null>(null);
+  let message = '';
+  if (valid !== null) message = valid ? t('ok') : t('invalid');
   return (
     <div className="grid gap-8 md:grid-cols-2">
       <form
@@ -30,11 +33,7 @@ export function Controls() {
         onReset={() => setValid(null)}
         onSubmit={(event) => {
           event.preventDefault();
-          setValid(
-            Boolean(
-              String(new FormData(event.currentTarget).get('name')).trim()
-            )
-          );
+          setValid(Boolean(String(new FormData(event.currentTarget).get('name')).trim()));
         }}
       >
         <Label htmlFor="genus">{t('name')}</Label>
@@ -48,7 +47,7 @@ export function Controls() {
           onChange={() => setValid(null)}
         />
         <p id="result" role="status" className="caption my-2 min-h-5">
-          {valid === null ? '' : valid ? t('ok') : t('invalid')}
+          {message}
         </p>
         <div className="flex flex-wrap gap-2">
           <Button>{t('check')}</Button>
@@ -58,12 +57,7 @@ export function Controls() {
           <TooltipProvider delayDuration={450}>
             <Tooltip>
               <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  type="reset"
-                  aria-label={t('reset')}
-                >
+                <Button variant="ghost" size="icon" type="reset" aria-label={t('reset')}>
                   <Eraser aria-hidden="true" />
                 </Button>
               </TooltipTrigger>
@@ -74,12 +68,7 @@ export function Controls() {
       </form>
       <div>
         <Label htmlFor="readonly">{t('read')}</Label>
-        <Input
-          id="readonly"
-          className="mt-2 mb-9"
-          readOnly
-          value="Tyrannosaurus"
-        />
+        <Input id="readonly" className="mt-2 mb-9" readOnly value="Tyrannosaurus" />
         <div className="flex flex-wrap gap-2">
           <Dialog>
             <DialogTrigger asChild>
@@ -87,9 +76,7 @@ export function Controls() {
             </DialogTrigger>
             <DialogContent>
               <DialogTitle className="heading-m">{t('about')}</DialogTitle>
-              <DialogDescription className="body-s my-4">
-                {t('description')}
-              </DialogDescription>
+              <DialogDescription className="body-s my-4">{t('description')}</DialogDescription>
               <DialogClose asChild>
                 <Button>{t('close')}</Button>
               </DialogClose>

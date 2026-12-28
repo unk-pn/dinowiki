@@ -1,0 +1,1 @@
+export { GenusRecord } from './record';

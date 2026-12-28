@@ -1,33 +1,31 @@
 'use client';
 
-import { CircleAlert } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { PaleoConfigurationError, PaleoHttpError } from '@/lib/paleo-api';
-import { paleoQueries } from '@/lib/paleo-queries';
-import type { PaleoLanguage } from '@dinowiki/contracts';
 import { useQuery } from '@tanstack/react-query';
+import { CircleAlert } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-export function DinoPreview({
-  genus,
-  locale,
-}: {
+import type { PaleoLanguage } from '@dinowiki/contracts';
+
+import { Button } from '@/shared/components/ui/button';
+import { PaleoConfigurationError, PaleoHttpError } from '@/shared/lib/paleo-api';
+import { paleoQueries } from '@/shared/lib/paleo-queries';
+
+interface DinoPreviewProps {
   genus: string;
   locale: PaleoLanguage;
-}) {
+}
+
+export function DinoPreview({ genus, locale }: DinoPreviewProps) {
   const t = useTranslations('Preview');
   const { data, error, isPending, isFetching, refetch } = useQuery(
     paleoQueries.genus(genus, locale)
   );
-  const errorKey =
-    error instanceof PaleoHttpError
-      ? (error.code ?? 'unavailable')
-      : 'unavailable';
+  const errorKey = error instanceof PaleoHttpError ? (error.code ?? 'unavailable') : 'unavailable';
 
   if (isPending) {
     return (
       <p role="status" className="text-sm text-muted-foreground">
-        {t('loading')}
+        {t('loading', { genus })}
       </p>
     );
   }
@@ -48,21 +46,15 @@ export function DinoPreview({
               <i>{data.genus}</i>
             </p>
           )}
-          <p className="body-m reading whitespace-pre-line">
-            {data.description}
-          </p>
+          <p className="body-m reading whitespace-pre-line">{data.description}</p>
         </div>
       )}
       {error && (
         <p role="alert" className="body-s flex items-start gap-2">
-          <CircleAlert
-            aria-hidden="true"
-            size={18}
-            className="mt-1 shrink-0 text-destructive"
-          />
+          <CircleAlert aria-hidden="true" size={18} className="mt-1 shrink-0 text-destructive" />
           {error instanceof PaleoConfigurationError
             ? t('errors.configuration')
-            : t(`errors.${errorKey}`)}
+            : t(`errors.${errorKey}`, { genus })}
         </p>
       )}
       <Button

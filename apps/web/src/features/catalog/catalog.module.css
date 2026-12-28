@@ -1,0 +1,108 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  column-gap: 1.5rem;
+}
+
+.cell {
+  min-inline-size: 0;
+  padding: 1rem 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  min-block-size: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.searchInput {
+  min-height: 2.75rem;
+  padding-inline: 2.5rem 2.75rem;
+  font-size: 1rem;
+}
+
+.clear:focus-visible {
+  outline-offset: -3px;
+}
+
+.directionalUnderline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.card:focus-visible .directionalUnderline,
+.card:active .directionalUnderline {
+  color: var(--brand-text);
+  background-size: 100% 1px;
+}
+
+.card:active {
+  background-color: var(--brand-subtle);
+}
+
+@media (hover: hover) {
+  .card:hover .directionalUnderline {
+    color: var(--brand-text);
+    background-size: 100% 1px;
+  }
+}
+
+@media (forced-colors: active) {
+  .card:focus-visible .directionalUnderline {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: background-color var(--quick) var(--standard);
+  }
+
+  .directionalUnderline {
+    transition:
+      color var(--quick) var(--standard),
+      background-size var(--short) var(--standard);
+  }
+
+  .card:active {
+    transition-duration: var(--press);
+  }
+}
+
+.grid > li,
+.cell {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  min-inline-size: 0;
+}
+
+.grid > li {
+  padding-block-end: 0.75rem;
+}
+
+.cardMedia {
+  aspect-ratio: 16 / 9;
+  inline-size: 100%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.cardCredit {
+  grid-row: 2;
+  padding-block: 0.25rem 0.75rem;
+  min-block-size: calc(2lh + 1rem);
+}
+
+.cardDetails {
+  grid-row: 3;
+  min-block-size: 5rem;
+}
