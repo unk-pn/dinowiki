@@ -38,7 +38,9 @@ export function Shell({ locale, locales, entries, theme, preview, children }: Sh
   const mobile = useRef<HTMLDivElement>(null);
   const desktopBrand = useRef<HTMLAnchorElement>(null);
   const mobileMenu = useRef<HTMLButtonElement>(null);
-  const closeTarget = useRef<'content' | 'desktop' | null>(null);
+  const lastFocused = useRef<Element | null>(null);
+  const lastDrawer = useRef<HTMLDivElement | null>(null);
+  const closeTarget = useRef<'content' | null>(null);
   const [open, setOpen] = useState(false);
   const [desktopLanguageOpen, setDesktopLanguageOpen] = useState(false);
 
@@ -46,33 +48,72 @@ export function Shell({ locale, locales, entries, theme, preview, children }: Sh
   const { hash, followPreviewAnchor } = usePreviewAnchors({ preview, main, closeForNavigation });
 
   useEffect(() => {
+    function rememberFocus(target: EventTarget | null) {
+      if (
+        target instanceof Element &&
+        target !== document.body &&
+        target !== document.documentElement
+      ) {
+        lastFocused.current = target;
+      }
+    }
+    function handleFocusIn(event: FocusEvent) {
+      rememberFocus(event.target);
+    }
+    rememberFocus(document.activeElement);
+    document.addEventListener('focusin', handleFocusIn);
+    return () => document.removeEventListener('focusin', handleFocusIn);
+  }, []);
+
+  useEffect(() => {
     const media = matchMedia(desktopQuery);
-    let lastFocused = document.activeElement;
-    const rememberFocus = (event: FocusEvent) => {
-      if (event.target instanceof Element) lastFocused = event.target;
-    };
-    const resize = () => {
+    function resize() {
       if (!media.matches) setDesktopLanguageOpen(false);
       if (media.matches && open) {
-        closeTarget.current = 'desktop';
         setOpen(false);
         return;
       }
+
       const focused = document.activeElement;
-      const previous = focused === document.body ? lastFocused : focused;
-      if (media.matches && mobile.current?.contains(previous)) {
-        desktopBrand.current?.focus({ preventScroll: true });
-      } else if (!media.matches && desktop.current?.contains(previous)) {
-        mobileMenu.current?.focus({ preventScroll: true });
+      const focusLost = focused === document.body || focused === document.documentElement;
+      const previous = focusLost ? lastFocused.current : focused;
+      const hiddenHeader = media.matches ? mobile.current : desktop.current;
+      const visibleHeader = media.matches ? desktop.current : mobile.current;
+      // The window can return to the same header after briefly hiding its focused element.
+      if (hiddenHeader?.contains(previous) || (focusLost && visibleHeader?.contains(previous))) {
+        const destination = media.matches ? desktopBrand.current : mobileMenu.current;
+        destination?.focus({ preventScroll: true });
       }
-    };
-    document.addEventListener('focusin', rememberFocus);
+    }
     media.addEventListener('change', resize);
-    return () => {
-      document.removeEventListener('focusin', rememberFocus);
-      media.removeEventListener('change', resize);
-    };
+    return () => media.removeEventListener('change', resize);
   }, [open]);
+
+  function handleDrawerOpenChange(nextOpen: boolean) {
+    if (nextOpen) closeTarget.current = null;
+    setOpen(nextOpen);
+  }
+
+  function handleDrawerClose(event: Event) {
+    event.preventDefault();
+    // A previous FocusScope can finish closing after a new Drawer has mounted.
+    const drawer = lastDrawer.current;
+    if (!drawer || event.target !== drawer || drawer.dataset.state === 'open') return;
+    lastDrawer.current = null;
+
+    const target = closeTarget.current;
+    closeTarget.current = null;
+    if (target === 'content') {
+      main.current?.focus({ preventScroll: true });
+      return;
+    }
+    if (main.current?.contains(document.activeElement)) return;
+
+    const destination = matchMedia(desktopQuery).matches
+      ? desktopBrand.current
+      : mobileMenu.current;
+    destination?.focus({ preventScroll: true });
+  }
 
   function handleLanguageClose(event: Event) {
     if (!matchMedia(desktopQuery).matches) {
@@ -111,7 +152,7 @@ export function Shell({ locale, locales, entries, theme, preview, children }: Sh
         >
           {t('skip')}
         </a>
-        <Dialog.Root open={open} onOpenChange={setOpen}>
+        <Dialog.Root open={open} onOpenChange={handleDrawerOpenChange}>
           <header ref={header} className="sticky top-0 z-30 border-b bg-background">
             <div ref={desktop} className={styles.topbar}>
               <Link
@@ -162,23 +203,10 @@ export function Shell({ locale, locales, entries, theme, preview, children }: Sh
                 'fixed inset-y-0 left-0 z-50 flex w-[min(16rem,calc(100vw-2rem))] flex-col bg-sidebar text-sidebar-foreground'
               )}
               aria-describedby={undefined}
-              onCloseAutoFocus={(event) => {
-                const target = closeTarget.current;
-                closeTarget.current = null;
-                if (
-                  target === 'content' ||
-                  target === 'desktop' ||
-                  matchMedia(desktopQuery).matches
-                ) {
-                  event.preventDefault();
-                  let destination: HTMLElement | null = main.current;
-                  if (target !== 'content')
-                    destination = matchMedia(desktopQuery).matches
-                      ? desktopBrand.current
-                      : mobileMenu.current;
-                  destination?.focus({ preventScroll: true });
-                }
+              ref={(node) => {
+                if (node) lastDrawer.current = node;
               }}
+              onCloseAutoFocus={handleDrawerClose}
             >
               <div className="flex min-h-15 items-center justify-between gap-2 px-4 pt-[env(safe-area-inset-top)]">
                 <Dialog.Title className="sr-only">{t('navigation')}</Dialog.Title>

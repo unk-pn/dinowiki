@@ -32,7 +32,7 @@ jobs:
           bash scripts/check-commits.sh
       - run: bun run check
       - run: bun run build
-      - run: apps/web/node_modules/.bin/playwright install --with-deps chromium --only-shell
+      - run: apps/web/node_modules/.bin/playwright install --with-deps --only-shell chromium webkit
       - run: bun run test:e2e
         env:
           DINO_BASELINES: ${{ runner.temp }}/catalog

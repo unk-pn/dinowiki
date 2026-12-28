@@ -42,8 +42,8 @@ Run from the repository root with the locked Bun version. After
   Set up the DOM before loading React DOM and restore globals on cleanup.
   Both suites run in `bun run check`. A bare `bun test` also discovers
   Playwright files and is unsuitable for this workspace.
-- Install the locked Chromium shell once with
-  `apps/web/node_modules/.bin/playwright install --only-shell chromium`.
+- Install the locked Chromium shell and WebKit once with
+  `apps/web/node_modules/.bin/playwright install --only-shell chromium webkit`.
   On Linux include `--with-deps` during setup.
   Run `bun run build:e2e` and then `bun run test:e2e`. Rebuild after
   changing application sources or public environment variables. CI runs
@@ -53,7 +53,9 @@ Run from the repository root with the locked Bun version. After
   The browser fetch then recovers. No dev server is reused.
 - Browser tests live in `apps/web/e2e/*.spec.ts`. Import test from
   `./browser` for traffic and page error checks. Filter with
-  `bun run test:e2e geometry.spec.ts`. Two workers are the default.
+  `bun run test:e2e geometry.spec.ts`. Only the Shell focus suite runs in
+  WebKit. Run it independently with `bun run test:e2e --project=webkit-shell`.
+  Two workers are the default.
   Compare concurrency with
   `--workers=1` and `--workers=2` on separate runs. Do not start
   simultaneous suites on the same ports. Traces for failed tests are in

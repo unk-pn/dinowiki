@@ -16,6 +16,10 @@ export default defineConfig({
     serviceWorkers: 'block',
     trace: 'retain-on-failure',
   },
+  projects: [
+    { name: 'chromium', use: { browserName: 'chromium' } },
+    { name: 'webkit-shell', testMatch: '**/shell-focus.spec.ts', use: { browserName: 'webkit' } },
+  ],
   webServer: [
     {
       command: 'bun ../../api/test-server.ts',
