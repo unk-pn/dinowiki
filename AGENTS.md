@@ -33,6 +33,31 @@ Check existing solutions and stay within the approved change.
 - Report changes, evidence, skipped checks with reasons and residual risks.
   Distinguish measured improvements from hypotheses and local runs from CI.
 
+## Vercel skills for development and review
+
+The project skills in `.agents/skills/` provide guidance for future work within
+the approved scope. DinoWiki's engineering conventions, workspace instructions
+and approved specifications take precedence when recommendations conflict.
+
+- Use `vercel-react-best-practices` with React Compiler enabled. Justify manual
+  memoization and virtualization under §17.03. Keep public feature entries and
+  use direct imports within each feature. Use the existing TanStack Query
+  factories for interactive server data, with locale and request parameters in
+  keys, request-isolated server caches and matching prefetch and hydration.
+  Apply Next.js caching advice against the installed framework docs and preserve
+  the Query lifecycle, validation and retry policy.
+- Use `vercel-composition-patterns` within feature boundaries. Compose features
+  through public entries in app. Keep state with its closest owner and scope
+  context to components with a shared responsibility. Preserve named components,
+  private props, independent boolean states and valid uses of render props.
+  Preserve ref behavior and Server Component boundaries.
+- Use `web-design-guidelines` as a review aid alongside the approved design
+  system, WCAG 2.2 AA, localized scientific presentation and motion conventions.
+- Use `next-dev-loop` for supplemental runtime diagnostics when its prerequisites
+  are available. Reuse the running dev server and follow the project's Playwright
+  verification workflow. Read the version-matched docs at
+  `apps/web/node_modules/next/dist/docs/` as directed by `apps/web/AGENTS.md`.
+
 ## Product principles and direction
 
 Refer to the [DinoWiki design vision](docs/en/design-vision.md) when designing
