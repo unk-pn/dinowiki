@@ -150,8 +150,15 @@ export function useCatalogNavigation({ locale, initial }: CatalogNavigationOptio
     const frame = requestAnimationFrame(() => {
       if (motion.current !== action) return;
       motion.current = null;
-      if (action.kind === 'restore') scrollTo({ top: action.y, behavior: 'instant' });
-      else {
+      if (action.kind === 'restore') {
+        scrollTo({ top: action.y, behavior: 'instant' });
+        const origin: unknown = history.state?.originGenus;
+        if (typeof origin === 'string')
+          document
+            .querySelector<HTMLElement>('[data-catalog-genus="' + CSS.escape(origin) + '"]')
+            ?.focus({ preventScroll: true });
+        window.dispatchEvent(new window.Event('catalog-restored'));
+      } else {
         heading.current?.focus({ preventScroll: true });
         heading.current?.scrollIntoView();
       }

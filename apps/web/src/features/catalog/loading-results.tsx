@@ -30,15 +30,16 @@ export function CatalogSkeleton() {
 interface CatalogLoadingProps {
   label: string;
   search: string;
+  placeholder: string;
   results: string;
 }
 
-export function CatalogLoading({ label, search, results }: CatalogLoadingProps) {
+export function CatalogLoading({ label, search, results, placeholder }: CatalogLoadingProps) {
   return (
     <>
       <div className="reading mb-8">
         <Label htmlFor="catalog-search-loading">{search}</Label>
-        <SearchField id="catalog-search-loading" disabled />
+        <SearchField id="catalog-search-loading" placeholder={placeholder} disabled />
       </div>
       <h2 className="heading-m">{results}</h2>
       <div className={cn(styles.status, 'caption mt-2 text-muted-foreground')} role="status">

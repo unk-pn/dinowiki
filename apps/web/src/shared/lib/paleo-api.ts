@@ -1,6 +1,8 @@
 import type { z } from 'zod';
 
 import {
+  branchSchema,
+  genusContextSchema,
   genusDetailSchema,
   type ListGeneraQuery,
   listGeneraResponseSchema,
@@ -84,6 +86,25 @@ async function getJson<Output>(
 }
 
 export const paleoApi = {
+  context(name: string, lang: PaleoLanguage, stage: string, signal?: AbortSignal) {
+    return getJson(
+      '/api/paleo/genera/' +
+        encodeURIComponent(name) +
+        '/context' +
+        (stage ? '?stage=' + encodeURIComponent(stage) : ''),
+      { lang },
+      genusContextSchema,
+      signal
+    );
+  },
+  children(key: string, lang: PaleoLanguage, offset: number, signal?: AbortSignal) {
+    return getJson(
+      '/api/paleo/clades/' + encodeURIComponent(key) + '/children?offset=' + offset,
+      { lang },
+      branchSchema,
+      signal
+    );
+  },
   listGenera(query: ListGeneraQuery & { lang: PaleoLanguage }, signal?: AbortSignal) {
     return getJson('/api/paleo/genera', query, listGeneraResponseSchema, signal);
   },

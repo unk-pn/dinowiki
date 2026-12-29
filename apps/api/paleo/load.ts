@@ -159,5 +159,7 @@ export async function loadPaleo(directory = localeDirectory) {
     issues: [...fileIssues, ...localization.issues],
     warnings,
     metadata: dataset._metadata,
+    tree: dataset.tree,
+    timescale: dataset.timescale,
   };
 }

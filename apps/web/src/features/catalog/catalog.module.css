@@ -96,6 +96,9 @@
   text-align: center;
 }
 
+.cardMedia:has([data-image-missing]) {
+  background: var(--muted);
+}
 .cardCredit {
   grid-row: 2;
   padding-block: 0.25rem 0.75rem;

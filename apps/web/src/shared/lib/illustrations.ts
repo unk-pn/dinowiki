@@ -28,6 +28,28 @@ interface GenusImageryEntry {
   note?: Record<PaleoLanguage, string>;
 }
 
+export const speciesImagery: Readonly<Record<string, GenusImageryEntry>> = {
+  'Spinosaurus mirabilis': {
+    species: 'Spinosaurus mirabilis',
+    author: 'Connor Ashbridge',
+    rights: 'BY4',
+    sourceFile: 'Spinosaurus_mirabilis.png',
+    originalSha256: 'd43fd9f88c131028e8c021a311dd7b2f7dd6018f7cf227c201a16b288d56e903',
+    width: 4000,
+    height: 1505,
+    variantWidths: [320, 640, 1280],
+  },
+  'Irritator challengeri': {
+    species: 'Irritator challengeri',
+    author: 'PaleoGeekSquared',
+    rights: 'SA4',
+    sourceFile: 'Irritator_challengeri_by_PaleoGeek.png',
+    originalSha256: '97f4a24b128a689e39fb8483fdc7197e77d2bb318dedb97c603f89b84273f661',
+    width: 4311,
+    height: 2425,
+    variantWidths: [320, 640, 1280],
+  },
+};
 export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
   Aardonyx: {
     species: 'Aardonyx celestae',

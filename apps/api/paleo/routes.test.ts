@@ -9,8 +9,10 @@ import Ajv from 'ajv';
 import express from 'express';
 
 import {
+  branchSchema,
   cladeResponseSchema,
   defaultPaleoLanguage,
+  genusContextSchema,
   type GenusDetail,
   genusDetailSchema,
   healthResponseSchema,
@@ -890,4 +892,45 @@ test('selects section fields recursively and preserves partial translations', as
       period: sourceUnit.period,
     }).success
   ).toBe(false);
+});
+
+test('provides local stages and only direct children in both languages', async () => {
+  for (const lang of paleoLanguages) {
+    const context = genusContextSchema.parse(
+      await (await api.request('/genera/Spinosaurus/context?lang=' + lang)).json()
+    );
+    expect(context.species.map((s) => [s.typeSpecies, s.described])).toEqual([
+      [true, 1915],
+      [false, 2026],
+    ]);
+    expect(
+      context.stages.find((s) => s.key === 'Aptian')?.examples.some((e) => e.genus === 'Irritator')
+    ).toBe(true);
+    expect(context.branches.map((b) => b.total - b.items.length).sort()).toEqual([3, 5, 6]);
+    for (const b of context.branches) {
+      const full = branchSchema.parse(
+        await (await api.request('/clades/' + b.root.key + '/children?lang=' + lang)).json()
+      );
+      expect(full.items.length).toBe(b.total);
+      for (const node of b.items) expect(full.items).toContainEqual(node);
+    }
+  }
+  expect((await api.request('/clades/Theropoda/children?offset=-1')).status).toBe(400);
+  expect((await api.request('/genera/Unknown/context')).status).toBe(404);
+});
+
+test('localizes branch ranks and omits the unranked marker', async () => {
+  for (const [key, ru, en] of [
+    ['Massopoda', undefined, undefined],
+    ['Allosauroidea', 'надсемейство', 'superfamily'],
+    ['Spinosauridae', 'семейство', 'family'],
+    ['Spinosaurinae', 'подсемейство', 'subfamily'],
+    ['Aeolosaurini', 'триба', 'tribe'],
+  ] as const) {
+    for (const lang of ['ru', 'en'] as const) {
+      const response = await api.request('/clades/' + key + '/children?lang=' + lang);
+      const branch = branchSchema.parse(await response.json());
+      expect(branch.root.rank).toBe(lang === 'ru' ? ru : en);
+    }
+  }
 });

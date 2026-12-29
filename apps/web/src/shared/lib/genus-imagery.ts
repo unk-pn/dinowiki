@@ -1,10 +1,17 @@
-import { genusImagery, rights } from './illustrations';
+import { genusImagery, rights, speciesImagery } from './illustrations';
 
+export function getSpeciesImagery(genus: string, name: string) {
+  const main = getGenusImagery(genus);
+  return main?.species === name ? main : lookup(name, speciesImagery);
+}
 export function getGenusImagery(genus: string) {
-  if (!Object.hasOwn(genusImagery, genus)) return;
-  const entry = genusImagery[genus];
+  return lookup(genus, genusImagery);
+}
+function lookup(genus: string, registry: typeof genusImagery) {
+  if (!Object.hasOwn(registry, genus)) return;
+  const entry = registry[genus];
   if (entry === undefined) return;
-  const id = genus.toLowerCase() + '-' + entry.originalSha256.slice(0, 12);
+  const id = genus.toLowerCase().replaceAll(' ', '-') + '-' + entry.originalSha256.slice(0, 12);
   const [first, ...rest] = entry.variantWidths;
   function variant(width: number) {
     return { width, src: `/genera/${id}-${width}.webp` };

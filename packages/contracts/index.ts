@@ -1,3 +1,11 @@
+export {
+  branchSchema,
+  genusContextSchema,
+  type BranchNode,
+  type Branch,
+  type Stage,
+  type GenusContext,
+} from './context';
 export { paleoLanguages, defaultPaleoLanguage, paleoErrorCodes } from './constants';
 export {
   paleoErrorCodeSchema,

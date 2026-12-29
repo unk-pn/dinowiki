@@ -49,7 +49,12 @@ export default async function CatalogPage({
       <h1 className="heading-l mb-8">{t('title')}</h1>
       <Suspense
         fallback={
-          <CatalogLoading label={t('loading')} search={t('search')} results={t('results')} />
+          <CatalogLoading
+            placeholder={t('searchPlaceholder')}
+            label={t('loading')}
+            search={t('search')}
+            results={t('results')}
+          />
         }
       >
         <Results locale={locale} searchParams={searchParams} />

@@ -20,6 +20,8 @@ import {
   type VocabularyResponse,
 } from '@dinowiki/contracts';
 
+import { rankLabels } from '../data/locales/ru/atlas';
+import { createBranches, genusContext } from './context';
 import type { loadPaleo } from './load';
 import { isRecord } from './localization';
 import { toGenusDetail, toGenusSummary } from './public';
@@ -118,7 +120,24 @@ function prepareLanguage(paleo: Paleo, language: PaleoLanguage) {
     if (genus) summaries.set(key, toGenusSummary(key, genus, getNode));
   }
 
-  return { vocabulary, getNode, summaries };
+  return {
+    vocabulary,
+    getNode,
+    summaries,
+    branch: createBranches(paleo.tree, summaries, (key) => {
+      const record = paleo.getEntity('clades', key, language);
+      return {
+        ...getNode(key),
+        rank:
+          record?.rank && record.rank !== 'unranked'
+            ? ((language === 'ru' ? rankLabels.get(record.rank) : undefined) ??
+              vocabulary.cladeRank?.[record.rank] ??
+              record.rank)
+            : undefined,
+        dispute: record?.dispute?.summary,
+      };
+    }),
+  };
 }
 
 export function createPaleoRouter(paleo: Paleo) {
@@ -135,6 +154,34 @@ export function createPaleoRouter(paleo: Paleo) {
     ru: prepareLanguage(paleo, 'ru'),
   };
 
+  router.get('/genera/:name/context', (req, res) => {
+    const params = readLanguage(req.query.lang);
+    const stage = req.query.stage;
+    if (
+      !params ||
+      (stage !== undefined &&
+        (typeof stage !== 'string' || !Object.hasOwn(paleo.timescale?.stages ?? {}, stage)))
+    )
+      return sendError(res, 400, 'bad_request', 'Invalid language or stage');
+    const result = genusContext(
+      paleo,
+      params.lang,
+      req.params.name,
+      languages[params.lang].branch,
+      stage
+    );
+    if (!result) return sendError(res, 404, 'not_found', 'Unknown genus');
+    res.json(result);
+  });
+  router.get('/clades/:key/children', (req, res) => {
+    const params = readLanguage(req.query.lang);
+    const offset = req.query.offset === '0' ? 0 : positiveInteger(req.query.offset, 0);
+    if (!params || offset === undefined)
+      return sendError(res, 400, 'bad_request', 'Invalid language or offset');
+    const result = languages[params.lang].branch(req.params.key, offset);
+    if (!result) return sendError(res, 404, 'not_found', 'Unknown clade');
+    res.json(result);
+  });
   router.get('/metadata', (req, res: Response<PaleoMetadataResponse | PaleoErrorResponse>) => {
     if (!readLanguage(req.query.lang)) return sendError(res, 400, 'bad_request', languageError);
     const { version, schema_version, license, attribution, paleogeography } = paleo.metadata;

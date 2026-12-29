@@ -394,3 +394,16 @@ test('cancelling before headers restores the previous successful query', async (
     }
   );
 });
+
+test('keeps locale, genus, stages and branch offsets distinct', () => {
+  const keys = [
+    paleoQueries.context('Spinosaurus', 'en'),
+    paleoQueries.context('Spinosaurus', 'ru'),
+    paleoQueries.context('Spinosaurus', 'ru', 'Aptian'),
+    paleoQueries.context('Irritator', 'ru'),
+    paleoQueries.children('Theropoda', 'ru', 0),
+    paleoQueries.children('Theropoda', 'ru', 8),
+    paleoQueries.children('Theropoda', 'en', 8),
+  ].map((query) => JSON.stringify(query.queryKey));
+  expect(new Set(keys).size).toBe(keys.length);
+});

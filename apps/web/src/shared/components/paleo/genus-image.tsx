@@ -1,21 +1,21 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useRef, useState, ViewTransition } from 'react';
 
 import type { GenusImagery } from '@/shared/lib/genus-imagery';
+import { useHistoryIllustration } from '@/shared/lib/use-history-illustration';
 import { cn } from '@/shared/lib/utils';
 
 import styles from './genus-image.module.css';
 
 interface GenusImageProps {
   work: GenusImagery;
-  size?: 'card' | 'detail' | 'lightbox';
+  size?: 'card' | 'species' | 'detail' | 'lightbox';
 }
 
-const sizeClasses = { card: styles.card, detail: undefined, lightbox: styles.lightbox };
-
 const imageSizes = {
+  species: '(max-width: 640px) 90vw, 480px',
   card: 'auto, (max-width: 640px) calc(100vw - 56px), 280px',
   detail: '(max-width: 640px) calc(100vw - 40px), 640px',
   lightbox: '(max-width: 1024px) calc(100vw - 56px), 960px',
@@ -27,10 +27,17 @@ export function GenusImage({ work, size = 'card' }: GenusImageProps) {
   const detail = size !== 'card';
   const variants = detail ? work.variants : work.variants.slice(0, 2);
 
-  return (
+  const mediaRef = useRef<HTMLSpanElement>(null);
+  useHistoryIllustration(mediaRef, work.id, size === 'detail');
+  const media = (
     <span
-      className={cn(styles.image, sizeClasses[size])}
-      style={detail ? { aspectRatio: work.width + ' / ' + work.height } : undefined}
+      className={cn(styles.image, size === 'lightbox' && styles.lightbox)}
+      style={
+        size === 'species' || size === 'lightbox'
+          ? { aspectRatio: work.width + ' / ' + work.height }
+          : undefined
+      }
+      ref={mediaRef}
       data-illustration={work.id}
     >
       {failed ? (
@@ -60,5 +67,12 @@ export function GenusImage({ work, size = 'card' }: GenusImageProps) {
         />
       )}
     </span>
+  );
+  return failed || size === 'lightbox' || size === 'species' ? (
+    media
+  ) : (
+    <ViewTransition name={'work-' + work.id} share="genus-work" default="none">
+      {media}
+    </ViewTransition>
   );
 }
