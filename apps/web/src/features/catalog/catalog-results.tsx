@@ -25,7 +25,11 @@ function CatalogCard({ item }: CatalogCardProps) {
     <li>
       <Link
         href={'/catalog/' + encodeURIComponent(item.genus)}
-        onNavigate={announceNavigation}
+        data-catalog-genus={item.genus}
+        onNavigate={() => {
+          history.replaceState({ ...history.state, originGenus: item.genus }, '');
+          announceNavigation();
+        }}
         className={cn(styles.card, styles.cell)}
       >
         <span className={styles.cardMedia}>

@@ -16,6 +16,7 @@ const layoutOrder = [
 
 const catalog = 'apps/web/src/features/catalog/';
 const moduleOrders = new Map([
+  ['apps/web/src/features/genus/styles.ts', ['./atlas.module.css']],
   [
     'apps/web/src/app/[locale]/shell/shell.tsx',
     [
@@ -98,6 +99,7 @@ const moduleOrders = new Map([
       'next-intl',
       'react',
       '@/shared/lib/genus-imagery',
+      '@/shared/lib/use-history-illustration',
       '@/shared/lib/utils',
       './genus-image.module.css',
     ],

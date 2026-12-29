@@ -381,3 +381,20 @@ html[data-reveal] :is([data-slot='button'], .control, .text-link, a[hreflang]) {
 :root:has(.app-shell) {
   scroll-padding-top: calc(var(--shell-header-height, 3.25rem + env(safe-area-inset-top)) + 0.5rem);
 }
+
+::view-transition-group(.genus-work) {
+  animation-duration: 400ms;
+  animation-timing-function: var(--standard);
+}
+::view-transition-old(.genus-work),
+::view-transition-new(.genus-work) {
+  height: 100%;
+  object-fit: contain;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.genus-work),
+  ::view-transition-old(.genus-work),
+  ::view-transition-new(.genus-work) {
+    animation: none;
+  }
+}

@@ -1,8 +1,5 @@
-.image.card {
-  block-size: 100%;
-}
-
 .image {
+  aspect-ratio: 16 / 9;
   position: relative;
   display: grid;
   place-items: center;

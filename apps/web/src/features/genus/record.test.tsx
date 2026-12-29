@@ -60,6 +60,30 @@ async function renderRecord(locale: PaleoLanguage, references: GenusReference[])
   } satisfies GenusDetail;
   const { queryKey } = paleoQueries.genus(data.genus, locale);
   client.setQueryData(queryKey, data);
+  client.setQueryData(paleoQueries.context(data.genus, locale).queryKey, {
+    species: [],
+    introduction: data.description,
+    chart: null,
+    branches: [],
+    stages: [],
+  });
+  client.setQueryData(paleoQueries.vocabulary(locale).queryKey, {
+    diet: {},
+    locomotion: {},
+    speciesStatus: {},
+    epochs: {},
+    stages: {},
+    periodResolution: {},
+    placement: {},
+  });
+  client.setQueryData(paleoQueries.metadata(locale).queryKey, {
+    version: '1',
+    schemaVersion: '1',
+    source: { name: 'Open Paleo', url: 'https://example.org/', attribution: 'Contributors' },
+    license: 'CC-BY-4.0',
+    supportedLanguages: ['en', 'ru'],
+    defaultLanguage: 'en',
+  });
   disposers.push(() => client.clear(), cleanup);
   const view = render(
     <NextIntlClientProvider locale={locale} messages={locale === 'en' ? en : ru} timeZone="UTC">
@@ -67,6 +91,9 @@ async function renderRecord(locale: PaleoLanguage, references: GenusReference[])
         <GenusRecord locale={locale} genus={data.genus} />
       </QueryClientProvider>
     </NextIntlClientProvider>
+  );
+  await act(async () =>
+    view.getByRole('tab', { name: locale === 'ru' ? ru.Genus.sources : en.Genus.sources }).click()
   );
   return {
     view,
@@ -128,7 +155,26 @@ test('omits empty sources and retains the description after failed refresh', asy
     { ...empty, id: 'bad', url: 'file:///bad' },
   ]);
   expect(view.queryByRole('list')).toBeNull();
-  expect(view.queryByText(ru.Catalog.sources)).toBeNull();
+  expect(view.queryByRole('heading', { name: ru.Genus.papers })).toBeNull();
+  const { act } = await import('@testing-library/react/pure');
+  await act(async () => view.getByRole('tab', { name: ru.Genus.overview }).click());
   await failRefresh();
   expect(view.getByText('Original text')).toBeDefined();
+});
+
+test('keeps only the first three of four citations interactive until expanded', async () => {
+  const { view } = await renderRecord(
+    'en',
+    Array.from({ length: 4 }, (_, i) => ({
+      ...empty,
+      id: String(i),
+      title: 'Title ' + i,
+      url: 'https://example.org/' + i,
+    }))
+  );
+  const fourth = view.getByText('Title 3');
+  expect(fourth.closest('li')?.hasAttribute('inert')).toBe(true);
+  const { act } = await import('@testing-library/react/pure');
+  await act(async () => view.getByRole('button', { name: 'Show 1 more publication' }).click());
+  expect(fourth.closest('li')?.hasAttribute('inert')).toBe(false);
 });

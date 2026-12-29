@@ -15,6 +15,18 @@ const paleoKeys = {
 };
 
 export const paleoQueries = {
+  context(name: string, lang: PaleoLanguage, stage = '') {
+    return queryOptions({
+      queryKey: ['paleo', 'context', name, lang, stage],
+      queryFn: ({ signal }) => paleoApi.context(name, lang, stage, signal),
+    });
+  },
+  children(key: string, lang: PaleoLanguage, offset = 0) {
+    return queryOptions({
+      queryKey: ['paleo', 'children', key, lang, offset],
+      queryFn: ({ signal }) => paleoApi.children(key, lang, offset, signal),
+    });
+  },
   genera(lang: PaleoLanguage, params?: CatalogParams) {
     return queryOptions({
       queryKey: paleoKeys.genera(lang, params),

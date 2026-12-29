@@ -158,3 +158,8 @@ The Russian response includes the following dictionary entry.
 Use the HTTP status and `error.code` for client logic. The human-readable `error.message` can vary. Internal exceptions and stack traces stay in server logs.
 
 The [HTTP tests](../../apps/api/paleo/routes.test.ts) exercise these endpoints. The [localization guide](../../docs/en/open-paleo-localization.md) covers dataset updates and editorial validation.
+
+## Genus exploration
+
+- `GET /api/paleo/genera/Spinosaurus/context?lang=ru` returns GenusContext with per-species authorship, type status, local classification branches and dated stages. Optional `stage=Aptian` requests an additional known stage. Match species by scientific name.
+- `GET /api/paleo/clades/Theropoda/children?lang=en&offset=0` returns Branch with up to eight immediate children. Continue with the returned next offset until null. Preview branches can contain nonconsecutive examples. Start expansion at zero and deduplicate by node key.

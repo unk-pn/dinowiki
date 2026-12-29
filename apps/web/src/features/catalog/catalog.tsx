@@ -55,6 +55,7 @@ export function Catalog({ locale, initial }: CatalogProps) {
         <SearchField
           ref={search}
           id="catalog-search"
+          placeholder={t('searchPlaceholder')}
           value={draft}
           onChange={(event) => change(event.currentTarget.value)}
           onCompositionStart={startComposition}

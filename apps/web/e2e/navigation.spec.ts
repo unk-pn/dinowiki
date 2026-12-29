@@ -38,10 +38,11 @@ test('restores refinements, pagination, reading position and draft on history tr
   expect(y).toBeGreaterThan(0);
   await card.click();
   await expect(page.getByRole('heading', { name: 'Adasaurus' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Catalogue', exact: true })).toHaveAttribute(
-    'aria-current',
-    /page|location/
-  );
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Main navigation' })
+      .getByRole('link', { name: 'Catalogue', exact: true })
+  ).toHaveAttribute('aria-current', /page|location/);
   await page.goBack();
   await expect(card).toBeVisible();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeCloseTo(y, 0);
