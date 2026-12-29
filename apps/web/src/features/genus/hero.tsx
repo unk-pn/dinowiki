@@ -33,7 +33,13 @@ export function GenusHero({ data, locale, vocabulary, context }: RecordData) {
       const natural = heading.scrollWidth;
       if (natural > available) {
         const base = parseFloat(getComputedStyle(heading).fontSize);
-        heading.style.fontSize = (base * (available - 2)) / natural + 'px';
+        let size = (base * (available - 2)) / natural;
+        // Glyph rounding and fixed letter spacing can make the first estimate too wide.
+        heading.style.fontSize = size + 'px';
+        while (heading.scrollWidth > available && size > 1) {
+          size = Math.max(1, Math.min(size - 1, (size * available) / heading.scrollWidth));
+          heading.style.fontSize = size + 'px';
+        }
       }
     }
     fit();

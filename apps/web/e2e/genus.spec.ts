@@ -128,17 +128,19 @@ test('fits long headings and preserves whole names on side branches', async ({ p
     await page.evaluate(() => document.fonts.ready);
     for (const width of [1319, 768, 320]) {
       await page.setViewportSize({ width, height: 820 });
+      const title = page.locator('article h1');
+      const scenario = genus + ' at ' + width + 'px';
       await expect
-        .poll(() =>
-          page
-            .locator('article h1')
-            .evaluate(
-              (h) =>
-                h.scrollWidth <= h.clientWidth &&
-                h.clientHeight < parseFloat(getComputedStyle(h).lineHeight) * 1.5
-            )
+        .poll(() => title.evaluate((h) => h.scrollWidth - h.clientWidth), {
+          message: scenario + ' heading overflow in pixels',
+        })
+        .toBeLessThanOrEqual(0);
+      await expect
+        .poll(
+          () => title.evaluate((h) => h.clientHeight / parseFloat(getComputedStyle(h).lineHeight)),
+          { message: scenario + ' heading height in lines' }
         )
-        .toBe(true);
+        .toBeLessThan(1.5);
       const names = panel.locator('li i');
       expect(await names.count()).toBeGreaterThan(0);
       expect(
