@@ -4,6 +4,12 @@
     "types": ["node", "bun", "react", "react-dom"],
     "incremental": false
   },
-  "include": ["src/**/*.test.ts", "src/**/*.test.tsx", "src/**/test-utils.tsx", "next-env.d.ts"],
+  "include": [
+    "scripts/**/*.test.ts",
+    "src/**/*.test.ts",
+    "src/**/*.test.tsx",
+    "src/**/test-utils.tsx",
+    "next-env.d.ts"
+  ],
   "exclude": ["node_modules"]
 }

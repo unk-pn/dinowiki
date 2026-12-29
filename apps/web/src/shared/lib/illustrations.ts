@@ -37,6 +37,8 @@ interface GenusImageryEntry {
   note?: Record<PaleoLanguage, string>;
 }
 
+export const speciesImagery: Readonly<Record<string, GenusImageryEntry>> = {};
+
 export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
   Aardonyx: {
     species: 'Aardonyx celestae',
@@ -57,7 +59,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Levi Martinez-Reza',
     rights: 'SA4',
     sourceFile: 'Abdarainurus_LMR.png',
-    originalSha256: '434b4adedb5835c169132b97ecda0938b11cc69541593083fb7ee927a5aa9fbb',
+    originalSha256: 'a149ba13d977908a1edda5d86b983303faeb120c003673ead8a965cc83a8193e',
     width: 6528,
     height: 3786,
     variantWidths: [320, 640, 1280],
@@ -67,44 +69,52 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Atlantis536',
     rights: 'CC0',
     sourceFile: 'Abditosaurus_reconstruction.png',
-    originalSha256: '044e096502869c4ac1928899d644946d5d4f4b3ba749ab91b6de53a774c3ab6e',
+    originalSha256: '4f3fa202cae3faa77564bcdd356548d61ac0795289debf98399062961ea7e6a4',
     width: 2125,
     height: 1120,
     variantWidths: [320, 640, 1280],
   },
   Abelisaurus: {
     species: 'Abelisaurus comahuensis',
-    author: 'Nobu Tamura',
+    author: 'Nobu Tamura (© N. Tamura)',
     rights: 'BY3',
     sourceFile: 'Abelisaurus_BW.jpg',
     originalSha256: 'dbadbd2fb0abd8a4dbeabb06d2bc1e4f36083df9cbfe9242f031c11529634f43',
     width: 800,
     height: 587,
     variantWidths: [320, 640, 800],
+    note: {
+      en: 'Monsieur X removed the visible skull openings and muted the skin colours.',
+      ru: 'Monsieur X убрал видимые очертания отверстий черепа и приглушил окраску кожи.',
+    },
   },
   Abrictosaurus: {
     species: 'Abrictosaurus consors',
     author: 'LadyofHats',
     rights: 'PD',
     sourceFile: 'Abrictosaurus_dinosaur.png',
-    originalSha256: '5d1323b27dae7b40ccd9657529a660b20ab0a762b6462978ab4f20ab5c58c3e5',
+    originalSha256: 'a77657dcb5ea0d841fe08ae5369c91ff680e4056e94fba30af65bb019bf68eeb',
     width: 1500,
     height: 977,
     variantWidths: [320, 640, 1280],
+    note: {
+      en: 'IJReid revised the bristles, feet and colours.',
+      ru: 'IJReid изменил щетинки, строение стоп и окраску.',
+    },
   },
   Abrosaurus: {
     species: 'Abrosaurus dongpoi',
     author: 'TotalDino',
     rights: 'BY4',
     sourceFile: 'Abrosaurus_TD.png',
-    originalSha256: '8a6a2db84cb6caa3f0959c470b320375807d9ed96a55f8d109fef5e152205205',
+    originalSha256: '79ab8b136aa2864021312a2bbb332ae61115c35a003175249affe2b05b0ae128',
     width: 2600,
     height: 1400,
     variantWidths: [320, 640, 1280],
   },
   Abydosaurus: {
     species: 'Abydosaurus mcintoshi',
-    author: 'Nobu Tamura',
+    author: 'Nobu Tamura (© N. Tamura)',
     rights: 'SA3',
     sourceFile: 'Abydosaurus_NT.jpg',
     originalSha256: '0505ad992a169280ac61c470ea9a288b54e8ed4cff0655cae7051a37c8fd663e',
@@ -127,10 +137,14 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     author: 'Karkemish',
     rights: 'BY3',
     sourceFile: 'Acanthopholis_copia.jpg',
-    originalSha256: '7e93baa8b1a3eef12b5278c827b075beb1daaee3b3c35dd4248cb5b5912c3c53',
+    originalSha256: '6aabd8ca290875d16e4e56c98010f701e42c79f3fccd885be6fdc794153b2f3a',
     width: 3841,
     height: 1454,
     variantWidths: [320, 640, 1280],
+    note: {
+      en: 'Ras67 cropped the image, Marekich removed the watermark, IJReid and FunkMonk revised the claws, and FunkMonk changed the background.',
+      ru: 'Ras67 обрезал изображение, Marekich убрал водяной знак, IJReid и FunkMonk изменили когти, а FunkMonk также изменил фон.',
+    },
   },
   Achelousaurus: {
     species: 'Achelousaurus horneri',
@@ -202,13 +216,17 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
   },
   Acrotholus: {
     species: 'Acrotholus audeti',
-    author: 'Nobu Tamura',
+    author: 'Nobu Tamura (© N. Tamura)',
     rights: 'SA4',
     sourceFile: 'Acrotholus_NT.jpg',
     originalSha256: '41218c1806ad9ab1dadab6a74ef989cc0af2fb03aafade03c781bb2012075651',
     width: 546,
     height: 352,
     variantWidths: [160, 320, 546],
+    note: {
+      en: 'SlvrHwk changed the background to white.',
+      ru: 'SlvrHwk заменил фон на белый.',
+    },
   },
   Adamantisaurus: {
     species: 'Adamantisaurus mezzalirai',
@@ -219,6 +237,10 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     width: 800,
     height: 224,
     variantWidths: [320, 640, 800],
+    note: {
+      en: 'Jay8g cropped the image with Cropbot. Mario Link removed the watermark. IJReid revised the head and forefeet and removed the scale figures.',
+      ru: 'Jay8g обрезал изображение с помощью Cropbot. Mario Link убрал водяной знак. IJReid изменил голову и передние конечности и убрал фигуры для сравнения размеров.',
+    },
   },
   Adasaurus: {
     species: 'Adasaurus mongoliensis',
@@ -242,7 +264,7 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
   },
   Adeopapposaurus: {
     species: 'Adeopapposaurus mognai',
-    author: 'Nobu Tamura',
+    author: 'Nobu Tamura (© N. Tamura)',
     rights: 'BY3',
     sourceFile: 'Adeopapposaurus_mognai.jpg',
     originalSha256: '9557b3b3e03cf935a573123d97ba261a0daf643161814d8af7b3d3f224f29712',
@@ -259,6 +281,10 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     width: 1984,
     height: 849,
     variantWidths: [320, 640, 1280],
+    note: {
+      en: 'Miracusaurs shortened the spines in this reconstruction.',
+      ru: 'В этой версии Miracusaurs укоротил шипы.',
+    },
   },
   Adynomosaurus: {
     species: 'Adynomosaurus arcanus',
@@ -309,6 +335,10 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     width: 996,
     height: 560,
     variantWidths: [320, 640, 996],
+    note: {
+      en: 'FunkMonk revised the wing and chest.',
+      ru: 'FunkMonk изменил форму крыла и груди.',
+    },
   },
   Aerosteon: {
     species: 'Aerosteon riocoloradensis',
@@ -343,6 +373,10 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     width: 3070,
     height: 1347,
     variantWidths: [320, 640, 1280],
+    note: {
+      en: 'Paleocolour revised the proportions, wrists, feet, tail and scale texture.',
+      ru: 'Paleocolour изменил пропорции тела, запястья, стопы, хвост и фактуру чешуи.',
+    },
   },
   Agathaumas: {
     species: 'Agathaumas sylvestris',
@@ -363,6 +397,10 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     width: 3050,
     height: 837,
     variantWidths: [320, 640, 1280],
+    note: {
+      en: 'Paranaja cropped and retouched this figure from the comparative illustration by Danny Cicchetti.',
+      ru: 'Paranaja выделил и отретушировал эту фигуру из сравнительной иллюстрации Danny Cicchetti.',
+    },
   },
   Agrosaurus: {
     species: 'Agrosaurus macgillivrayi',
@@ -376,13 +414,17 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
   },
   Agujaceratops: {
     species: 'Agujaceratops mariscalensis',
-    author: 'Nobu Tamura',
+    author: 'Nobu Tamura (© N. Tamura)',
     rights: 'BY3',
     sourceFile: 'Agujaceratops_BW.jpg',
     originalSha256: '250f783b88567453b246b9551c4695efe36f2c8fb5456283504deee919c59746',
     width: 800,
     height: 450,
     variantWidths: [320, 640, 800],
+    note: {
+      en: 'FunkMonk revised the forefeet.',
+      ru: 'FunkMonk изменил форму кистей.',
+    },
   },
   Agustinia: {
     species: 'Agustinia ligabuei',
@@ -494,13 +536,17 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
   },
   Albertaceratops: {
     species: 'Albertaceratops nesmoi',
-    author: 'Nobu Tamura',
+    author: 'Nobu Tamura (© N. Tamura)',
     rights: 'BY3',
     sourceFile: 'Albertaceratops_BW2.jpg',
     originalSha256: '4eeae6c1c12b7387bb74dd03438c99019bff8fd9c9bb3b1b1f598c64a18b66f6',
     width: 800,
     height: 413,
     variantWidths: [320, 640, 800],
+    note: {
+      en: 'FunkMonk revised a forefoot.',
+      ru: 'FunkMonk изменил форму одной из кистей.',
+    },
   },
   Albertadromeus: {
     species: 'Albertadromeus syntarsus',
