@@ -1,1 +1,30 @@
-{}
+{
+  "Dinosauria": {
+    "displayName": {
+      "text": "Динозавры",
+      "sourceHash": "7c19edce084d99a7e44ad7c5c0de451c13c9891995b065be1704b20952ad4bab",
+      "status": "machine-translated"
+    }
+  },
+  "Ornithischia": {
+    "displayName": {
+      "text": "Птицетазовые динозавры",
+      "sourceHash": "a8a786f8ee0df65586697a6e2c455aa08b3fc9606a8d0d4e2f9eda0eda6eb153",
+      "status": "machine-translated"
+    }
+  },
+  "Saurischia": {
+    "displayName": {
+      "text": "Ящеротазовые динозавры",
+      "sourceHash": "edda429ca3d6548d8e58ba992efac1e6c8f1b7973809a1fc94c93ccea6611988",
+      "status": "machine-translated"
+    }
+  },
+  "Theropoda": {
+    "displayName": {
+      "text": "Тероподы",
+      "sourceHash": "29e11bf1f0155b960f47a99a89a11a636be3e4ed5c129f8f6bd0f247d5642ce1",
+      "status": "machine-translated"
+    }
+  }
+}

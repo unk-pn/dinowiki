@@ -163,3 +163,7 @@ The [HTTP tests](../../apps/api/paleo/routes.test.ts) exercise these endpoints. 
 
 - `GET /api/paleo/genera/Spinosaurus/context?lang=ru` returns GenusContext with per-species authorship, type status, local classification branches and dated stages. Optional `stage=Aptian` requests an additional known stage. Match species by scientific name.
 - `GET /api/paleo/clades/Theropoda/children?lang=en&offset=0` returns Branch with up to eight immediate children. Continue with the returned next offset until null. Preview branches can contain nonconsecutive examples. Start expansion at zero and deduplicate by node key.
+
+### Taxon search
+
+`GET /api/paleo/taxa?lang=ru&q=Theropoda` returns a `TaxaResponse` with total genus and clade counts under Dinosauria and up to ten matching nodes. Each path includes both Dinosauria and the hit. Exact matches precede prefixes and substrings. Blank or repeated q and unsupported languages return 400.

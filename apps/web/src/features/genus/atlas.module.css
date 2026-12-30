@@ -1277,3 +1277,24 @@
     gap: 11px;
   }
 }
+.treeHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.treeHeading .treeLink {
+  font-size: 0.875rem;
+  color: var(--soft);
+  text-decoration: none;
+}
+.treeLink span {
+  color: var(--ink);
+  font-size: 1rem;
+}
+.treeHeading .treeLink:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

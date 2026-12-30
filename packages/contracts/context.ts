@@ -1,4 +1,6 @@
 import { z } from 'zod';
+
+import type { PaleoLanguage } from './language';
 const node = z.strictObject({
   key: z.string(),
   displayName: z.string(),
@@ -43,3 +45,14 @@ export const genusContextSchema = z.strictObject({
   branches: z.array(branchSchema),
 });
 export type GenusContext = z.infer<typeof genusContextSchema>;
+
+export const taxaSchema = z.strictObject({
+  genera: z.int().nonnegative(),
+  clades: z.int().nonnegative(),
+  items: z.array(node.extend({ path: z.array(z.string()).min(1) })).max(10),
+});
+export type TaxaResponse = z.infer<typeof taxaSchema>;
+export interface TaxaQuery {
+  lang: PaleoLanguage;
+  q: string;
+}

@@ -26,6 +26,7 @@ import type { loadPaleo } from './load';
 import { isRecord } from './localization';
 import { toGenusDetail, toGenusSummary } from './public';
 import { toClade, toStratigraphy } from './public-sections';
+import { createTaxaSearch } from './taxa';
 
 type Paleo = Awaited<ReturnType<typeof loadPaleo>>;
 
@@ -154,6 +155,17 @@ export function createPaleoRouter(paleo: Paleo) {
     ru: prepareLanguage(paleo, 'ru'),
   };
 
+  const search = {
+    en: createTaxaSearch(languages.en.branch),
+    ru: createTaxaSearch(languages.ru.branch),
+  };
+  router.get('/taxa', (req, res) => {
+    const params = readLanguage(req.query.lang);
+    const q = req.query.q;
+    if (!params || typeof q !== 'string' || !q.trim())
+      return sendError(res, 400, 'bad_request', 'Expected a search term and valid language');
+    res.json(search[params.lang](q));
+  });
   router.get('/genera/:name/context', (req, res) => {
     const params = readLanguage(req.query.lang);
     const stage = req.query.stage;

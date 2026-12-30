@@ -234,9 +234,17 @@ export function Kinship({ data, context, locale, vocabulary, preview }: KinshipP
     );
   return (
     <section>
-      <h2 className={styles.treeTitle} tabIndex={-1} ref={heading}>
-        {t('treeTitle')}
-      </h2>
+      <div className={styles.treeHeading}>
+        <h2 className={styles.treeTitle} tabIndex={-1} ref={heading}>
+          {t('treeTitle')}
+        </h2>
+        <Link
+          className={styles.treeLink}
+          href={'/evolution?genus=' + encodeURIComponent(data.genus)}
+        >
+          {t('openTree')} <span aria-hidden="true">↗</span>
+        </Link>
+      </div>
       <div className={styles.path}>
         {route.map((item) => (
           <button

@@ -1,4 +1,7 @@
 export {
+  taxaSchema,
+  type TaxaQuery,
+  type TaxaResponse,
   branchSchema,
   genusContextSchema,
   type BranchNode,

@@ -2,6 +2,7 @@ import type { z } from 'zod';
 
 import {
   branchSchema,
+  cladeResponseSchema,
   genusContextSchema,
   genusDetailSchema,
   type ListGeneraQuery,
@@ -10,6 +11,8 @@ import {
   paleoErrorResponseSchema,
   type PaleoLanguage,
   paleoMetadataResponseSchema,
+  type TaxaQuery,
+  taxaSchema,
   type VocabularyResponse,
   vocabularyResponseSchema,
 } from '@dinowiki/contracts';
@@ -86,6 +89,17 @@ async function getJson<Output>(
 }
 
 export const paleoApi = {
+  taxa(params: TaxaQuery, signal?: AbortSignal) {
+    return getJson('/api/paleo/taxa', params, taxaSchema, signal);
+  },
+  clade(key: string, lang: PaleoLanguage, signal?: AbortSignal) {
+    return getJson(
+      '/api/paleo/clades/' + encodeURIComponent(key),
+      { lang },
+      cladeResponseSchema,
+      signal
+    );
+  },
   context(name: string, lang: PaleoLanguage, stage: string, signal?: AbortSignal) {
     return getJson(
       '/api/paleo/genera/' +
