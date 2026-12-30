@@ -230,14 +230,14 @@
 }
 .label {
   position: absolute;
-  left: 0;
+  left: -2px;
   top: -40px;
   line-height: 1.15;
   min-height: 29px;
   font-size: 17px;
   font-weight: 550;
   letter-spacing: -0.032em;
-  padding: 2px 4px 2px 0;
+  padding: 2px 4px 2px 2px;
   background: var(--background);
 }
 .vertex:has(.moreGenera) .label {

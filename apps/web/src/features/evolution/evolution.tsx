@@ -89,8 +89,8 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
     return node ? [node] : [];
   });
   const selected = lineage.at(-1);
-  // The overview exposes clades. Search also exposes all direct genera along the path.
-  // A located genus stays visible when the selection changes.
+  // The overview exposes clades. Only explicit expansion shows all direct
+  // genera. A located genus stays visible when the selection changes.
   const full = new Set(state.full);
   const revealed = new Set(state.revealed);
   const visible = new Map<string, Branch>();
@@ -107,14 +107,13 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
           }
     );
   }
-  function locate(path: string[], source: 'search' | 'navigation' = 'navigation') {
-    const ancestors = path.slice(0, -1);
+  function locate(path: string[]) {
     const target = path.at(-1);
 
     void reveal({
-      opened: [...new Set([...state.opened, ...ancestors])],
+      opened: [...new Set([...state.opened, ...path.slice(0, -1)])],
       selected: path,
-      full: source === 'search' ? [...new Set([...state.full, ...ancestors])] : state.full,
+      full: state.full,
       revealed: target && !revealed.has(target) ? [...state.revealed, target] : state.revealed,
     });
   }
@@ -230,7 +229,7 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
         </div>
       </header>
       <div className={s.commands}>
-        <Search key={resetKey} locale={locale} choose={(hit) => locate(hit.path, 'search')} />
+        <Search key={resetKey} locale={locale} choose={(hit) => locate(hit.path)} />
         <button onClick={reset}>{t('reset')}</button>
       </div>
       {pending && (

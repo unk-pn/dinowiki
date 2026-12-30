@@ -6,15 +6,6 @@ import { expect, ready, test } from './browser';
 function vertex(page: Page, key: string) {
   return page.locator('div[data-key="' + key + '"]');
 }
-async function expectExpandedAncestors(page: Page) {
-  const path = await page.locator('#taxon nav button').allTextContents();
-  expect(path.length).toBeGreaterThan(1);
-  for (const key of path.slice(0, -1)) {
-    const ancestor = vertex(page, key);
-    await expect(ancestor.locator('[aria-expanded=true]').first()).toBeAttached();
-    await expect(ancestor.locator('[aria-expanded=false]')).toHaveCount(0);
-  }
-}
 async function find(page: Page, key: string) {
   const input = page.getByRole('combobox');
   await input.fill(key);
@@ -82,9 +73,7 @@ test('restores camera, branches and selection across history in both directions'
   await ready(page, '/ru/catalog/Spinosaurus?tab=taxonomy');
   await page.getByRole('link', { name: 'Открыть в дереве эволюции' }).click();
   await expect(vertex(page, 'Spinosaurus').locator('[aria-pressed=true]')).toBeInViewport();
-  await expectExpandedAncestors(page);
   await find(page, 'Tyrannosaurus');
-  await expectExpandedAncestors(page);
   await page.getByRole('button', { name: 'Увеличить' }).click();
   const region = page.getByRole('region', { name: 'Интерактивное дерево Dinosauria' });
   await region.press('ArrowDown');

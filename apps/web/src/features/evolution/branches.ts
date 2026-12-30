@@ -42,10 +42,5 @@ export async function prefetchTree(client: QueryClient, locale: PaleoLanguage, g
     ...opened.map((key) => client.prefetchQuery(allChildren(key, locale))),
     ...(hit ? [client.prefetchQuery(paleoQueries.genus(genus, locale))] : []),
   ]);
-  return {
-    opened,
-    selected: hit?.path ?? [],
-    full: hit ? opened : [],
-    revealed: hit ? [hit.key] : [],
-  };
+  return { opened, selected: hit?.path ?? [], full: [], revealed: hit ? [hit.key] : [] };
 }
