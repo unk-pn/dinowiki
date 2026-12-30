@@ -15,6 +15,26 @@ async function find(page: Page, key: string) {
   await expect(page.locator('#taxon [aria-current=location]')).toHaveText(key);
 }
 
+test('repeated clade selection hides only its direct genera', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await ready(page, '/ru/evolution');
+  const group = vertex(page, 'Saurischia');
+  const name = group.locator('[aria-pressed]');
+  const genera = page.locator('button[data-kind=genus]');
+  await name.click();
+  await expect(genera).toHaveCount(5);
+  await name.click();
+  await expect(genera).toHaveCount(0);
+  await expect(group.getByRole('button', { name: 'Ещё 5 родов' })).toBeAttached();
+  await expect(name).toHaveAttribute('aria-pressed', 'true');
+  await expect(vertex(page, 'Theropoda')).toBeAttached();
+  await expect(page.locator('#taxon [aria-current=location]')).toHaveText('Saurischia');
+  await name.press('Enter');
+  await expect(genera).toHaveCount(5);
+  await name.press('Enter');
+  await expect(genera).toHaveCount(0);
+});
+
 test('explores all immediate children and selects only explicit names', async ({ page }) => {
   await ready(page, '/ru/evolution');
   await expect(page.locator('div[data-key]')).toHaveCount(8);

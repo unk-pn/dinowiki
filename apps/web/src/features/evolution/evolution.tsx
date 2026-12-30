@@ -137,6 +137,10 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
     else void reveal(next, { anchor: key });
   }
   function select(row: Vertex) {
+    if (row.node.key === state.selected.at(-1) && row.genera > 0 && row.omitted === 0) {
+      toggleGenera(row);
+      return;
+    }
     const selected = pathOf(row).map((item) => item.node.key);
     if (
       row.node.kind === 'clade' &&
