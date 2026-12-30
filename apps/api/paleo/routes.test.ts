@@ -964,3 +964,19 @@ test('searches Dinosauria across ranks, preserving ancestry and locale', async (
   expect(await results('saur')).toHaveLength(10);
   expect(await results('unknown123')).toEqual([]);
 });
+
+test('preserves explicit genus placement independently of disputes', async () => {
+  for (const lang of paleoLanguages) {
+    const children = async (key: string) =>
+      branchSchema.parse(
+        await (await api.request('/clades/' + key + '/children?lang=' + lang)).json()
+      ).items;
+    const root = await children('Dinosauria');
+    expect(root.find((n) => n.key === 'Apatodon')?.placement).toBe('incertae sedis');
+    const siblings = await children('Spinosaurinae');
+    expect(siblings.find((n) => n.key === 'Oxalaia')).toEqual(
+      expect.objectContaining({ kind: 'genus' })
+    );
+    expect(siblings.find((n) => n.key === 'Oxalaia')?.placement).toBeUndefined();
+  }
+});

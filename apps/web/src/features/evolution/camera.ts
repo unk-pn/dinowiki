@@ -69,7 +69,8 @@ export function useCamera(
     box.current.setAttribute('y', String(-y / z));
     box.current.setAttribute('width', String(port.current.clientWidth / z));
     box.current.setAttribute('height', String(port.current.clientHeight / z));
-    save({ ...view.current });
+    // GSAP attaches a circular cache to tween targets. Persist only camera coordinates.
+    save({ x, y, z });
   }
   function set(next: Camera, animate = false) {
     fitted.current = false;
@@ -88,7 +89,8 @@ export function useCamera(
   function focus(row: Vertex, animate = true) {
     const c = center(),
       z = Math.max(1, view.current.z);
-    set({ x: c.x - (row.x + row.width / 2) * z, y: c.y - row.y * z, z }, animate);
+    const offset = Math.max(0, Math.min(c.x * 0.45, c.x - (row.width * z) / 2 - 20));
+    set({ x: c.x + offset - (row.x + row.width / 2) * z, y: c.y - row.y * z, z }, animate);
   }
   function fit() {
     const c = center();

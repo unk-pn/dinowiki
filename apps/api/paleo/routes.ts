@@ -115,9 +115,11 @@ function prepareLanguage(paleo: Paleo, language: PaleoLanguage) {
     return node;
   }
 
+  const uncertain = new Set<string>();
   const summaries = new Map<string, GenusSummary>();
   for (const key of paleo.genusKeys) {
     const genus = paleo.getEntity('genera', key, language);
+    if (genus?.placement === 'incertae sedis') uncertain.add(key);
     if (genus) summaries.set(key, toGenusSummary(key, genus, getNode));
   }
 
@@ -125,19 +127,24 @@ function prepareLanguage(paleo: Paleo, language: PaleoLanguage) {
     vocabulary,
     getNode,
     summaries,
-    branch: createBranches(paleo.tree, summaries, (key) => {
-      const record = paleo.getEntity('clades', key, language);
-      return {
-        ...getNode(key),
-        rank:
-          record?.rank && record.rank !== 'unranked'
-            ? ((language === 'ru' ? rankLabels.get(record.rank) : undefined) ??
-              vocabulary.cladeRank?.[record.rank] ??
-              record.rank)
-            : undefined,
-        dispute: record?.dispute?.summary,
-      };
-    }),
+    branch: createBranches(
+      paleo.tree,
+      summaries,
+      (key) => {
+        const record = paleo.getEntity('clades', key, language);
+        return {
+          ...getNode(key),
+          rank:
+            record?.rank && record.rank !== 'unranked'
+              ? ((language === 'ru' ? rankLabels.get(record.rank) : undefined) ??
+                vocabulary.cladeRank?.[record.rank] ??
+                record.rank)
+              : undefined,
+          dispute: record?.dispute?.summary,
+        };
+      },
+      uncertain
+    ),
   };
 }
 

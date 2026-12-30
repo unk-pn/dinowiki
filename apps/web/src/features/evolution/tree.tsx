@@ -11,6 +11,8 @@ import { styles as s } from './styles';
 interface TreeProps {
   branches: Map<string, Branch>;
   selected: string[];
+  route: string[];
+  genusFocus: string | null;
   opened: Set<string>;
   locate: () => void;
   move: Move;
@@ -64,6 +66,8 @@ interface MeasuredTreeProps extends TreeProps {
 function MeasuredTree({
   branches,
   selected,
+  route,
+  genusFocus,
   opened,
   locate,
   move,
@@ -89,7 +93,9 @@ function MeasuredTree({
           : '550 ' + (small ? 14 : 17) + 'px ' + size.sans;
       return Math.ceil(ctx.measureText(node.key).width) + 9 + (node.dispute ? 12 : 0);
     },
-    opened
+    opened,
+    route,
+    genusFocus
   );
   const key = selected.at(-1) ?? '';
   const current = plate.byKey.get(key);

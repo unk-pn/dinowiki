@@ -6,6 +6,7 @@ const node = z.strictObject({
   displayName: z.string(),
   rank: z.string().optional(),
   dispute: z.string().optional(),
+  placement: z.literal('incertae sedis').optional(),
   kind: z.enum(['genus', 'clade']),
 });
 export type BranchNode = z.infer<typeof node>;

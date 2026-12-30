@@ -31,16 +31,32 @@ export function allChildren(key: string, locale: PaleoLanguage) {
   });
 }
 
+export function focusedPath(path: string[], kind: 'genus' | 'clade') {
+  const opened = path.slice(0, -1);
+  const target = path.at(-1);
+  const genusFocus = kind === 'genus' ? (target ?? null) : null;
+  return {
+    opened,
+    route: path,
+    selected: path,
+    genusFocus,
+    full: genusFocus ? [] : opened,
+    revealed: [],
+  };
+}
+
 export async function prefetchTree(client: QueryClient, locale: PaleoLanguage, genus: string) {
   const query = paleoQueries.taxa(genus || root, locale);
   await client.prefetchQuery(query);
   const hit = client
     .getQueryData(query.queryKey)
     ?.items.find((n) => n.kind === 'genus' && n.key === genus);
-  const opened = hit ? hit.path.slice(0, -1) : overview;
+  const selection = hit
+    ? focusedPath(hit.path, hit.kind)
+    : { opened: overview, genusFocus: null, route: [], selected: [], full: [], revealed: [] };
   await Promise.all([
-    ...opened.map((key) => client.prefetchQuery(allChildren(key, locale))),
+    ...selection.opened.map((key) => client.prefetchQuery(allChildren(key, locale))),
     ...(hit ? [client.prefetchQuery(paleoQueries.genus(genus, locale))] : []),
   ]);
-  return { opened, selected: hit?.path ?? [], full: [], revealed: hit ? [hit.key] : [] };
+  return selection;
 }

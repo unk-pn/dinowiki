@@ -8,35 +8,26 @@ import type { Branch, PaleoLanguage } from '@dinowiki/contracts';
 
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 
-import { allChildren, overview, root } from './branches';
-import type { Camera, Move } from './camera';
+import { allChildren, focusedPath, overview, root } from './branches';
+import type { Move } from './camera';
+import { openExploration, type Selection, type Snapshot } from './exploration';
 import { Inspector } from './inspector';
 import { pathOf, type Vertex } from './layout';
 import { Search } from './search';
 import { styles as s } from './styles';
 import { Tree } from './tree';
 
-interface Selection {
-  opened: string[];
-  selected: string[];
-  full: string[];
-  revealed: string[];
-}
-interface Snapshot extends Selection {
-  camera?: Camera;
-}
 interface EvolutionProps {
   locale: PaleoLanguage;
   genus: string;
   initial: Selection;
 }
-const entries = new Map<string, Snapshot>();
 
 export function Evolution({ locale, genus, initial }: EvolutionProps) {
   const t = useTranslations('Evolution');
   const client = useQueryClient();
   const counts = useQuery(paleoQueries.taxa(genus || root, locale));
-  const [state, update] = useState<Selection & { move: Move }>({
+  const [{ move, ...state }, update] = useState<Selection & { move: Move }>({
     ...initial,
     move: { focus: initial.selected.at(-1) ?? '' },
   });
@@ -48,31 +39,29 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
   const [ready, setReady] = useState(false);
   useLayoutEffect(() => {
     let active = true;
+    let close: (() => void) | undefined;
     queueMicrotask(() => {
       if (!active) return;
-      const id =
-        typeof history.state?.evolutionId === 'string'
-          ? String(history.state.evolutionId)
-          : crypto.randomUUID();
-      const saved = entries.get(id);
+      const entry = openExploration(snapshot.current);
+      close = entry.close;
+      const saved = entry.saved;
       if (saved) {
         snapshot.current = saved;
         update({
+          route: saved.route,
+          genusFocus: saved.genusFocus,
           opened: saved.opened,
           selected: saved.selected,
           full: saved.full,
           revealed: saved.revealed,
           move: saved.camera ? { restore: saved.camera } : { focus: saved.selected.at(-1) ?? '' },
         });
-      } else {
-        history.replaceState({ ...history.state, evolutionId: id }, '');
-        entries.set(id, snapshot.current);
-        if (entries.size > 40) entries.delete(entries.keys().next().value ?? '');
       }
       setReady(true);
     });
     return () => {
       active = false;
+      close?.();
     };
   }, []);
   // Keep the selected lineage available even when a parent is folded.
@@ -89,28 +78,26 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
     return node ? [node] : [];
   });
   const selected = lineage.at(-1);
-  // The overview exposes clades. Only explicit expansion shows all direct
-  // genera. A located genus stays visible when the selection changes.
   const full = new Set(state.full);
   const revealed = new Set(state.revealed);
+  const ancestors = new Set(state.genusFocus ? state.route.slice(0, -1) : []);
   const visible = new Map<string, Branch>();
   for (const [key, branch] of branches) {
-    visible.set(
-      key,
-      full.has(key)
-        ? branch
-        : {
-            ...branch,
-            items: branch.items.filter(
-              (child) => child.kind === 'clade' || revealed.has(child.key)
-            ),
-          }
+    const onPath = ancestors.has(key);
+    const items = branch.items.filter(
+      (child) =>
+        full.has(key) ||
+        child.kind === 'clade' ||
+        revealed.has(child.key) ||
+        (onPath && (child.placement !== 'incertae sedis' || child.key === state.genusFocus))
     );
+    visible.set(key, { ...branch, items });
   }
   function locate(path: string[]) {
     const target = path.at(-1);
 
     void reveal({
+      ...state,
       opened: [...new Set([...state.opened, ...path.slice(0, -1)])],
       selected: path,
       full: state.full,
@@ -138,28 +125,31 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
       }
     }
   }
-  function expand(row: Vertex, selected: string[]) {
+  function expand(row: Vertex, selected: string[], more = false) {
     const key = row.node.key;
     const next = {
+      ...state,
       opened: row.open ? state.opened : [...state.opened, key],
       selected,
-      full: full.has(key) ? state.full : [...state.full, key],
-      revealed: state.revealed,
+      full: full.has(key) || (!more && ancestors.has(key)) ? state.full : [...state.full, key],
     };
     if (row.open) commit(next, { anchor: key });
     else void reveal(next, { anchor: key });
   }
   function select(row: Vertex) {
     const selected = pathOf(row).map((item) => item.node.key);
-    if (row.node.kind === 'clade' && (!row.open || row.omitted > 0)) {
+    if (
+      row.node.kind === 'clade' &&
+      (!row.open || (row.omitted > 0 && !ancestors.has(row.node.key)))
+    ) {
       expand(row, selected);
       return;
     }
-    commit({ opened: state.opened, full: state.full, revealed: state.revealed, selected }, {});
+    commit({ ...state, selected }, {});
   }
   function toggleGenera(row: Vertex) {
     if (row.omitted > 0) {
-      expand(row, state.selected);
+      expand(row, state.selected, true);
       return;
     }
     const key = row.node.key;
@@ -171,8 +161,7 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
     );
     commit(
       {
-        opened: state.opened,
-        selected: state.selected,
+        ...state,
         full: state.full.filter((k) => k !== key),
         revealed: state.revealed.filter((k) => !direct.has(k)),
       },
@@ -196,6 +185,8 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
     commit(
       {
         full: state.full.filter((k) => k !== key && !hidden.has(k)),
+        route: state.route,
+        genusFocus: state.genusFocus,
         revealed: state.revealed,
         opened: state.opened.filter((k) => k !== key && !hidden.has(k)),
         selected: state.selected,
@@ -206,7 +197,10 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
   function reset() {
     if (location.search) history.replaceState({ ...history.state }, '', location.pathname);
     resetSearch((k) => k + 1);
-    void reveal({ opened: overview, selected: [], full: [], revealed: [] }, { reset: true });
+    void reveal(
+      { opened: overview, genusFocus: null, route: [], selected: [], full: [], revealed: [] },
+      { reset: true }
+    );
   }
   const error = queries.find((q) => q.isError);
   return (
@@ -229,7 +223,11 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
         </div>
       </header>
       <div className={s.commands}>
-        <Search key={resetKey} locale={locale} choose={(hit) => locate(hit.path)} />
+        <Search
+          key={resetKey}
+          locale={locale}
+          choose={(hit) => void reveal(focusedPath(hit.path, hit.kind))}
+        />
         <button onClick={reset}>{t('reset')}</button>
       </div>
       {pending && (
@@ -255,7 +253,9 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
         <Tree
           branches={visible}
           opened={opened}
-          move={state.move}
+          move={move}
+          route={state.route}
+          genusFocus={state.genusFocus}
           save={(view) => {
             snapshot.current.camera = view;
           }}
@@ -272,9 +272,7 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
                 clear={() =>
                   commit(
                     {
-                      opened: state.opened,
-                      full: state.full,
-                      revealed: state.revealed,
+                      ...state,
                       selected: [],
                     },
                     {}

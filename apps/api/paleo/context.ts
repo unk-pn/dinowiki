@@ -17,7 +17,8 @@ type Paleo = Awaited<ReturnType<typeof loadPaleo>>;
 export function createBranches(
   tree: DeepReadonly<TreeNode>,
   summaries: Map<string, GenusSummary>,
-  getNode: (key: string) => TaxonomyNode
+  getNode: (key: string) => TaxonomyNode,
+  uncertain: ReadonlySet<string> = new Set()
 ) {
   const children = new Map<string, BranchNode[]>();
   const parents = new Map<string, string>();
@@ -37,9 +38,12 @@ export function createBranches(
   }
   visit(tree);
   for (const [key, item] of summaries)
-    children
-      .get(item.classification.parent.key)
-      ?.push({ key, kind: 'genus', displayName: item.displayName });
+    children.get(item.classification.parent.key)?.push({
+      key,
+      kind: 'genus',
+      displayName: item.displayName,
+      ...(uncertain.has(key) && { placement: 'incertae sedis' }),
+    });
   for (const items of children.values())
     items.sort((x, y) => x.kind.localeCompare(y.kind) || x.key.localeCompare(y.key));
   return function branch(key: string, offset = 0, preview?: string[] | 'all'): Branch | undefined {

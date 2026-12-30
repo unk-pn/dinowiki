@@ -11,6 +11,7 @@ export interface Vertex {
   width: number;
   open: boolean;
   rise: number;
+  shoulder?: number;
   omitted: number;
   genera: number;
 }
@@ -34,21 +35,38 @@ export function layout(
   branches: Map<string, Branch>,
   width: number,
   measure: (node: BranchNode) => number,
-  opened = new Set(branches.keys())
+  opened = new Set(branches.keys()),
+  route: readonly string[] = [],
+  genusFocus: string | null = null
 ): Plate {
   const mobile = width < 620;
-  const gap = mobile ? 62 : 66;
+  const gap = 66;
   const margin = mobile ? 43 : 48;
   const widths: number[] = [];
   const spans: number[] = [];
   const rows: Vertex[] = [];
   const byKey = new Map<string, Vertex>();
-  let leaves = 0;
-  function visit(node: BranchNode, depth: number, parent?: Vertex): Vertex {
+  // Each contour records the occupied vertical interval at each relative
+  // depth. A leaf reserves space only in its own column.
+  interface Band {
+    top: number;
+    bottom: number;
+  }
+  const wide = new Set<number>();
+  let top = 0;
+  let bottom = 0;
+  function visit(node: BranchNode, depth: number, parent?: Vertex): Band[] {
     const branch = opened.has(node.key) ? branches.get(node.key) : undefined;
     const children = branch?.items ?? [];
     const omitted = (branch?.total ?? 0) - children.length;
-    const genera = omitted + children.filter((child) => child.kind === 'genus').length;
+    const onPath = genusFocus && route[depth] === node.key;
+    const genera =
+      omitted +
+      children.filter(
+        (child) =>
+          child.kind === 'genus' &&
+          (!onPath || (child.placement === 'incertae sedis' && child.key !== genusFocus))
+      ).length;
     const row: Vertex = {
       node,
       x: 0,
@@ -68,12 +86,52 @@ export function layout(
     // so opening a distant branch cannot stretch every preceding level.
     const fanHeight = Math.max(0, children.length - 1) * gap;
     spans[depth] = Math.max(spans[depth] ?? 0, fanHeight * 1.5);
-    const kids = children.map((child) => visit(child, depth + 1, row));
-    row.y = kids[0] ? (kids[0].y + (kids.at(-1)?.y ?? 0)) / 2 : margin + leaves++ * gap;
-    row.rise = kids[0] ? row.y - kids[0].y : 0;
-    return row;
+    // Place the next step just above the middle of the fan. Keep the
+    // search order stable while the user explores other branches.
+    const next = route[depth] === node.key ? route[depth + 1] : undefined;
+    const continuation = children.find((child) => child.key === next);
+    const ordered = children.slice();
+    if (continuation) {
+      const middle = (children.length - 1) / 2;
+      const slot =
+        depth + 2 === route.length ? Math.floor(middle) : Math.max(0, Math.ceil(middle - 1.5));
+      ordered.splice(ordered.indexOf(continuation), 1);
+      ordered.splice(slot, 0, continuation);
+    }
+    const bands: Band[] = [];
+    let last = 0;
+    for (const child of ordered) {
+      const contour = visit(child, depth + 1, row);
+      let offset = 0;
+      for (const [level, band] of contour.entries()) {
+        const previous = bands[level];
+        if (previous) offset = Math.max(offset, previous.bottom + gap - band.top);
+      }
+      last = offset;
+      const childRow = byKey.get(child.key);
+      if (childRow) childRow.y = offset;
+      for (const [level, band] of contour.entries()) {
+        bands[level] = {
+          top: bands[level]?.top ?? band.top + offset,
+          bottom: band.bottom + offset,
+        };
+      }
+    }
+    row.rise = last / 2;
+    // A fork without a control below the dot can otherwise bend through
+    // a longer sibling caption in the same column.
+    if (row.rise > gap * 2 || (!genera && row.rise > 0)) wide.add(depth);
+    return [
+      { top: 0, bottom: genera ? 6 : 0 },
+      ...bands.map((band) => ({ top: band.top - row.rise, bottom: band.bottom - row.rise })),
+    ];
   }
   visit(branches.get(root)?.root ?? { key: root, displayName: root, kind: 'clade' }, 0);
+  for (const row of rows) {
+    if (row.parent) row.y += row.parent.y - row.parent.rise;
+    top = Math.min(top, row.y);
+    bottom = Math.max(bottom, row.y);
+  }
   const edge = mobile ? 16 : 29;
   const offsets = [edge];
   const min = mobile ? 153 : Math.min(345, Math.max(181, (width - 2 * edge - 178) / 3));
@@ -83,15 +141,19 @@ export function layout(
     // prototype. Further levels can extend freely beyond the viewport.
     const available = mobile ? width - 2 * edge - nextWidth : width / 2 - edge - nextWidth;
     const limit = Math.min(480, available);
-    const span = Math.max(min, labelWidth + (mobile ? 32 : 48), Math.min(limit, spans[depth] ?? 0));
+    const fan = spans[depth] ?? 0;
+    const clearance = fan > gap * 6 ? (mobile ? 138 : 192) : mobile ? 48 : 64;
+    const span = Math.max(min, labelWidth + clearance, Math.min(limit, fan));
     offsets.push((offsets.at(-1) ?? edge) + span);
   }
   let right = width;
   for (const row of rows) {
+    row.y += margin - top;
+    if (wide.has(row.depth)) row.shoulder = widths[row.depth] ?? row.width;
     row.x = offsets[row.depth] ?? edge;
     right = Math.max(right, row.x + row.width + edge);
   }
-  return { rows, byKey, width: right, height: margin * 2 + (leaves - 1) * gap + 10 };
+  return { rows, byKey, width: right, height: margin * 2 + bottom - top + 10 };
 }
 
 // Keep the prototype's midpoint controls. For steep upward fans, split
@@ -108,9 +170,9 @@ export function curve(row: Vertex) {
   const clearance = p.genera ? 4 : 8;
   const t = Math.min(1, Math.sqrt(clearance / (3 * p.rise)));
   const clear = (row.x - p.x) * t * (1.5 - 1.5 * t + t * t) >= p.width;
-  const split = (dy < 0 || p.genera > 0) && !clear ? p.width : 0;
+  const split = p.shoulder ?? ((dy < 0 || p.genera > 0) && !clear ? p.width : 0);
   const x = p.x + split;
-  const y = p.y + (split ? (dy * clearance) / p.rise : 0);
+  const y = p.y + (split && !p.shoulder ? (dy * clearance) / p.rise : 0);
   const bend = (x + row.x) / 2;
   const shoulder = Math.min(split / 3, (row.x - x) / 4);
   const slope = split ? ((y - p.y) * shoulder * 2) / split : 0;
