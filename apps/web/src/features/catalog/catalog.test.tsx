@@ -102,7 +102,7 @@ test('keeps the displayed search, count and links through a prolonged failure', 
     failOnce: 'none',
     gcTime: 1000,
   });
-  const next = view.getByRole('link', { name: messages.Catalog.next });
+  const next = view.getByRole('link', { name: messages.Pagination.next });
   expect(next.getAttribute('href')).toBe('/en/catalog?q=old&page=2');
   change('none');
   await advance(300);
@@ -110,12 +110,12 @@ test('keeps the displayed search, count and links through a prolonged failure', 
   expect(location.search).toBe('?q=none');
   expect(view.getByRole('alert').textContent).toBe(messages.Catalog.error);
   expect(view.getByRole('status').textContent).toContain('Genera found: 50');
-  expect(view.getByRole('link', { name: messages.Catalog.next })).toBe(next);
+  expect(view.getByRole('link', { name: messages.Pagination.next })).toBe(next);
   expect(next.getAttribute('href')).toBe('/en/catalog?q=old&page=2');
   await retry();
   await view.findByText(messages.Catalog.empty);
   expect(view.queryByRole('alert')).toBeNull();
-  expect(view.queryByRole('link', { name: messages.Catalog.next })).toBeNull();
+  expect(view.queryByRole('link', { name: messages.Pagination.next })).toBeNull();
   expect(calls).toEqual(['old', 'none', 'none']);
 });
 

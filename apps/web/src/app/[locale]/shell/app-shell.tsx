@@ -10,16 +10,11 @@ import { ThemeToggle } from './theme-toggle';
 
 interface AppShellProps {
   locale: string;
-  preview?: boolean;
   children: ReactNode;
 }
 
-export async function AppShell({ locale, preview = false, children }: AppShellProps) {
+export async function AppShell({ locale, children }: AppShellProps) {
   const t = await getTranslations({ locale, namespace: 'Shell' });
-  const future = [
-    { icon: 'map', anchor: '#controls' },
-    { icon: 'comparison', anchor: '#feedback' },
-  ] as const;
   const entries = [
     {
       href: getPathname({ locale, href: '/' }),
@@ -27,25 +22,22 @@ export async function AppShell({ locale, preview = false, children }: AppShellPr
       icon: 'home',
     },
     {
-      href: preview ? '#palette' : getPathname({ locale, href: '/catalog' }),
+      href: getPathname({ locale, href: '/catalog' }),
       label: t('catalog'),
       icon: 'catalog',
     },
     {
-      href: preview ? '#type' : getPathname({ locale, href: '/evolution' }),
-      label: preview ? t('preview.evolution') : t('evolution'),
+      href: getPathname({ locale, href: '/evolution' }),
+      label: t('evolution'),
       icon: 'evolution',
     },
     {
       icon: 'periods',
-      href: preview ? '#geometry' : getPathname({ locale, href: '/periods' }),
-      label: preview ? t('preview.periods') : t('periods'),
+      href: getPathname({ locale, href: '/periods' }),
+      label: t('periods'),
     },
-    ...future.map(({ icon, anchor }) => ({
-      ...(preview && { href: anchor }),
-      label: preview ? t(`preview.${icon}`) : t(icon),
-      icon,
-    })),
+    { icon: 'map', label: t('map') },
+    { icon: 'comparison', label: t('comparison') },
   ] as const;
   return (
     <Shell
@@ -54,7 +46,6 @@ export async function AppShell({ locale, preview = false, children }: AppShellPr
       entries={entries}
       theme={<ThemeToggle />}
       brandMark={<BrandMark />}
-      preview={preview}
     >
       {children}
     </Shell>

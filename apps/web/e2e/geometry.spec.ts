@@ -7,7 +7,7 @@ import en from '../src/i18n/messages/en.json';
 import ru from '../src/i18n/messages/ru.json';
 import { expect, test } from './browser';
 
-const pagination = { en: en.Catalog.pagination, ru: ru.Catalog.pagination };
+const pagination = { en: en.Pagination.label, ru: ru.Pagination.label };
 
 async function measure(page: Page, locale: keyof typeof pagination) {
   await page.evaluate(() => document.fonts.ready.then(() => undefined));

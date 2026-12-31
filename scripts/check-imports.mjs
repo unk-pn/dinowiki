@@ -65,13 +65,14 @@ for (const statement of [
   );
 }
 
-const field = 'apps/web/src/features/catalog/search-field.tsx';
+const field = 'apps/web/src/features/catalog/loading-results.tsx';
 const moduleImport = "import styles from './catalog.module.css';";
-const fieldBlock = `import { Search } from 'lucide-react';
-import type { ComponentProps } from 'react';
-import { Input } from '@/shared/components/ui/input';
+const fieldBlock = `import { Label } from '@/shared/components/ui/label';
+import { SearchField } from '@/shared/components/ui/search-field';
+import { Skeleton } from '@/shared/components/ui/skeleton';
 import { cn } from '@/shared/lib/utils';
-${moduleImport}`;
+${moduleImport}
+import { pageSize } from './params';`;
 checkImports(field, fieldBlock);
 for (const invalid of [
   moduleImport + '\n' + fieldBlock.replace(moduleImport, ''),

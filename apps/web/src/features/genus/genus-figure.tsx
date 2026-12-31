@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import type { PaleoLanguage } from '@dinowiki/contracts';
 
 import { GenusImage } from '@/shared/components/paleo/genus-image';
+import { ImageCredits } from '@/shared/components/paleo/image-credits';
 import { TaxonName } from '@/shared/components/paleo/taxon-name';
 import { ImageLightbox } from '@/shared/components/ui/image-lightbox';
 import type { GenusImagery } from '@/shared/lib/genus-imagery';
@@ -26,19 +27,7 @@ export function GenusFigure({ work, locale, displayName, genus, speciesOnly }: G
       </p>
       {work.note && <p>{work.note[locale]}</p>}
       <p>
-        {work.author}
-        {' · '}
-        <a className="text-link" href={work.source}>
-          {t('imageSource')}
-        </a>
-        {' · '}
-        {work.rights.url ? (
-          <a className="text-link" href={work.rights.url}>
-            {work.rights.label}
-          </a>
-        ) : (
-          work.rights.label
-        )}
+        <ImageCredits work={work} variant="lightbox" />
       </p>
       <p>{t('imageProcessing')}</p>
     </figcaption>
@@ -77,9 +66,7 @@ export function GenusFigure({ work, locale, displayName, genus, speciesOnly }: G
           </span>
         )}
         <br />
-        {!speciesOnly && work.author + ' · '}
-        <a href={work.source}>{speciesOnly ? work.author : labels('source')}</a> ·{' '}
-        {work.rights.url ? <a href={work.rights.url}>{work.rights.label}</a> : work.rights.label}
+        <ImageCredits work={work} variant={speciesOnly ? 'species' : 'detail'} />
         <br />
         <span>
           {t('imageProcessing')} {!speciesOnly && work.note?.[locale]}

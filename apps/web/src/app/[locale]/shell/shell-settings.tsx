@@ -27,7 +27,11 @@ function LocaleLink({ path, lang, locale }: LocaleLinkProps) {
         href={href}
         ref={(link) => {
           // The menu mounts on demand. Native history updates do not emit hashchange.
-          if (link && path.endsWith('/periods') && location.hash.startsWith('#layer='))
+          if (
+            link &&
+            (path.endsWith('/dev/design-system') ||
+              (path.endsWith('/periods') && location.hash.startsWith('#layer=')))
+          )
             link.href = href + location.hash;
         }}
         hrefLang={lang}
@@ -54,7 +58,7 @@ type SettingsProps = CommonSettingsProps &
         placement: 'topbar';
         desktopLanguageOpen: boolean;
         onLanguageChange: (open: boolean) => void;
-        onLanguageClose: (event: Event) => void;
+        onLanguageClose?: (event: Event) => void;
       }
   );
 
@@ -79,7 +83,7 @@ export function Settings(props: SettingsProps) {
           <Button
             variant="ghost"
             className={topbar ? 'max-w-full' : undefined}
-            aria-label={language + ' — ' + t('language')}
+            aria-label={language + ' – ' + t('language')}
             title={t('language')}
           >
             <Globe size={20} aria-hidden="true" />

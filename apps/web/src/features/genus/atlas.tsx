@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
 import { useId, useLayoutEffect, useRef } from 'react';
 
+import { RetryButton } from '@/shared/components/ui/retry-button';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 
 import { GenusHero } from './hero';
@@ -84,7 +85,7 @@ export function Atlas({ data, locale }: AtlasProps) {
           query.isError && (
             <p key={index} role="alert">
               {t('contextError')}{' '}
-              <button onClick={() => void query.refetch()}>{catalog('retry')}</button>
+              <RetryButton onRetry={() => void query.refetch()}>{catalog('retry')}</RetryButton>
             </p>
           )
       )}

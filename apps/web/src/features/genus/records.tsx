@@ -48,7 +48,7 @@ export function Overview({ count, ...record }: OverviewProps) {
                 {item.location && (
                   <>
                     <Jump tab="finds" values={{ species: item.name }}>
-                      {country(item, context) || t('find')} <span>↗</span>
+                      {country(item, context) || t('find')}
                     </Jump>
                     {item.location.formation && (
                       <small>
@@ -73,7 +73,7 @@ export function Overview({ count, ...record }: OverviewProps) {
         <Kinship {...record} preview />
       </div>
       <p className={styles.colophon}>
-        {t('based')} · <Jump tab="sources">{t('publications', { count })} ↗</Jump>
+        {t('based')} · <Jump tab="sources">{t('publications', { count })}</Jump>
       </p>
     </>
   );
@@ -141,8 +141,7 @@ export function SpeciesList({ data, context, locale, vocabulary }: RecordData) {
                         : '–' + number(item.period.toMa, locale)) +
                       ' ' +
                       t('ma')
-                    : age || t('time')}{' '}
-                  ↗
+                    : age || t('time')}
                 </Jump>
               </div>
               <dl>
@@ -207,7 +206,7 @@ export function FindList({ data, context }: RecordData) {
                   <dt>{t('taxon')}</dt>
                   <dd>
                     <Jump tab="species" values={{ species: item.name }}>
-                      <i lang="la">{item.name}</i> ↗
+                      <i lang="la">{item.name}</i>
                     </Jump>
                   </dd>
                 </div>

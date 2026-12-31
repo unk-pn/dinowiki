@@ -22,7 +22,7 @@ test('keeps the branch and selected stage across navigation', async ({ page }) =
   for (const count of [6, 3, 5])
     await panel.getByRole('button', { name: new RegExp('\\+' + count + '$') }).click();
   await expect(panel.getByRole('listitem')).toHaveCount(20);
-  await expect(panel.locator('svg path')).toHaveCount(19);
+  await expect(panel.getByRole('list').locator('svg path')).toHaveCount(19);
   await panel.getByRole('link', { name: 'Irritator' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Irritator');
   await page.goBack();
@@ -217,4 +217,20 @@ test('keeps wide and tall artwork contained in the same frame on both routes', a
       if (frame === thumbnail) await card.click();
     }
   }
+});
+
+test('image credits keep public domain text and separate linked licences', async ({ page }) => {
+  await ready(page, '/en/catalog/Aardonyx');
+  const caption = page.locator('main figure figcaption').first();
+  await expect(caption).toContainText('Public Domain');
+  await expect(caption.getByRole('link')).toHaveCount(1);
+  await expect(caption.getByRole('link')).toHaveAttribute(
+    'href',
+    /^https:\/\/commons\.wikimedia\.org/
+  );
+  await ready(page, '/en/catalog/Tyrannosaurus');
+  await expect(caption.getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute(
+    'href',
+    'https://creativecommons.org/licenses/by-sa/4.0/'
+  );
 });

@@ -5,7 +5,9 @@ import { useLayoutEffect, useRef, useState } from 'react';
 
 import type { PaleoLanguage, PeriodsData } from '@dinowiki/contracts';
 
-import { Breadcrumbs } from '@/shared/components/breadcrumbs';
+import { Breadcrumbs } from '@/shared/components/ui/breadcrumbs';
+import { PageLoading } from '@/shared/components/ui/page-loading';
+import { RetryButton } from '@/shared/components/ui/retry-button';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 
 import { Details } from './details';
@@ -25,10 +27,10 @@ export function Periods({ locale }: PeriodsProps) {
   if (query.isError)
     return (
       <div role="alert">
-        {t('error')} <button onClick={() => void query.refetch()}>{t('retry')}</button>
+        {t('error')} <RetryButton onRetry={() => void query.refetch()}>{t('retry')}</RetryButton>
       </div>
     );
-  return <p role="status">{t('loading')}</p>;
+  return <PageLoading label={t('loading')} />;
 }
 
 interface AtlasProps extends PeriodsProps {

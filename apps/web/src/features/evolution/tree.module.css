@@ -3,18 +3,18 @@
   margin: auto;
   color: var(--foreground);
 }
-.page button,
+.page button:where(:not([data-slot])),
 .page summary {
   cursor: pointer;
   transition:
     color 0.15s,
     background-color 0.15s;
 }
-.page button:hover,
+.page button:where(:not([data-slot])):hover,
 .page summary:hover {
   color: var(--brand-text);
 }
-.page :focus-visible {
+.page :focus-visible:where(:not(input, [data-slot])) {
   outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
@@ -22,8 +22,7 @@
 .commands,
 .stats,
 .strip,
-.strip button,
-.search {
+.strip button {
   display: flex;
   align-items: center;
 }
@@ -72,7 +71,7 @@
   letter-spacing: -0.03em;
 }
 .commands {
-  padding: 11px 0;
+  padding: 10px 0;
   border-block: 1px solid var(--border);
   margin-bottom: 12px;
   font-size: 0.86rem;
@@ -86,25 +85,9 @@
 }
 .search {
   width: min(510px, 100%);
-  gap: 10px;
   position: relative;
   z-index: 3;
   min-width: 0;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0 12px;
-  color: var(--muted-foreground);
-}
-.search input {
-  min-width: 0;
-  flex: 1;
-  height: 40px;
-  color: var(--foreground);
-  outline: none;
-}
-.search:focus-within {
-  border-color: var(--ring);
 }
 .popup {
   position: absolute;
@@ -117,7 +100,7 @@
   padding: 6px;
   color: var(--foreground);
 }
-.popup button {
+.popup button[role='option'] {
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -127,7 +110,7 @@
   padding: 10px;
   overflow-wrap: anywhere;
 }
-.popup button:is(:hover, [aria-selected='true']) {
+.popup button[role='option']:is(:hover, [aria-selected='true']) {
   background: var(--muted);
 }
 .popup small,
@@ -336,13 +319,6 @@
 .info h2 a {
   display: inline-block;
   max-width: 100%;
-  color: inherit;
-  text-decoration: underline;
-  text-decoration-thickness: 0.045em;
-  text-underline-offset: 0.13em;
-}
-.info h2 a:is(:hover, :focus-visible) {
-  color: var(--brand-text);
 }
 .moreGenera {
   position: absolute;
@@ -464,16 +440,14 @@
   .search {
     width: 100%;
   }
-  .search input {
-    font-size: 16px;
-  }
+
   .commands {
     gap: 4px;
-    padding-bottom: 5px;
+    padding-bottom: 4px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page button,
+  .page button:where(:not([data-slot])),
   .page summary {
     transition: none;
   }
@@ -499,12 +473,6 @@
   border: 1px solid var(--border);
   padding: 0 6px;
   border-radius: 3px;
-}
-.search input:focus-visible {
-  outline: none;
-}
-.search:focus-within {
-  box-shadow: 0 0 0 1px var(--ring);
 }
 @media (max-width: 620px) {
   .search kbd {

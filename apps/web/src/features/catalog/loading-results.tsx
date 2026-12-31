@@ -1,10 +1,10 @@
 import { Label } from '@/shared/components/ui/label';
+import { SearchField } from '@/shared/components/ui/search-field';
 import { Skeleton } from '@/shared/components/ui/skeleton';
 import { cn } from '@/shared/lib/utils';
 
 import styles from './catalog.module.css';
 import { pageSize } from './params';
-import { SearchField } from './search-field';
 
 export function CatalogSkeleton() {
   return (
@@ -39,7 +39,9 @@ export function CatalogLoading({ label, search, results, placeholder }: CatalogL
     <>
       <div className="reading mb-8">
         <Label htmlFor="catalog-search-loading">{search}</Label>
-        <SearchField id="catalog-search-loading" placeholder={placeholder} disabled />
+        <div className="mt-2">
+          <SearchField id="catalog-search-loading" placeholder={placeholder} disabled />
+        </div>
       </div>
       <h2 className="heading-m">{results}</h2>
       <div className={cn(styles.status, 'caption mt-2 text-muted-foreground')} role="status">

@@ -1,11 +1,11 @@
 import { useTranslations } from 'next-intl';
 import { useLayoutEffect, useRef } from 'react';
 
-import { Link } from '@/i18n/navigation';
+import { GenusLink } from '@/shared/components/paleo/genus-link';
+import { PeriodLink } from '@/shared/components/paleo/period-link';
 
 import type { RecordData } from './model';
 import { Jump, navigate, useSection } from './navigation';
-import { periodHref } from './period-navigation';
 import { labels, number, relation, shortName, valid } from './science';
 import { styles } from './styles';
 
@@ -175,7 +175,7 @@ export function StageScale({ data, locale, vocabulary, context, preview }: Stage
               )
           )
         )}
-        <Jump tab="time">{t('openTime')} ↗</Jump>
+        <Jump tab="time">{t('openTime')}</Jump>
       </section>
     );
   }
@@ -211,19 +211,13 @@ export function StageScale({ data, locale, vocabulary, context, preview }: Stage
         <strong className="mb-4 block text-sm text-muted-foreground">
           {selectedPeriod ? (
             <>
-              <Link
-                href={periodHref(selectedPeriod)}
-                className="underline underline-offset-4 hover:text-brand-text"
-              >
+              <PeriodLink interval={selectedPeriod}>
                 {selected.periodName ?? selectedPeriod}
-              </Link>
+              </PeriodLink>
               {' / '}
-              <Link
-                href={periodHref(selected.epoch)}
-                className="underline underline-offset-4 hover:text-brand-text"
-              >
+              <PeriodLink interval={selected.epoch}>
                 {labels([selected.epoch], vocabulary, 'epochs')}
-              </Link>
+              </PeriodLink>
             </>
           ) : (
             labels([selected.epoch], vocabulary, 'epochs')
@@ -363,12 +357,7 @@ export function StageScale({ data, locale, vocabulary, context, preview }: Stage
           <div aria-live="polite">
             <strong>
               {selectedPeriod ? (
-                <Link
-                  href={periodHref(selected.key)}
-                  className="underline underline-offset-4 hover:text-brand-text"
-                >
-                  {stageName(selected.key)}
-                </Link>
+                <PeriodLink interval={selected.key}>{stageName(selected.key)}</PeriodLink>
               ) : (
                 stageName(selected.key)
               )}
@@ -388,17 +377,14 @@ export function StageScale({ data, locale, vocabulary, context, preview }: Stage
               <div>
                 {t('examples')} ·{' '}
                 {selected.examples.map((example) => (
-                  <Link
+                  <GenusLink
                     key={example.genus}
-                    href={
-                      '/catalog/' +
-                      encodeURIComponent(example.genus) +
-                      '?tab=time&stage=' +
-                      encodeURIComponent(selected.key)
-                    }
+                    genus={example.genus}
+                    tab="time"
+                    stage={selected.key}
                   >
-                    {example.species} ↗{' '}
-                  </Link>
+                    {example.species}{' '}
+                  </GenusLink>
                 ))}
               </div>
             )}

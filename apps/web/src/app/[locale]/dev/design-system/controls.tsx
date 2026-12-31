@@ -12,15 +12,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/shared/components/ui/dialog';
+import { IconButton } from '@/shared/components/ui/icon-button';
 import { Input } from '@/shared/components/ui/input';
 import { Label } from '@/shared/components/ui/label';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '@/shared/components/ui/tooltip';
-
 export function Controls() {
   const t = useTranslations('Design');
   const [valid, setValid] = useState<boolean | null>(null);
@@ -54,16 +48,9 @@ export function Controls() {
           <Button disabled variant="secondary">
             {t('disabled')}
           </Button>
-          <TooltipProvider delayDuration={450}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" type="reset" aria-label={t('reset')}>
-                  <Eraser aria-hidden="true" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>{t('reset')}</TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+          <IconButton type="reset" label={t('reset')}>
+            <Eraser aria-hidden="true" />
+          </IconButton>
         </div>
       </form>
       <div>

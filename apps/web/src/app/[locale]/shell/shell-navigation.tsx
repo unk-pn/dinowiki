@@ -1,4 +1,4 @@
-import { BookOpen, CalendarDays, Columns2, GitFork, House, Map, Search } from 'lucide-react';
+import { BookOpen, CalendarDays, Columns2, GitFork, House, Map } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import { Link } from '@/i18n/navigation';
@@ -24,32 +24,24 @@ interface NavigationProps {
   entries: readonly Entry[];
   locale: string;
   path: string;
-  hash: string;
-  preview: boolean;
   onNavigate: (href: string) => void;
 }
-type NavigationItemProps = Omit<NavigationProps, 'entries' | 'preview'> & { entry: Entry };
+type NavigationItemProps = Omit<NavigationProps, 'entries'> & { entry: Entry };
 
-function getAriaCurrent(
-  { href, icon }: Entry,
-  path: string,
-  hash: string
-): 'location' | 'page' | undefined {
+function getAriaCurrent({ href, icon }: Entry, path: string): 'page' | undefined {
   if (!href) return undefined;
-  if (href.startsWith('#')) return (hash || '#palette') === href ? 'location' : undefined;
   if (path === href || (icon === 'catalog' && path.startsWith(href + '/'))) return 'page';
   return undefined;
 }
 
-function NavigationItem({ placement, entry, locale, path, hash, onNavigate }: NavigationItemProps) {
+function NavigationItem({ placement, entry, locale, path, onNavigate }: NavigationItemProps) {
   const topbar = placement === 'topbar';
   const { href, icon, label } = entry;
   const Icon = icons[icon];
-  const anchor = href?.startsWith('#');
   const layout = topbar
     ? 'ui-m flex min-h-11 items-center rounded-sm text-center'
     : 'ui-m flex min-h-11 items-center gap-3 rounded-lg px-3';
-  const ariaCurrent = getAriaCurrent(entry, path, hash);
+  const ariaCurrent = getAriaCurrent(entry, path);
   const props = {
     className: cn(
       layout,
@@ -75,12 +67,6 @@ function NavigationItem({ placement, entry, locale, path, hash, onNavigate }: Na
         {content}
       </span>
     );
-  if (anchor)
-    return (
-      <a href={href} {...props}>
-        {content}
-      </a>
-    );
   return (
     <Link
       href={href.slice(locale.length + 1) || '/'}
@@ -92,7 +78,7 @@ function NavigationItem({ placement, entry, locale, path, hash, onNavigate }: Na
   );
 }
 
-export function Navigation({ entries, preview, ...itemProps }: NavigationProps) {
+export function Navigation({ entries, ...itemProps }: NavigationProps) {
   const t = useTranslations('Shell');
   const topbar = itemProps.placement === 'topbar';
   return (
@@ -100,12 +86,6 @@ export function Navigation({ entries, preview, ...itemProps }: NavigationProps) 
       aria-label={t('navigation')}
       className={topbar ? 'min-w-0' : 'min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4'}
     >
-      {preview && !topbar && (
-        <div className="mb-3 flex items-center gap-2 px-3 text-muted-foreground">
-          <Search size={18} aria-hidden="true" />
-          <span>{t('search')}</span>
-        </div>
-      )}
       <ul className={topbar ? 'flex flex-wrap justify-center gap-x-6 gap-y-1' : 'space-y-1'}>
         {entries.map((entry) => (
           <li key={entry.icon} className={topbar ? 'min-w-0 wrap-anywhere' : undefined}>

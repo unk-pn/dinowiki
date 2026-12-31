@@ -1,4 +1,7 @@
 import { type ReactNode, useSyncExternalStore } from 'react';
+
+import { TextLink } from '@/shared/components/ui/text-link';
+
 export const tabs = ['overview', 'time', 'taxonomy', 'species', 'finds', 'sources'] as const;
 export type Tab = (typeof tabs)[number];
 function subscribe(update: () => void) {
@@ -41,7 +44,7 @@ interface JumpProps {
 }
 export function Jump({ tab, children, values }: JumpProps) {
   return (
-    <a
+    <TextLink
       href={'?' + new URLSearchParams({ tab, ...values })}
       onClick={(event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
@@ -51,6 +54,6 @@ export function Jump({ tab, children, values }: JumpProps) {
       }}
     >
       {children}
-    </a>
+    </TextLink>
   );
 }

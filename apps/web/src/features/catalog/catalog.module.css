@@ -18,16 +18,6 @@
   gap: 0.5rem;
 }
 
-.searchInput {
-  min-height: 2.75rem;
-  padding-inline: 2.5rem 2.75rem;
-  font-size: 1rem;
-}
-
-.clear:focus-visible {
-  outline-offset: -3px;
-}
-
 .directionalUnderline {
   background-image: linear-gradient(currentColor, currentColor);
   background-position: left bottom;

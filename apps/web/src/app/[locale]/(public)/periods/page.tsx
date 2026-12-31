@@ -8,6 +8,7 @@ import type { PaleoLanguage } from '@dinowiki/contracts';
 
 import { Periods } from '@/features/periods';
 import { routing } from '@/i18n/routing';
+import { PageLoading } from '@/shared/components/ui/page-loading';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 import { getQueryClient } from '@/shared/lib/query-client';
 
@@ -26,14 +27,14 @@ async function Section({ locale }: SectionProps) {
 export async function generateMetadata({ params }: PageProps<'/[locale]/periods'>) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Periods' });
-  return { title: t('title') + ' — DinoWiki' };
+  return { title: t('title') + ' – DinoWiki' };
 }
 export default async function PeriodsPage({ params }: PageProps<'/[locale]/periods'>) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'Periods' });
   return (
-    <Suspense fallback={<p role="status">{t('loading')}</p>}>
+    <Suspense fallback={<PageLoading label={t('loading')} />}>
       <Section locale={locale} />
     </Suspense>
   );

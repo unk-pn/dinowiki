@@ -6,6 +6,8 @@ import { useLayoutEffect, useRef, useState } from 'react';
 
 import type { Branch, PaleoLanguage } from '@dinowiki/contracts';
 
+import { RetryButton } from '@/shared/components/ui/retry-button';
+import { Skeleton } from '@/shared/components/ui/skeleton';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 
 import { allChildren, focusedPath, overview, root } from './branches';
@@ -217,11 +219,11 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
         </div>
         <div className={s.stats}>
           <div>
-            <b>{counts.data?.genera.toLocaleString(locale) ?? '—'}</b>
+            <b>{counts.data?.genera.toLocaleString(locale) ?? '–'}</b>
             {t('genera')}
           </div>
           <div>
-            <b>{counts.data?.clades ?? '—'}</b>
+            <b>{counts.data?.clades ?? '–'}</b>
             {t('groups')}
           </div>
         </div>
@@ -242,15 +244,15 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
       {(failed || error || counts.isError) && (
         <div role="alert">
           {t('error')}{' '}
-          <button
-            onClick={() => {
+          <RetryButton
+            onRetry={() => {
               if (failed) void reveal(failed.next, failed.move);
               if (error) void error.refetch();
               if (counts.isError) void counts.refetch();
             }}
           >
             {t('retry')}
-          </button>
+          </RetryButton>
         </div>
       )}
       {ready && branches.size === needed.size ? (
@@ -290,7 +292,12 @@ export function Evolution({ locale, genus, initial }: EvolutionProps) {
         />
       ) : (
         <div className={s.port} role="status">
-          {!error && t('loading')}
+          {!error && (
+            <>
+              <span className="sr-only">{t('loading')}</span>
+              <Skeleton className="h-full" />
+            </>
+          )}
         </div>
       )}
       <p className={s.note}>{t('note')}</p>

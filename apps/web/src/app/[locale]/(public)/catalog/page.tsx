@@ -34,7 +34,7 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'Shell' });
-  return { title: t('catalog') + ' — DinoWiki' };
+  return { title: t('catalog') + ' – DinoWiki' };
 }
 
 export default async function CatalogPage({

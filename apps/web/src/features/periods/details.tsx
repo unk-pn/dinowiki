@@ -2,7 +2,8 @@ import { useTranslations } from 'next-intl';
 
 import type { Interval, PeriodsData } from '@dinowiki/contracts';
 
-import { Disclosure } from '@/shared/components/disclosure';
+import { Disclosure } from '@/shared/components/ui/disclosure';
+import { TextLink } from '@/shared/components/ui/text-link';
 
 import { Fauna } from './fauna';
 import { ScientificText } from './scientific-text';
@@ -30,9 +31,9 @@ export function Details({ data, id, parents, select }: DetailsProps) {
                 <p>
                   <ScientificText text={e.body} data={data} id={id} />
                 </p>
-                <a href={e.url} target="_blank" rel="noreferrer">
+                <TextLink href={e.url} target="_blank" rel="noreferrer">
                   {e.source}
-                </a>
+                </TextLink>
               </article>
             ))
           ) : (
