@@ -398,3 +398,15 @@ html[data-reveal] :is([data-slot='button'], .control, .text-link, a[hreflang]) {
     animation: none;
   }
 }
+
+::view-transition-group(.evolution) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(.evolution),
+  ::view-transition-old(.evolution),
+  ::view-transition-new(.evolution) {
+    animation: none;
+  }
+}

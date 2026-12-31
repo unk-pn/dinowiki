@@ -15,6 +15,18 @@ const paleoKeys = {
 };
 
 export const paleoQueries = {
+  taxa(q: string, lang: PaleoLanguage) {
+    return queryOptions({
+      queryKey: ['paleo', 'taxa', q, lang],
+      queryFn: ({ signal }) => paleoApi.taxa({ q, lang }, signal),
+    });
+  },
+  clade(key: string, lang: PaleoLanguage) {
+    return queryOptions({
+      queryKey: ['paleo', 'clade', key, lang],
+      queryFn: ({ signal }) => paleoApi.clade(key, lang, signal),
+    });
+  },
   context(name: string, lang: PaleoLanguage, stage = '') {
     return queryOptions({
       queryKey: ['paleo', 'context', name, lang, stage],

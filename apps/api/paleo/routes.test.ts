@@ -24,6 +24,7 @@ import {
   type PaleoMetadataResponse,
   paleoMetadataResponseSchema,
   stratigraphyResponseSchema,
+  taxaSchema,
   type VocabularyResponse,
   vocabularyResponseSchema,
 } from '@dinowiki/contracts';
@@ -932,5 +933,50 @@ test('localizes branch ranks and omits the unranked marker', async () => {
       const branch = branchSchema.parse(await response.json());
       expect(branch.root.rank).toBe(lang === 'ru' ? ru : en);
     }
+  }
+});
+
+test('searches Dinosauria across ranks, preserving ancestry and locale', async () => {
+  for (const key of [
+    'Dinosauria',
+    'Ornithischia',
+    'Theropoda',
+    'Spinosauridae',
+    'Spinosaurinae',
+    'Spinosaurus',
+    'Tyrannosaurus',
+  ]) {
+    const result = taxaSchema.parse(
+      await (await api.request('/taxa?lang=en&q=' + key.toLowerCase())).json()
+    );
+    const hit = result.items[0];
+    expect(hit?.key).toBe(key);
+    expect(hit?.path[0]).toBe('Dinosauria');
+    expect(hit?.path.at(-1)).toBe(key);
+    if (key === 'Spinosaurus') expect(hit?.path).toContain('Spinosauridae');
+  }
+  for (const q of ['', '?q=%20', '?q=x&q=y', '?q=x&lang=xx'])
+    expect((await api.request('/taxa' + q)).status).toBe(400);
+  const results = async (q: string) =>
+    taxaSchema.parse(await (await api.request('/taxa?lang=ru&q=' + encodeURIComponent(q))).json())
+      .items;
+  expect((await results('птицетазовые'))[0]?.key).toBe('Ornithischia');
+  expect(await results('saur')).toHaveLength(10);
+  expect(await results('unknown123')).toEqual([]);
+});
+
+test('preserves explicit genus placement independently of disputes', async () => {
+  for (const lang of paleoLanguages) {
+    const children = async (key: string) =>
+      branchSchema.parse(
+        await (await api.request('/clades/' + key + '/children?lang=' + lang)).json()
+      ).items;
+    const root = await children('Dinosauria');
+    expect(root.find((n) => n.key === 'Apatodon')?.placement).toBe('incertae sedis');
+    const siblings = await children('Spinosaurinae');
+    expect(siblings.find((n) => n.key === 'Oxalaia')).toEqual(
+      expect.objectContaining({ kind: 'genus' })
+    );
+    expect(siblings.find((n) => n.key === 'Oxalaia')?.placement).toBeUndefined();
   }
 });

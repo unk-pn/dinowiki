@@ -26,6 +26,7 @@ import type { loadPaleo } from './load';
 import { isRecord } from './localization';
 import { toGenusDetail, toGenusSummary } from './public';
 import { toClade, toStratigraphy } from './public-sections';
+import { createTaxaSearch } from './taxa';
 
 type Paleo = Awaited<ReturnType<typeof loadPaleo>>;
 
@@ -114,9 +115,11 @@ function prepareLanguage(paleo: Paleo, language: PaleoLanguage) {
     return node;
   }
 
+  const uncertain = new Set<string>();
   const summaries = new Map<string, GenusSummary>();
   for (const key of paleo.genusKeys) {
     const genus = paleo.getEntity('genera', key, language);
+    if (genus?.placement === 'incertae sedis') uncertain.add(key);
     if (genus) summaries.set(key, toGenusSummary(key, genus, getNode));
   }
 
@@ -124,19 +127,24 @@ function prepareLanguage(paleo: Paleo, language: PaleoLanguage) {
     vocabulary,
     getNode,
     summaries,
-    branch: createBranches(paleo.tree, summaries, (key) => {
-      const record = paleo.getEntity('clades', key, language);
-      return {
-        ...getNode(key),
-        rank:
-          record?.rank && record.rank !== 'unranked'
-            ? ((language === 'ru' ? rankLabels.get(record.rank) : undefined) ??
-              vocabulary.cladeRank?.[record.rank] ??
-              record.rank)
-            : undefined,
-        dispute: record?.dispute?.summary,
-      };
-    }),
+    branch: createBranches(
+      paleo.tree,
+      summaries,
+      (key) => {
+        const record = paleo.getEntity('clades', key, language);
+        return {
+          ...getNode(key),
+          rank:
+            record?.rank && record.rank !== 'unranked'
+              ? ((language === 'ru' ? rankLabels.get(record.rank) : undefined) ??
+                vocabulary.cladeRank?.[record.rank] ??
+                record.rank)
+              : undefined,
+          dispute: record?.dispute?.summary,
+        };
+      },
+      uncertain
+    ),
   };
 }
 
@@ -154,6 +162,17 @@ export function createPaleoRouter(paleo: Paleo) {
     ru: prepareLanguage(paleo, 'ru'),
   };
 
+  const search = {
+    en: createTaxaSearch(languages.en.branch),
+    ru: createTaxaSearch(languages.ru.branch),
+  };
+  router.get('/taxa', (req, res) => {
+    const params = readLanguage(req.query.lang);
+    const q = req.query.q;
+    if (!params || typeof q !== 'string' || !q.trim())
+      return sendError(res, 400, 'bad_request', 'Expected a search term and valid language');
+    res.json(search[params.lang](q));
+  });
   router.get('/genera/:name/context', (req, res) => {
     const params = readLanguage(req.query.lang);
     const stage = req.query.stage;
