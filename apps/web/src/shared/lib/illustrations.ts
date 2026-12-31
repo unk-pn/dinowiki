@@ -598,6 +598,20 @@ export const genusImagery: Readonly<Record<string, GenusImageryEntry>> = {
     height: 2093,
     variantWidths: [320, 640, 1280],
   },
+  Ambopteryx: {
+    species: 'Ambopteryx longibrachium',
+    author: 'Audrey.m.horn',
+    rights: 'SA4',
+    sourceFile: 'Ambopteryx_restoration.png',
+    originalSha256: 'dc1ef6bae07b815cd2c8308927dab5c6af60ca0de0996980abe44a7fd0da3635',
+    width: 3789,
+    height: 1958,
+    variantWidths: [320, 640, 1280],
+    note: {
+      ru: 'В поздних версиях рисунка Audrey.m.horn изменились форма черепа и хвоста, оперение и окраска. Окраска и точный контур крыловой перепонки предположительны.',
+      en: 'Audrey.m.horn revised the skull, plumage, tail and colour. Colour and the precise wing membrane outline are conjectural.',
+    },
+  },
   Brachiosaurus: {
     species: 'Brachiosaurus altithorax',
     author: 'Levi bernardo',
