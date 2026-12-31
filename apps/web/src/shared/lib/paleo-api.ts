@@ -11,6 +11,7 @@ import {
   paleoErrorResponseSchema,
   type PaleoLanguage,
   paleoMetadataResponseSchema,
+  periodsSchema,
   type TaxaQuery,
   taxaSchema,
   type VocabularyResponse,
@@ -89,6 +90,9 @@ async function getJson<Output>(
 }
 
 export const paleoApi = {
+  periods(lang: PaleoLanguage, signal?: AbortSignal) {
+    return getJson('/api/paleo/periods', { lang }, periodsSchema, signal);
+  },
   taxa(params: TaxaQuery, signal?: AbortSignal) {
     return getJson('/api/paleo/taxa', params, taxaSchema, signal);
   },

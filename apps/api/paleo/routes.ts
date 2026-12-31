@@ -24,6 +24,7 @@ import { rankLabels } from '../data/locales/ru/atlas';
 import { createBranches, genusContext } from './context';
 import type { loadPaleo } from './load';
 import { isRecord } from './localization';
+import { projectPeriods } from './periods';
 import { toGenusDetail, toGenusSummary } from './public';
 import { toClade, toStratigraphy } from './public-sections';
 import { createTaxaSearch } from './taxa';
@@ -166,6 +167,14 @@ export function createPaleoRouter(paleo: Paleo) {
     en: createTaxaSearch(languages.en.branch),
     ru: createTaxaSearch(languages.ru.branch),
   };
+  const projections = new Map<PaleoLanguage, ReturnType<typeof projectPeriods>>();
+  router.get('/periods', (req, res) => {
+    const params = readLanguage(req.query.lang);
+    if (!params) return sendError(res, 400, 'bad_request', languageError);
+    const data = projections.get(params.lang) ?? projectPeriods(paleo, params.lang);
+    projections.set(params.lang, data);
+    res.json(data);
+  });
   router.get('/taxa', (req, res) => {
     const params = readLanguage(req.query.lang);
     const q = req.query.q;

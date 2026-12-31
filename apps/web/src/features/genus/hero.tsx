@@ -1,12 +1,14 @@
 import { ImageIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useLayoutEffect, useRef } from 'react';
+import { Fragment, useLayoutEffect, useRef } from 'react';
 
 import { Link } from '@/i18n/navigation';
+import { Breadcrumbs } from '@/shared/components/breadcrumbs';
 import { getGenusImagery } from '@/shared/lib/genus-imagery';
 
 import { GenusFigure } from './genus-figure';
 import type { RecordData } from './model';
+import { periodHref } from './period-navigation';
 import { labels, range } from './science';
 import { styles } from './styles';
 
@@ -20,7 +22,8 @@ export function GenusHero({ data, locale, vocabulary, context }: RecordData) {
     data.species.find((s) => s.name === typical && s.lengthM) ??
     data.species.find((s) => s.lengthM);
   const epoch = labels(data.period.epochKeys, vocabulary, 'epochs');
-  const age = labels(data.period.stageKeys, vocabulary, 'stages') || epoch;
+  const stages = data.period.stageKeys.length > 0;
+  const intervals = stages ? data.period.stageKeys : data.period.epochKeys;
   const localized = data.genus !== data.displayName;
   const title = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
@@ -53,9 +56,11 @@ export function GenusHero({ data, locale, vocabulary, context }: RecordData) {
   }, [data.displayName, data.genus]);
   return (
     <header>
-      <div className="caption text-muted-foreground">
-        <Link href="/catalog">{shell('catalog')}</Link>　/　{data.displayName}
-      </div>
+      <Breadcrumbs
+        label={shell('breadcrumbs')}
+        items={[{ label: shell('catalog'), href: '/catalog' }]}
+        current={data.displayName}
+      />
       <div className={styles.hero}>
         <div>
           <p className={styles.eyebrow}>
@@ -95,7 +100,21 @@ export function GenusHero({ data, locale, vocabulary, context }: RecordData) {
         </div>
         <div>
           <dt>{t(data.period.stageKeys.length ? 'stage' : 'epoch')}</dt>
-          <dd>{age || t('missing')}</dd>
+          <dd>
+            {intervals.length
+              ? intervals.map((key, index) => (
+                  <Fragment key={key}>
+                    {index > 0 ? ', ' : null}
+                    <Link
+                      className="underline underline-offset-4 hover:text-brand-text"
+                      href={periodHref(key)}
+                    >
+                      {labels([key], vocabulary, stages ? 'stages' : 'epochs')}
+                    </Link>
+                  </Fragment>
+                ))
+              : t('missing')}
+          </dd>
         </div>
         <div>
           <dt>{t('length')}</dt>

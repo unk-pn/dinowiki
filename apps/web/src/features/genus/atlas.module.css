@@ -9,12 +9,12 @@
   cursor: pointer;
   text-underline-offset: 0.2em;
 }
-.atlas a,
+.atlas a:where(:not(header > nav a)),
 .atlas summary {
   color: var(--ink);
   text-decoration: underline;
 }
-.atlas :is(button, a):hover {
+.atlas :is(button, a):where(:not(header > nav a)):hover {
   color: var(--ink);
   text-decoration: underline;
 }
@@ -54,17 +54,14 @@
   min-height: 44px;
   text-decoration: none;
 }
-.atlas header > div:first-child {
+.atlas header > nav:first-child {
   padding-top: 12px;
   font-size: 0.86rem;
 }
-.atlas header > div:first-child a {
-  font-weight: 500;
+.atlas header > nav:first-child a {
+  min-height: 44px;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  color: inherit;
-  text-decoration: underline;
 }
 .hero {
   display: grid;

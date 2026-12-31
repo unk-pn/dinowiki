@@ -17,6 +17,7 @@ const layoutOrder = [
 const catalog = 'apps/web/src/features/catalog/';
 const moduleOrders = new Map([
   ['apps/web/src/features/evolution/styles.ts', ['./tree.module.css']],
+  ['apps/web/src/features/periods/styles.ts', ['./periods.module.css']],
   ['apps/web/src/features/genus/styles.ts', ['./atlas.module.css']],
   [
     'apps/web/src/app/[locale]/shell/shell.tsx',

@@ -23,6 +23,7 @@ import {
   paleoLanguages,
   type PaleoMetadataResponse,
   paleoMetadataResponseSchema,
+  periodsSchema,
   stratigraphyResponseSchema,
   taxaSchema,
   type VocabularyResponse,
@@ -979,4 +980,28 @@ test('preserves explicit genus placement independently of disputes', async () =>
     );
     expect(siblings.find((n) => n.key === 'Oxalaia')?.placement).toBeUndefined();
   }
+});
+
+test('periods preserve ages and count each species once across its explicit stages', async () => {
+  const en = periodsSchema.parse(await json(await api.request('/periods'), 200));
+  const ru = periodsSchema.parse(await json(await api.request('/periods?lang=ru'), 200));
+  expect(ru.units.map((u) => [u.id, u.older, u.younger])).toEqual(
+    en.units.map((u) => [u.id, u.older, u.younger])
+  );
+  expect(ru.units.filter((u) => u.kind === 'period').map((u) => u.name)).toEqual([
+    'Триас',
+    'Юра',
+    'Мел',
+  ]);
+  expect(en.genera.find((g) => g.name === 'Aardonyx')?.records).toEqual({
+    Jurassic: 1,
+    'Early Jurassic': 1,
+    Hettangian: 1,
+    Sinemurian: 1,
+  });
+  expect(en.genera.find((g) => g.name === 'Anhuilong')?.records).toEqual({
+    Jurassic: 1,
+    'Middle Jurassic': 1,
+  });
+  expect((await api.request('/periods?lang=unknown')).status).toBe(400);
 });

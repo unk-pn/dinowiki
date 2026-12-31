@@ -15,6 +15,12 @@ const paleoKeys = {
 };
 
 export const paleoQueries = {
+  periods(lang: PaleoLanguage) {
+    return queryOptions({
+      queryKey: ['paleo', 'periods', lang],
+      queryFn: ({ signal }) => paleoApi.periods(lang, signal),
+    });
+  },
   taxa(q: string, lang: PaleoLanguage) {
     return queryOptions({
       queryKey: ['paleo', 'taxa', q, lang],

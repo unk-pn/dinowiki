@@ -20,10 +20,16 @@ interface LocaleLinkProps {
 
 function LocaleLink({ path, lang, locale }: LocaleLinkProps) {
   const query = useSearchParams().toString();
+  const href = path.replace(localePrefix, '/' + lang) + (query ? '?' + query : '');
   return (
     <DropdownMenu.Item asChild>
       <a
-        href={path.replace(localePrefix, '/' + lang) + (query ? '?' + query : '')}
+        href={href}
+        ref={(link) => {
+          // The menu mounts on demand. Native history updates do not emit hashchange.
+          if (link && path.endsWith('/periods') && location.hash.startsWith('#layer='))
+            link.href = href + location.hash;
+        }}
         hrefLang={lang}
         lang={lang}
         aria-current={lang === locale ? 'true' : undefined}

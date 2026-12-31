@@ -1,0 +1,478 @@
+.atlas {
+  --bg: var(--background);
+  --fg: var(--foreground);
+  --line: var(--border);
+  --amber: var(--brand-text);
+  --gutter: clamp(16px, 4.2vw, 56px);
+  --serif: var(--font-serif);
+  --sans: var(--font-sans);
+  --tri: #9552a4;
+  --jur: #208fac;
+  --cre: #62963b;
+}
+:global(.dark) .atlas {
+  --tri: #be8cc9;
+  --jur: #5db8c8;
+  --cre: #a3c977;
+}
+.atlas {
+  padding: clamp(48px, 8vh, 94px) 0 clamp(48px, 8vh, 96px);
+  color: var(--fg);
+}
+.atlas :global(.b-exhibit) {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.12fr);
+  gap: clamp(36px, 6.6vw, 108px);
+  align-items: center;
+}
+.atlas :global(.b-copy) {
+  max-width: 510px;
+  padding-block: 14px;
+}
+.atlas h1 {
+  font: 500 clamp(54px, 6.3vw, 97px)/1.01 var(--serif);
+  letter-spacing: -0.063em;
+  margin: 19px 0 24px;
+  overflow-wrap: break-word;
+}
+.atlas[data-current=''] h1 {
+  max-width: 6.7em;
+}
+.atlas :global(.b-range) {
+  font-size: clamp(15px, 1.45vw, 22px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+.atlas :global(.b-range) small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  margin-top: 3px;
+}
+.atlas :global(.b-note) {
+  margin-top: 24px;
+  color: var(--muted-foreground);
+  max-width: 36ch;
+  font-size: clamp(16px, 1.38vw, 19px);
+  line-height: 1.55;
+}
+.atlas :global(.b-direct) {
+  display: block;
+  margin-top: 34px;
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.atlas :global(.b-direct)::before {
+  content: '';
+  display: inline-block;
+  width: 25px;
+  height: 1px;
+  background: var(--amber);
+  margin: 0 10px 4px 0;
+}
+.atlas :global(.b-plate) {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 650px;
+  justify-self: end;
+}
+.atlas :global(.b-plate-top) {
+  display: flex;
+  gap: 1em;
+  justify-content: space-between;
+  margin-bottom: 19px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.atlas :global(.b-plate-top) span:first-child {
+  color: var(--fg);
+  font-weight: 550;
+}
+.atlas :global(#b-diagram) {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+}
+.atlas :global(#b-diagram) :global(.b-core) {
+  position: absolute;
+  top: 0;
+  left: 8.5%;
+  width: 32%;
+  height: 100%;
+  overflow: visible;
+}
+.atlas :global(#b-diagram) :global(.b-connect) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.atlas :global(#b-diagram) :global(.b-tick) {
+  position: absolute;
+  left: 0;
+  transform: translateY(-50%);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-foreground);
+}
+.atlas :global(#b-diagram) :global(.b-tick):after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 1px;
+  left: calc(100% + 4px);
+  background: var(--line);
+}
+.atlas :global(#b-diagram) :global(.b-layer) {
+  position: absolute;
+  right: 0;
+  top: var(--y);
+  height: 44px;
+  transform: translateY(-50%);
+  width: 53%;
+  padding: 0 3px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-wrap: pretty;
+  line-height: 1.15;
+  transition: color 0.15s ease;
+}
+.atlas :global(#b-diagram) :global(.b-layer) strong {
+  font: 480 clamp(18px, 2.1vw, 33px)/1.15 var(--serif);
+  letter-spacing: -0.038em;
+}
+.atlas :global(#b-diagram) :global(.b-layer):after {
+  content: '›';
+  font: 400 18px var(--sans);
+  color: var(--muted-foreground);
+  transition: transform 0.15s;
+}
+.atlas :global(#b-diagram) :global(.b-layer)[aria-current='true'],
+.atlas :global(#b-diagram) :global(.b-layer):hover,
+.atlas :global(#b-diagram) :global(.b-layer):hover:after {
+  color: var(--amber);
+}
+.atlas :global(#b-diagram) :global(.b-layer):hover:after {
+  transform: translateX(2px);
+}
+.atlas :global(.b-plate) figcaption {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  margin: 23px 0 0 9%;
+  max-width: 45ch;
+  line-height: 1.45;
+}
+.atlas :global(#b-details):not(:empty) {
+  overflow-anchor: none;
+  border-top: 1px solid var(--line);
+  margin-top: clamp(35px, 6vh, 70px);
+}
+.atlas :global(#b-details) details {
+  border-bottom: 1px solid var(--line);
+}
+.atlas :global(#b-details) summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1em;
+  cursor: pointer;
+  padding: 18px 2px;
+  font: 450 23px/1.3 var(--serif);
+  letter-spacing: -0.035em;
+  list-style: none;
+}
+.atlas :global(#b-details) summary small {
+  font: 500 13px var(--sans);
+  letter-spacing: 0;
+  color: var(--muted-foreground);
+}
+.atlas :global(#b-details) :global(.b-inside) {
+  padding: 0 2px 25px;
+  max-width: 760px;
+}
+.atlas :global(#b-details) :global(.b-event) + :global(.b-event) {
+  margin-top: 17px;
+}
+.atlas :global(#b-details) h3 {
+  font: 500 20px/1.35 var(--serif);
+  letter-spacing: -0.025em;
+  margin-bottom: 5px;
+}
+.atlas :global(#b-details) :global(.b-event) p,
+.atlas :global(#b-details) :global(.b-evidence) {
+  color: var(--muted-foreground);
+  line-height: 1.55;
+  font-size: 15px;
+}
+.atlas :global(#b-details) :global(.b-event) > a,
+.atlas :global(#b-details) :global(.b-link) {
+  color: var(--fg);
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  transition: color 150ms ease;
+}
+.atlas :global(#b-details) :global(.b-event) > a:is(:hover, :focus-visible),
+.atlas :global(#b-details) :global(.b-link):is(:hover, :focus-visible) {
+  color: var(--amber);
+}
+.atlas :global(#b-details) :global(.b-search) {
+  display: block;
+  width: min(100%, 400px);
+  margin: 15px 0;
+}
+.atlas :global(#b-details) :global(.b-filter):focus-visible {
+  outline-offset: 0;
+  outline-width: 2px;
+  border-color: var(--ring);
+}
+.atlas :global(#b-details) :global(.b-row) {
+  color: var(--fg);
+  transition: color 150ms ease;
+  scroll-margin-top: 6rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 0;
+}
+.atlas :global(#b-details) :global(.b-row):is(:hover, :focus-visible) {
+  color: var(--amber);
+}
+.atlas :global(#b-details) :global(.b-row) em {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  font: italic 20px var(--serif);
+}
+.atlas :global(#b-details) :global(.b-row) span {
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+@media (min-width: 1000px) {
+  .atlas[data-current=''] :global(.b-exhibit) {
+    min-height: min(65vh, 680px);
+  }
+}
+@media (max-width: 780px) {
+  .atlas {
+    padding-top: 30px;
+  }
+  .atlas :global(.b-exhibit) {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .atlas :global(.b-copy) {
+    padding: 0;
+    max-width: 600px;
+  }
+  .atlas h1 {
+    margin: 12px 0;
+    font-size: clamp(46px, 8.5vw, 68px);
+  }
+  .atlas[data-current=''] h1 {
+    max-width: none;
+  }
+  .atlas :global(.b-note) {
+    margin-top: 10px;
+    font-size: 16px;
+    max-width: 47ch;
+  }
+  .atlas :global(.b-direct) {
+    margin-top: 14px;
+  }
+  .atlas :global(.b-plate) {
+    justify-self: center;
+    max-width: 535px;
+  }
+  .atlas :global(#b-diagram) :global(.b-layer) strong {
+    font-size: clamp(17px, 4.7vw, 23px);
+  }
+  .atlas :global(.b-plate-top) {
+    margin-bottom: 13px;
+  }
+  .atlas :global(.b-plate) figcaption {
+    margin-top: 16px;
+  }
+  .atlas :global(#b-details) summary {
+    font-size: 20px;
+  }
+}
+@media (max-width: 390px) {
+  .atlas :global(#b-diagram) :global(.b-core) {
+    left: 15%;
+    width: 28%;
+  }
+  .atlas :global(#b-diagram) :global(.b-tick):after {
+    width: 3px;
+  }
+  .atlas :global(.b-direct) {
+    font-size: 13px;
+  }
+  .atlas h1 {
+    font-size: clamp(39px, 12vw, 46px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas :global(#b-diagram) :global(.b-layer),
+  .atlas :global(#b-diagram) :global(.b-layer)::after,
+  .atlas :global(#b-details) :global(.b-event) > a,
+  .atlas :global(#b-details) :global(.b-link),
+  .atlas :global(#b-details) :global(.b-row) {
+    transition: none;
+  }
+}
+@media (min-width: 781px) {
+  .atlas :global(#b-diagram) :global(.b-core) {
+    left: 16%;
+    width: 31%;
+  }
+  .atlas :global(#b-diagram) :global(.b-tick) {
+    left: 8%;
+  }
+  .atlas :global(#b-diagram) :global(.b-layer) {
+    width: 42%;
+  }
+  .atlas :global(.b-plate) figcaption {
+    margin-left: 16%;
+  }
+}
+.atlas :global(#b-diagram) :global(.b-surface) {
+  cursor: pointer;
+}
+.atlas :global(#b-details) :global(.b-row) em {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.atlas :global(#b-details) :global(.b-row) span {
+  flex-shrink: 0;
+}
+
+/* One specimen canvas; date labels use plain CSS pixels, never the lens transform. */
+.atlas :global(#b-diagram) {
+  overflow: visible;
+}
+.atlas :global(#b-diagram) :global(.b-core),
+.atlas :global(#b-diagram)[data-moving] :global(.b-core) {
+  pointer-events: none;
+  display: block;
+}
+.atlas :global(#b-diagram) :global(.b-picks) {
+  position: absolute;
+  left: 8.5%;
+  width: 32%;
+  inset-block: 0;
+  pointer-events: none;
+}
+.atlas :global(#b-diagram) :global(.b-hit),
+.atlas :global(#b-diagram)[data-moving] :global(.b-hit) {
+  position: absolute;
+  inset-inline: 6% 3%;
+  pointer-events: auto;
+}
+.atlas :global(#b-diagram) :global(.b-layer),
+.atlas :global(#b-diagram)[data-moving] :global(.b-layer) {
+  pointer-events: auto;
+}
+.atlas :global(#b-diagram) [hidden] {
+  display: none;
+}
+.atlas :global(#b-diagram) :global(.b-tick) {
+  opacity: 1;
+  pointer-events: none;
+}
+.atlas :global(#b-diagram)[data-moving] {
+  overflow: visible;
+}
+.atlas :global(#b-diagram) :global(.b-connect) {
+  overflow: hidden;
+}
+.atlas :global(.b-exhibit) {
+  align-items: start;
+}
+.atlas :global(.b-copy) {
+  align-self: center;
+}
+.atlas :global(.b-plate) {
+  align-self: start;
+}
+@media (min-width: 781px) {
+  .atlas :global(#b-diagram) :global(.b-picks) {
+    left: 16%;
+    width: 31%;
+  }
+}
+@media (max-width: 390px) {
+  .atlas :global(#b-diagram) :global(.b-picks) {
+    left: 15%;
+    width: 28%;
+  }
+}
+@media (min-width: 1000px) {
+  .atlas :global(.b-exhibit),
+  .atlas[data-current=''] :global(.b-exhibit) {
+    min-height: min(65vh, 680px);
+  }
+  .atlas :global(.b-plate) {
+    padding-top: clamp(0px, calc((65vh - 465px) / 2), 79px);
+  }
+}
+@media (max-width: 780px) {
+  .atlas :global(.b-copy) {
+    width: 100%;
+    min-height: var(--copy-height, 0);
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .atlas :global(.b-range) small {
+    display: inline-block;
+    margin: 0 0 0 0.65em;
+  }
+  .atlas :global(.b-copy) :global(.b-note) {
+    margin-bottom: 0;
+  }
+}
+.atlas {
+  width: min(1200px, 100% - var(--gutter) * 2);
+  margin-inline: auto;
+}
+.atlas :is(button:enabled, summary) {
+  cursor: pointer;
+}
+.atlas [hidden] {
+  display: none;
+}
+
+.atlas :global(.b-plate) {
+  overflow-anchor: none;
+}
+.atlas i[lang='la'] {
+  font: italic 450 0.97em/1.35 var(--serif);
+  overflow-wrap: anywhere;
+}
+.atlas :is(:global(.b-note), :global(.b-event) p) a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
+  text-underline-offset: 0.2em;
+}
+.atlas :is(:global(.b-note), :global(.b-event) p) a:is(:hover, :focus-visible) {
+  color: var(--amber);
+}
+.atlas :global(#b-diagram) :global(.b-layer)[aria-current='true'] strong {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

@@ -5,12 +5,15 @@ import { Link } from '@/i18n/navigation';
 
 import type { RecordData } from './model';
 import { Jump, navigate, useSection } from './navigation';
+import { periodHref } from './period-navigation';
 import { labels, number, relation, shortName, valid } from './science';
 import { styles } from './styles';
 
 interface StageScaleProps extends RecordData {
   preview?: boolean;
 }
+const mesozoicPeriodPattern = / (Triassic|Jurassic|Cretaceous)$/;
+
 export function StageScale({ data, locale, vocabulary, context, preview }: StageScaleProps) {
   const t = useTranslations('Genus');
   const { params } = useSection();
@@ -177,6 +180,7 @@ export function StageScale({ data, locale, vocabulary, context, preview }: Stage
     );
   }
 
+  const selectedPeriod = selected?.epoch.match(mesozoicPeriodPattern)?.[1];
   const periodName = stages.every((s) => s.periodName === selected?.periodName)
     ? selected?.periodName
     : undefined;
@@ -204,8 +208,26 @@ export function StageScale({ data, locale, vocabulary, context, preview }: Stage
         </>
       )}
       {scale && selected && (
-        <strong className={styles.hint}>
-          {[periodName, labels([selected.epoch], vocabulary, 'epochs')].filter(Boolean).join(' / ')}
+        <strong className="mb-4 block text-sm text-muted-foreground">
+          {selectedPeriod ? (
+            <>
+              <Link
+                href={periodHref(selectedPeriod)}
+                className="underline underline-offset-4 hover:text-brand-text"
+              >
+                {selected.periodName ?? selectedPeriod}
+              </Link>
+              {' / '}
+              <Link
+                href={periodHref(selected.epoch)}
+                className="underline underline-offset-4 hover:text-brand-text"
+              >
+                {labels([selected.epoch], vocabulary, 'epochs')}
+              </Link>
+            </>
+          ) : (
+            labels([selected.epoch], vocabulary, 'epochs')
+          )}
         </strong>
       )}
       <div ref={viewport} className={styles.scroll}>
@@ -339,7 +361,19 @@ export function StageScale({ data, locale, vocabulary, context, preview }: Stage
             </button>
           </div>
           <div aria-live="polite">
-            <strong>{stageName(selected.key)}</strong>　
+            <strong>
+              {selectedPeriod ? (
+                <Link
+                  href={periodHref(selected.key)}
+                  className="underline underline-offset-4 hover:text-brand-text"
+                >
+                  {stageName(selected.key)}
+                </Link>
+              ) : (
+                stageName(selected.key)
+              )}
+            </strong>
+            　
             <small>
               {number(selected.fromMa, locale)}–{number(selected.toMa, locale)} {t('ma')}
             </small>

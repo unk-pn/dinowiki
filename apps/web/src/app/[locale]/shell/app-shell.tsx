@@ -17,7 +17,6 @@ interface AppShellProps {
 export async function AppShell({ locale, preview = false, children }: AppShellProps) {
   const t = await getTranslations({ locale, namespace: 'Shell' });
   const future = [
-    { icon: 'periods', anchor: '#geometry' },
     { icon: 'map', anchor: '#controls' },
     { icon: 'comparison', anchor: '#feedback' },
   ] as const;
@@ -37,13 +36,16 @@ export async function AppShell({ locale, preview = false, children }: AppShellPr
       label: preview ? t('preview.evolution') : t('evolution'),
       icon: 'evolution',
     },
-    ...(process.env.NODE_ENV === 'development'
-      ? future.map(({ icon, anchor }) => ({
-          ...(preview && { href: anchor }),
-          label: preview ? t(`preview.${icon}`) : t(icon),
-          icon,
-        }))
-      : []),
+    {
+      icon: 'periods',
+      href: preview ? '#geometry' : getPathname({ locale, href: '/periods' }),
+      label: preview ? t('preview.periods') : t('periods'),
+    },
+    ...future.map(({ icon, anchor }) => ({
+      ...(preview && { href: anchor }),
+      label: preview ? t(`preview.${icon}`) : t(icon),
+      icon,
+    })),
   ] as const;
   return (
     <Shell
