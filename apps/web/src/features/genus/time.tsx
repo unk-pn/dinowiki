@@ -177,6 +177,7 @@ export function StageScale({ data, locale, vocabulary, context, preview }: Stage
     );
   }
 
+  const selectedPeriod = selected?.epoch.match(/ (Triassic|Jurassic|Cretaceous)$/)?.[1];
   const periodName = stages.every((s) => s.periodName === selected?.periodName)
     ? selected?.periodName
     : undefined;
@@ -204,8 +205,26 @@ export function StageScale({ data, locale, vocabulary, context, preview }: Stage
         </>
       )}
       {scale && selected && (
-        <strong className={styles.hint}>
-          {[periodName, labels([selected.epoch], vocabulary, 'epochs')].filter(Boolean).join(' / ')}
+        <strong className="block text-sm text-muted-foreground">
+          {selectedPeriod ? (
+            <>
+              <Link
+                href={'/periods#layer=' + selectedPeriod}
+                className="underline underline-offset-4 hover:text-brand-text"
+              >
+                {selected.periodName ?? selectedPeriod}
+              </Link>
+              {' / '}
+              <Link
+                href={'/periods#layer=' + encodeURIComponent(selected.epoch)}
+                className="underline underline-offset-4 hover:text-brand-text"
+              >
+                {labels([selected.epoch], vocabulary, 'epochs')}
+              </Link>
+            </>
+          ) : (
+            labels([selected.epoch], vocabulary, 'epochs')
+          )}
         </strong>
       )}
       <div ref={viewport} className={styles.scroll}>
@@ -339,7 +358,19 @@ export function StageScale({ data, locale, vocabulary, context, preview }: Stage
             </button>
           </div>
           <div aria-live="polite">
-            <strong>{stageName(selected.key)}</strong>　
+            <strong>
+              {selectedPeriod ? (
+                <Link
+                  href={'/periods#layer=' + encodeURIComponent(selected.key)}
+                  className="underline underline-offset-4 hover:text-brand-text"
+                >
+                  {stageName(selected.key)}
+                </Link>
+              ) : (
+                stageName(selected.key)
+              )}
+            </strong>
+            　
             <small>
               {number(selected.fromMa, locale)}–{number(selected.toMa, locale)} {t('ma')}
             </small>

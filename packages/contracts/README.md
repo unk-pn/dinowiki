@@ -167,3 +167,5 @@ The [HTTP tests](../../apps/api/paleo/routes.test.ts) exercise these endpoints. 
 ### Taxon search
 
 `GET /api/paleo/taxa?lang=ru&q=Theropoda` returns a `TaxaResponse` with total genus and clade counts under Dinosauria and up to ten matching nodes. Each path includes both Dinosauria and the hit. Exact matches precede prefixes and substrings. Blank or repeated q and unsupported languages return 400.
+
+- `GET /api/paleo/periods?lang=ru` returns PeriodsData. Interval IDs are stable across languages. Each genus maps interval IDs to counts of distinct species records with explicit epoch or stage links, propagated to ancestors. Editorial events carry separate source links.

@@ -19,6 +19,7 @@
     "toDark": "Switch to dark theme"
   },
   "Shell": {
+    "breadcrumbs": "Breadcrumbs",
     "home": "Home",
     "catalog": "Catalogue",
     "evolution": "Evolution",
@@ -187,5 +188,38 @@
     "genus": "Genus",
     "clade": "Clade",
     "path": "Classification path"
+  },
+  "Periods": {
+    "title": "Geological periods",
+    "overview": "A section through time",
+    "era": "Mesozoic",
+    "eraLong": "Mesozoic Era",
+    "intro": "Almost 186 million years separate the start of the Triassic from the end of the Cretaceous, the longest of the three periods.",
+    "period": "Period",
+    "epoch": "Epoch",
+    "stage": "Stage",
+    "choosePeriod": "Select a period in the section",
+    "chooseEpoch": "Select an epoch in the section",
+    "chooseStage": "Select a stage in the section",
+    "adjacent": "Select a neighbouring stage",
+    "age": "million years ago",
+    "duration": "Duration: {years} million years",
+    "caption": "Younger intervals are above older ones. Layer height represents duration, not rock thickness.",
+    "position": "Position in time",
+    "events": "Events",
+    "missing": "No separate event is listed for this interval.",
+    "fauna": "Dinosaurs",
+    "evidence": "Counts refer to species records. Shared time intervals do not establish that animals met.",
+    "filter": "Find a genus in this interval…",
+    "empty": "No matches in this interval.",
+    "none": "No matching species records for this interval.",
+    "more": "Show {n} more",
+    "counts": "{n, plural, one {# genus} other {# genera}}",
+    "records": "{n, plural, one {# record} other {# records}}",
+    "retry": "Retry",
+    "error": "Could not load the timescale.",
+    "loading": "Loading timescale…",
+    "subdivisions": "Open Paleo subdivisions: {names}.",
+    "assigned": "Open Paleo assigns species records to this stage."
   }
 }
