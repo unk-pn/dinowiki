@@ -5,6 +5,8 @@ import { events } from '../data/locales/events';
 import { names, notes } from '../data/locales/ru/periods';
 import type { loadPaleo } from './load';
 
+const epochQualifierPattern = /^(Early|Middle|Late) /;
+
 export function projectPeriods(paleo: Awaited<ReturnType<typeof loadPaleo>>, lang: PaleoLanguage) {
   const units = new Map<string, Interval>();
 
@@ -22,7 +24,7 @@ export function projectPeriods(paleo: Awaited<ReturnType<typeof loadPaleo>>, lan
     ([, a], [, b]) => b.from_ma - a.from_ma
   )) {
     const epoch = s.period,
-      period = epoch.replace(/^(Early|Middle|Late) /, '');
+      period = epoch.replace(epochQualifierPattern, '');
     if (!['Triassic', 'Jurassic', 'Cretaceous'].includes(period)) continue;
     const ages = { period, older: s.from_ma, younger: s.to_ma };
     add({ ...ages, id: period, parent: null, kind: 'period', name: period });

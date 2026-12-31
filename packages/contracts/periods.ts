@@ -1,4 +1,5 @@
 import { z } from 'zod';
+
 const interval = z.strictObject({
   note: z.string().optional(),
   id: z.string(),
@@ -9,6 +10,7 @@ const interval = z.strictObject({
   older: z.number(),
   younger: z.number(),
 });
+
 export const periodsSchema = z.strictObject({
   events: z.array(
     z.strictObject({
@@ -28,5 +30,7 @@ export const periodsSchema = z.strictObject({
     })
   ),
 });
+
 export type PeriodsData = z.infer<typeof periodsSchema>;
+
 export type Interval = z.infer<typeof interval>;

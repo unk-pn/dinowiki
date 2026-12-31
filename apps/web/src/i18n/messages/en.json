@@ -213,7 +213,6 @@
     "filter": "Find a genus in this interval…",
     "empty": "No matches in this interval.",
     "none": "No matching species records for this interval.",
-    "more": "Show {n} more",
     "counts": "{n, plural, one {# genus} other {# genera}}",
     "records": "{n, plural, one {# record} other {# records}}",
     "retry": "Retry",

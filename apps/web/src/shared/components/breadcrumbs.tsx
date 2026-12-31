@@ -7,12 +7,16 @@ interface BreadcrumbsProps {
   current: string;
   id?: string;
 }
+
+const actionClass =
+  'font-medium text-foreground underline underline-offset-4 hover:text-brand-text focus-visible:text-brand-text';
+
 export function Breadcrumbs({ label, items, current, id, onSelect }: BreadcrumbsProps) {
   return (
     <nav
       id={id}
       aria-label={label}
-      className="caption flex min-h-6 flex-wrap items-center gap-x-[1em] text-muted-foreground [&_a:hover]:text-foreground [&_a:hover]:underline [&_button:hover]:text-foreground [&_button:hover]:underline"
+      className="caption flex min-h-6 flex-wrap items-center gap-x-[1em] text-muted-foreground"
     >
       {items.map((item) => (
         <span
@@ -20,9 +24,11 @@ export function Breadcrumbs({ label, items, current, id, onSelect }: Breadcrumbs
           key={'href' in item ? item.href : item.value}
         >
           {'href' in item ? (
-            <Link href={item.href}>{item.label}</Link>
+            <Link className={actionClass} href={item.href}>
+              {item.label}
+            </Link>
           ) : (
-            <button type="button" onClick={() => onSelect?.(item.value)}>
+            <button className={actionClass} type="button" onClick={() => onSelect?.(item.value)}>
               {item.label}
             </button>
           )}

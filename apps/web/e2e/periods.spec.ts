@@ -52,6 +52,64 @@ test('language, disclosures and genus links retain geological context', async ({
   await page.locator('summary').last().click();
   await page.locator('.b-filter').fill('Tyrannosaurus');
   await page.locator('.b-row').first().click();
-  await page.locator('dd a[href$="#layer=Maastrichtian"]').first().click();
+  await page.locator('dd a[href$="layer=Maastrichtian"]').first().click();
   await expect(page.locator('#b-heading')).toHaveText('Maastrichtian');
+});
+
+test('interval search spans pages and resets the current page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await ready(page, '/ru/periods#layer=Cretaceous');
+  await expect(page.locator('#b-heading')).toHaveText('Мел');
+  const disclosure = page.locator('details').last();
+  await disclosure.locator('summary').press('Enter');
+  const rows = disclosure.locator('.b-row');
+  await expect(rows).toHaveCount(12);
+  const first = await rows.first().innerText();
+  await disclosure.getByRole('button', { name: 'Далее' }).click();
+  await expect(rows.first()).toBeFocused();
+  await expect(rows.first()).not.toHaveText(first);
+  await expect(disclosure.getByRole('status')).toContainText('Страница 2');
+  await disclosure.getByRole('searchbox').fill('тираннозавр');
+  await expect(rows).toHaveCount(1);
+  await expect(rows.first()).toContainText('Tyrannosaurus');
+  await disclosure.getByRole('button', { name: 'Очистить поиск' }).click();
+  await expect(disclosure.getByRole('searchbox')).toBeFocused();
+  await expect(disclosure.getByRole('searchbox')).toHaveValue('');
+  await expect(disclosure.getByRole('status')).toContainText('Страница 1 ');
+  await expect(disclosure.getByRole('button', { name: 'Назад' })).toBeDisabled();
+  await disclosure.locator('summary').press('Space');
+  await expect(disclosure).not.toHaveAttribute('open', '');
+});
+
+test('genus navigation zooms once and opening the long list keeps its summary in view', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await ready(page, '/ru/catalog/Achelousaurus');
+  await page.locator('dd a[href$="layer=Campanian"]').first().click();
+  const diagram = page.locator('#b-diagram');
+  await expect(diagram).toHaveAttribute('data-moving', 'in');
+  // The marker alone can disappear before the first painted frame.
+  const positions = await diagram.evaluate(async (box) => {
+    const samples = new Set<string>();
+    while (box.hasAttribute('data-moving')) {
+      await new Promise(requestAnimationFrame);
+      const visible = box.querySelectorAll<HTMLElement>('.b-layer:not([hidden])');
+      if (visible.length) samples.add(Array.from(visible, (node) => node.style.top).join(','));
+    }
+    return samples.size;
+  });
+  expect(positions).toBeGreaterThan(2);
+  await expect(diagram).not.toHaveAttribute('data-moving', 'in');
+  await expect(page).toHaveURL(/\/ru\/periods#layer=Campanian$/);
+  const details = page.locator('details').last();
+  const summary = details.locator('summary');
+  await summary.click();
+  await expect(details).toHaveAttribute('data-closing', 'false');
+  await expect(details).not.toHaveAttribute('data-closing', 'false');
+  await expect(summary).toBeInViewport({ ratio: 1 });
+  await expect(details.getByRole('searchbox')).toBeInViewport({ ratio: 1 });
+  await summary.click();
+  await expect(details).toHaveAttribute('data-closing', 'true');
+  await expect(details).not.toHaveAttribute('open', '');
 });

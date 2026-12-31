@@ -8,6 +8,7 @@ import { getGenusImagery } from '@/shared/lib/genus-imagery';
 
 import { GenusFigure } from './genus-figure';
 import type { RecordData } from './model';
+import { periodHref } from './period-navigation';
 import { labels, range } from './science';
 import { styles } from './styles';
 
@@ -106,7 +107,7 @@ export function GenusHero({ data, locale, vocabulary, context }: RecordData) {
                     {index > 0 ? ', ' : null}
                     <Link
                       className="underline underline-offset-4 hover:text-brand-text"
-                      href={'/periods#layer=' + encodeURIComponent(key)}
+                      href={periodHref(key)}
                     >
                       {labels([key], vocabulary, stages ? 'stages' : 'epochs')}
                     </Link>

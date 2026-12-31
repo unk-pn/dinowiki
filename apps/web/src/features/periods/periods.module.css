@@ -1,18 +1,14 @@
 .atlas {
   --bg: var(--background);
   --fg: var(--foreground);
-  --muted: var(--muted-foreground);
   --line: var(--border);
   --amber: var(--brand-text);
-}
-.atlas {
   --gutter: clamp(16px, 4.2vw, 56px);
   --serif: var(--font-serif);
   --sans: var(--font-sans);
   --tri: #9552a4;
   --jur: #208fac;
   --cre: #62963b;
-  --dw-h: 60px;
 }
 :global(.dark) .atlas {
   --tri: #be8cc9;
@@ -20,9 +16,6 @@
   --cre: #a3c977;
 }
 .atlas {
-  --core: 44%;
-  --edge: 58%;
-  --leader: 9%;
   padding: clamp(48px, 8vh, 94px) 0 clamp(48px, 8vh, 96px);
   color: var(--fg);
 }
@@ -52,13 +45,13 @@
 }
 .atlas :global(.b-range) small {
   display: block;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 13px;
   margin-top: 3px;
 }
 .atlas :global(.b-note) {
   margin-top: 24px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   max-width: 36ch;
   font-size: clamp(16px, 1.38vw, 19px);
   line-height: 1.55;
@@ -90,7 +83,7 @@
   gap: 1em;
   justify-content: space-between;
   margin-bottom: 19px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 12px;
   letter-spacing: 0.02em;
 }
@@ -102,9 +95,6 @@
   position: relative;
   isolation: isolate;
   width: 100%;
-  --paper: var(--bg);
-  --ink: color-mix(in srgb, var(--fg) 62%, var(--mineral));
-  --mix: 40%;
 }
 .atlas :global(#b-diagram) :global(.b-core) {
   position: absolute;
@@ -128,7 +118,7 @@
   transform: translateY(-50%);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .atlas :global(#b-diagram) :global(.b-tick):after {
   content: '';
@@ -162,7 +152,7 @@
 .atlas :global(#b-diagram) :global(.b-layer):after {
   content: '›';
   font: 400 18px var(--sans);
-  color: var(--muted);
+  color: var(--muted-foreground);
   transition: transform 0.15s;
 }
 .atlas :global(#b-diagram) :global(.b-layer)[aria-current='true'],
@@ -175,12 +165,13 @@
 }
 .atlas :global(.b-plate) figcaption {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--muted-foreground);
   margin: 23px 0 0 9%;
   max-width: 45ch;
   line-height: 1.45;
 }
 .atlas :global(#b-details):not(:empty) {
+  overflow-anchor: none;
   border-top: 1px solid var(--line);
   margin-top: clamp(35px, 6vh, 70px);
 }
@@ -190,7 +181,7 @@
 .atlas :global(#b-details) summary {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 1em;
   cursor: pointer;
   padding: 18px 2px;
@@ -198,25 +189,10 @@
   letter-spacing: -0.035em;
   list-style: none;
 }
-.atlas :global(#b-details) summary::-webkit-details-marker {
-  display: none;
-}
-.atlas :global(#b-details) summary:after {
-  content: '⌄';
-  font: 400 19px var(--sans);
-  color: var(--muted);
-  transition: transform 0.2s;
-}
-.atlas :global(#b-details) details[open] summary:after {
-  transform: rotate(180deg);
-}
-.atlas :global(#b-details) summary span {
-  flex: 1;
-}
 .atlas :global(#b-details) summary small {
   font: 500 13px var(--sans);
   letter-spacing: 0;
-  color: var(--muted);
+  color: var(--muted-foreground);
 }
 .atlas :global(#b-details) :global(.b-inside) {
   padding: 0 2px 25px;
@@ -232,30 +208,36 @@
 }
 .atlas :global(#b-details) :global(.b-event) p,
 .atlas :global(#b-details) :global(.b-evidence) {
-  color: var(--muted);
+  color: var(--muted-foreground);
   line-height: 1.55;
   font-size: 15px;
 }
-.atlas :global(#b-details) :global(.b-event) a,
+.atlas :global(#b-details) :global(.b-event) > a,
 .atlas :global(#b-details) :global(.b-link) {
-  color: var(--amber);
+  color: var(--fg);
   font-size: 14px;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: 0.2em;
+  transition: color 150ms ease;
 }
-.atlas :global(#b-details) :global(.b-filter) {
+.atlas :global(#b-details) :global(.b-event) > a:is(:hover, :focus-visible),
+.atlas :global(#b-details) :global(.b-link):is(:hover, :focus-visible) {
+  color: var(--amber);
+}
+.atlas :global(#b-details) :global(.b-search) {
+  display: block;
   width: min(100%, 400px);
-  background: transparent;
-  color: var(--fg);
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-  padding: 10px 0;
-  margin: 13px 0;
+  margin: 15px 0;
+}
+.atlas :global(#b-details) :global(.b-filter):focus-visible {
+  outline-offset: 0;
+  outline-width: 2px;
+  border-color: var(--ring);
 }
 .atlas :global(#b-details) :global(.b-row) {
   color: var(--fg);
   transition: color 150ms ease;
+  scroll-margin-top: 6rem;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -274,13 +256,10 @@
   font: italic 20px var(--serif);
 }
 .atlas :global(#b-details) :global(.b-row) span {
-  color: var(--muted);
+  color: var(--muted-foreground);
   font-size: 13px;
 }
-.atlas :global(#b-details) :global(.b-more) {
-  color: var(--amber);
-  margin-top: 12px;
-}
+
 @media (min-width: 1000px) {
   .atlas[data-current=''] :global(.b-exhibit) {
     min-height: min(65vh, 680px);
@@ -346,20 +325,13 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .atlas * {
-    transition: none !important;
-    animation: none !important;
+  .atlas :global(#b-diagram) :global(.b-layer),
+  .atlas :global(#b-diagram) :global(.b-layer)::after,
+  .atlas :global(#b-details) :global(.b-event) > a,
+  .atlas :global(#b-details) :global(.b-link),
+  .atlas :global(#b-details) :global(.b-row) {
+    transition: none;
   }
-}
-.atlas :global(#b-diagram) :global(.b-surface) {
-  --ink: color-mix(in srgb, var(--fg) 68%, var(--mineral));
-  cursor: pointer;
-}
-.atlas :global(#b-diagram) :global(.b-surface):hover {
-  --face: color-mix(in srgb, var(--mineral) 65%, var(--paper));
-}
-.atlas :global(#b-diagram) :global(.b-highlight) {
-  stroke-opacity: 0.48;
 }
 @media (min-width: 781px) {
   .atlas :global(#b-diagram) :global(.b-core) {
@@ -386,9 +358,7 @@
 .atlas :global(#b-details) :global(.b-row) span {
   flex-shrink: 0;
 }
-.atlas :global(#b-details) :global(.b-more) {
-  min-height: 44px;
-}
+
 /* One specimen canvas; date labels use plain CSS pixels, never the lens transform. */
 .atlas :global(#b-diagram) {
   overflow: visible;
@@ -416,7 +386,7 @@
   pointer-events: auto;
 }
 .atlas :global(#b-diagram) [hidden] {
-  display: none !important;
+  display: none;
 }
 .atlas :global(#b-diagram) :global(.b-tick) {
   opacity: 1;
@@ -479,15 +449,13 @@
   width: min(1200px, 100% - var(--gutter) * 2);
   margin-inline: auto;
 }
-.atlas :is(button, summary) {
+.atlas :is(button:enabled, summary) {
   cursor: pointer;
 }
 .atlas [hidden] {
   display: none;
 }
-.atlas a {
-  color: var(--amber);
-}
+
 .atlas :global(.b-plate) {
   overflow-anchor: none;
 }
@@ -496,12 +464,12 @@
   overflow-wrap: anywhere;
 }
 .atlas :is(:global(.b-note), :global(.b-event) p) a {
-  color: inherit;
+  color: var(--fg);
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--muted) 55%, transparent);
+  text-decoration-color: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
   text-underline-offset: 0.2em;
 }
-.atlas :is(:global(.b-note), :global(.b-event) p) a:hover {
+.atlas :is(:global(.b-note), :global(.b-event) p) a:is(:hover, :focus-visible) {
   color: var(--amber);
 }
 .atlas :global(#b-diagram) :global(.b-layer)[aria-current='true'] strong {
