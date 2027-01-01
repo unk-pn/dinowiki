@@ -1,6 +1,6 @@
 {
   "Preview": {
-    "heading": "DinoWiki preview",
+    "heading": "Dinosaur of the day",
     "language": "Language",
     "loading": "Loading {genus}…",
     "refresh": "Refresh data",
@@ -215,5 +215,22 @@
     "prev": "Previous",
     "next": "Next",
     "page": "Page {page} of {totalPages}"
+  },
+  "Home": {
+    "today": "Dinosaur of the day",
+    "open": "Explore this genus",
+    "about": "About DinoWiki",
+    "landscape": "Brightness and contrast are adjusted for the homepage landscape. The AI-generated landscape does not depict a specific fossil site.",
+    "one": "Sometimes a single tooth is all that remains of a dinosaur.",
+    "two": "Its shape can offer clues to what the animal ate.",
+    "three": "DinoWiki brings fossil records and scientific publications together.",
+    "four": "Explore the evolutionary tree to see how genera are related.",
+    "explore": "Explore DinoWiki",
+    "catalog": "Find a genus by name",
+    "evolution": "Trace the relationships between dinosaurs",
+    "news": "Palaeontology news",
+    "predator": "Researchers describe a short-armed predator, Vividavenatrix pandonyx",
+    "raptor": "Researchers propose four distinct species of Velociraptor",
+    "skull": "Smithsonian acquires a nearly complete ankylosaur skull"
   }
 }

@@ -13,6 +13,7 @@ for (const locale of ['en', 'ru'] as const) {
       const { render, cleanup } = await import('@testing-library/react/pure');
       const { NextIntlClientProvider } = await import('next-intl');
       const { QueryClient, QueryClientProvider } = await import('@tanstack/react-query');
+      const { TooltipProvider } = await import('@/shared/components/ui/tooltip');
       const { DinoPreview } = await import('./dino-preview');
       const client = new QueryClient({
         defaultOptions: { queries: { retry: false, gcTime: Infinity } },
@@ -33,7 +34,9 @@ for (const locale of ['en', 'ru'] as const) {
       const view = render(
         <NextIntlClientProvider locale={locale} messages={locale === 'en' ? en : ru} timeZone="UTC">
           <QueryClientProvider client={client}>
-            <DinoPreview locale={locale} genus={genus} />
+            <TooltipProvider>
+              <DinoPreview locale={locale} genus={genus} />
+            </TooltipProvider>
           </QueryClientProvider>
         </NextIntlClientProvider>
       );

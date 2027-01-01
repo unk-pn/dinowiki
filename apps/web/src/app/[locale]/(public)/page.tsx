@@ -7,20 +7,17 @@ import { Suspense } from 'react';
 
 import type { PaleoLanguage } from '@dinowiki/contracts';
 
+import { DailyFeature, dailyGenus, DinoPreview, HomeSections } from '@/features/home';
 import { routing } from '@/i18n/routing';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 import { getQueryClient } from '@/shared/lib/query-client';
 
-import { DinoPreview } from '../dino-preview';
-
-const genus = 'Therizinosaurus';
-
 interface PreviewProps {
   locale: PaleoLanguage;
+  genus: string;
 }
 
-async function Preview({ locale }: PreviewProps) {
-  await connection();
+async function Preview({ locale, genus }: PreviewProps) {
   const queryClient = getQueryClient();
   await queryClient.prefetchQuery(paleoQueries.genus(genus, locale));
 
@@ -40,25 +37,48 @@ export async function generateMetadata({
   return { title: t('home') + ' – DinoWiki' };
 }
 
-export default async function PreviewPage({ params }: PageProps<'/[locale]'>) {
+export default async function HomePage({ params, searchParams }: PageProps<'/[locale]'>) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'Preview' });
 
   return (
-    <article className="mx-auto flex w-full max-w-186 flex-col gap-8 px-5 py-10 sm:px-8 sm:py-14">
-      <header className="flex flex-col gap-5 border-b pb-5">
-        <h1 className="heading-m">{t('heading')}</h1>
-      </header>
+    <>
       <Suspense
         fallback={
-          <p role="status" className="text-sm text-muted-foreground">
-            {t('loading', { genus })}
+          <p className="p-6 text-center" role="status">
+            {t('heading')}
           </p>
         }
       >
-        <Preview locale={locale} />
+        <Today locale={locale} searchParams={searchParams} />
       </Suspense>
-    </article>
+      <HomeSections locale={locale} />
+    </>
+  );
+}
+
+interface TodayProps {
+  locale: PaleoLanguage;
+  searchParams: PageProps<'/[locale]'>['searchParams'];
+}
+
+async function Today({ locale, searchParams }: TodayProps) {
+  await connection();
+  const preview = process.env.NODE_ENV === 'development' && (await searchParams).previewDate;
+  const now =
+    typeof preview === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(preview) &&
+    Number.isFinite(Date.parse(preview))
+      ? new Date(preview)
+      : new Date();
+  const genus = dailyGenus(now);
+  const t = await getTranslations({ locale, namespace: 'Preview' });
+  return (
+    <DailyFeature locale={locale} date={now.toISOString().slice(0, 10)} genus={genus}>
+      <Suspense fallback={<p role="status">{t('loading', { genus })}</p>}>
+        <Preview locale={locale} genus={genus} />
+      </Suspense>
+    </DailyFeature>
   );
 }

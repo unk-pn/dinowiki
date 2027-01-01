@@ -1,12 +1,12 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { CircleAlert } from 'lucide-react';
+import { CircleAlert, RefreshCw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 import type { PaleoLanguage } from '@dinowiki/contracts';
 
-import { Button } from '@/shared/components/ui/button';
+import { IconButton } from '@/shared/components/ui/icon-button';
 import { PaleoConfigurationError, PaleoHttpError } from '@/shared/lib/paleo-api';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 
@@ -31,23 +31,16 @@ export function DinoPreview({ genus, locale }: DinoPreviewProps) {
   }
 
   return (
-    <section className="flex flex-col items-start gap-5">
+    <div>
+      <h1>{data?.displayName || genus}</h1>
+      {data?.displayName && data.displayName !== genus && <i>{genus}</i>}
       {data && (
-        <div className="flex flex-col gap-3">
-          <h2 className="display-s">
-            {!data.displayName || data.displayName === data.genus ? (
-              <i>{data.genus}</i>
-            ) : (
-              data.displayName
-            )}
-          </h2>
-          {data.displayName && data.displayName !== data.genus && (
-            <p className="text-sm text-muted-foreground">
-              <i>{data.genus}</i>
-            </p>
-          )}
-          <p className="body-m reading whitespace-pre-line">{data.description}</p>
-        </div>
+        <p className="whitespace-pre-line">
+          {new Intl.Segmenter(locale, { granularity: 'sentence' })
+            .segment(data.description)
+            .containing(0)
+            ?.segment.trim()}
+        </p>
       )}
       {error && (
         <p role="alert" className="body-s flex items-start gap-2">
@@ -57,15 +50,14 @@ export function DinoPreview({ genus, locale }: DinoPreviewProps) {
             : t(`errors.${errorKey}`, { genus })}
         </p>
       )}
-      <Button
-        type="button"
-        variant="outline"
+      <IconButton
+        label={isFetching ? t('refreshing') : t('refresh')}
         disabled={isFetching}
         aria-busy={isFetching}
         onClick={() => void refetch({ cancelRefetch: false })}
       >
-        {isFetching ? t('refreshing') : t('refresh')}
-      </Button>
-    </section>
+        <RefreshCw size={14} />
+      </IconButton>
+    </div>
   );
 }

@@ -63,11 +63,13 @@ for (const locale of ['en', 'ru']) {
   test('retains preview on failed refresh in ' + locale, async ({ page }) => {
     await ready(page, '/' + locale);
     const article = page.getByRole('article');
+    const genus = await article.getAttribute('data-genus');
+    if (!genus) throw new Error('Missing daily genus');
     const description = article.locator('p.whitespace-pre-line');
     await expect(description).toBeVisible();
     const text = await description.innerText();
     await page.route(
-      '**/genera/Therizinosaurus?lang=' + locale,
+      '**/genera/' + genus + '?lang=' + locale,
       (route) =>
         route.fulfill({
           status: 404,
@@ -75,14 +77,16 @@ for (const locale of ['en', 'ru']) {
         }),
       { times: 1 }
     );
-    const refresh = article.getByRole('button');
+    const refresh = article.getByRole('button', {
+      name: locale === 'ru' ? 'Обновить данные' : 'Refresh data',
+    });
     await refresh.click();
-    await expect(article.getByRole('alert')).toContainText('Therizinosaurus');
+    await expect(article.getByRole('alert')).toContainText(genus);
     await expect(description).toHaveText(text);
     await refresh.click();
     await expect(article.getByRole('alert')).toHaveCount(0);
     await page.route(
-      '**/genera/Therizinosaurus?lang=' + locale,
+      '**/genera/' + genus + '?lang=' + locale,
       (route) => route.fulfill({ json: { internal: 'private-marker' } }),
       { times: 1 }
     );

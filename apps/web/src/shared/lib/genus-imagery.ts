@@ -1,5 +1,7 @@
 import { genusImagery, rights, speciesImagery } from './illustrations';
 
+export const illustratedGenera = Object.freeze(Object.keys(genusImagery).sort());
+
 export function getSpeciesImagery(genus: string, name: string) {
   const main = getGenusImagery(genus);
   return main?.species === name ? main : lookup(name, speciesImagery);
