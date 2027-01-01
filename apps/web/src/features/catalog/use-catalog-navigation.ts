@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import {
+  type ComponentProps,
   type MouseEvent as ReactMouseEvent,
   useEffect,
   useEffectEvent,
@@ -215,36 +216,41 @@ export function useCatalogNavigation({ locale, initial }: CatalogNavigationOptio
     navigate(next, false, 'page');
   }
 
-  function clear() {
-    search.current?.focus();
-    change('');
+  function startComposition() {
+    composing.current = true;
+    clearTimeout(timer.current);
   }
+  const searchProps = {
+    ref: search,
+    value: draft,
+    onChange: (event) => change(event.currentTarget.value),
+    onCompositionStart: startComposition,
+    onCompositionUpdate: startComposition,
+    onInputCapture({ nativeEvent }) {
+      if ('isComposing' in nativeEvent && nativeEvent.isComposing === true) startComposition();
+    },
+    onCompositionEnd(event) {
+      composing.current = false;
+      change(event.currentTarget.value);
+    },
+    onBlur() {
+      editing.current = false;
+    },
+  } satisfies ComponentProps<'input'>;
+
   return {
     path,
     visible,
     query,
     heading,
-    search,
-    draft,
-    change,
-    clear,
+    searchProps,
+    clear: () => change(''),
     paginate,
     submit() {
       if (!composing.current) {
         apply(draft);
         editing.current = false;
       }
-    },
-    startComposition() {
-      composing.current = true;
-      clearTimeout(timer.current);
-    },
-    endComposition(value: string) {
-      composing.current = false;
-      change(value);
-    },
-    finishEditing() {
-      editing.current = false;
     },
   };
 }

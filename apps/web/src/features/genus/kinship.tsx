@@ -4,7 +4,6 @@ import { useLayoutEffect, useRef } from 'react';
 
 import type { Branch, BranchNode, PaleoLanguage } from '@dinowiki/contracts';
 
-import { Link } from '@/i18n/navigation';
 import { GenusLink } from '@/shared/components/paleo/genus-link';
 import { Disclosure } from '@/shared/components/ui/disclosure';
 import { RetryButton } from '@/shared/components/ui/retry-button';
@@ -244,13 +243,11 @@ export function Kinship({ data, context, locale, vocabulary, preview }: KinshipP
         <h2 className={styles.treeTitle} tabIndex={-1} ref={heading}>
           {t('treeTitle')}
         </h2>
-        <TextLink asChild>
-          <Link
-            className={styles.treeLink}
-            href={'/evolution?genus=' + encodeURIComponent(data.genus)}
-          >
-            {t('openTree')}
-          </Link>
+        <TextLink
+          className={styles.treeLink}
+          href={'/evolution?genus=' + encodeURIComponent(data.genus)}
+        >
+          {t('openTree')}
         </TextLink>
       </div>
       <div className={styles.path}>

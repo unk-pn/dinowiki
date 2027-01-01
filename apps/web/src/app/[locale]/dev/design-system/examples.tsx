@@ -46,16 +46,13 @@ const work = getGenusImagery(genus);
 export function Examples() {
   const t = useTranslations('Design');
   const catalog = useTranslations('Catalog');
+  const shell = useTranslations('Shell');
   const [term, setTerm] = useState(genus);
   const [page, setPage] = useState(1);
   const [attempts, setAttempts] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   function reset() {
     setTerm(genus);
-    input.current?.focus();
-  }
-  function clear() {
-    setTerm('');
     input.current?.focus();
   }
   function retry() {
@@ -67,9 +64,15 @@ export function Examples() {
       <Example
         name="TextLink"
         description={t('textLink')}
-        code={`<TextLink href="#type">{t('type')}</TextLink>`}
+        code={`<TextLink href="/catalog">{shell('catalog')}</TextLink>
+<TextLink href="#type">{t('type')}</TextLink>
+<TextLink href="https://open-paleo.org/">Open Paleo</TextLink>`}
       >
-        <TextLink href="#type">{t('type')}</TextLink>
+        <div className="flex flex-wrap gap-x-4">
+          <TextLink href="/catalog">{shell('catalog')}</TextLink>
+          <TextLink href="#type">{t('type')}</TextLink>
+          <TextLink href="https://open-paleo.org/">Open Paleo</TextLink>
+        </div>
       </Example>
       <Example
         name="GenusLink"
@@ -101,7 +104,7 @@ export function Examples() {
   value={term}
   onChange={event => setTerm(event.currentTarget.value)}
   clearLabel={catalog('clear')}
-  onClear={clear}
+  onClear={() => setTerm('')}
 />`}
       >
         <SearchField
@@ -111,7 +114,7 @@ export function Examples() {
           value={term}
           onChange={(event) => setTerm(event.currentTarget.value)}
           clearLabel={catalog('clear')}
-          onClear={clear}
+          onClear={() => setTerm('')}
         />
       </Example>
       <Example

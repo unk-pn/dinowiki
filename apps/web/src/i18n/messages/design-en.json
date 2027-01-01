@@ -38,7 +38,7 @@
   "ready": "Example loaded",
   "repeat": "Load again",
   "examples": "Components",
-  "textLink": "Links to a section or an external page.",
+  "textLink": "Internal links keep the current language. Anchors and external URLs use native links.",
   "genusLink": "Opens the genus record in the current language.",
   "periodLink": "Selects an interval on the geological scale.",
   "cretaceous": "Cretaceous",

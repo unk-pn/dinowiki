@@ -24,21 +24,8 @@ export function Catalog({ locale, initial }: CatalogProps) {
   const t = useTranslations('Catalog');
   const format = useFormatter();
 
-  const {
-    path,
-    visible,
-    query,
-    heading,
-    search,
-    draft,
-    change,
-    clear,
-    paginate,
-    submit,
-    startComposition,
-    endComposition,
-    finishEditing,
-  } = useCatalogNavigation({ locale, initial });
+  const { path, visible, query, heading, searchProps, clear, paginate, submit } =
+    useCatalogNavigation({ locale, initial });
   return (
     <>
       <form
@@ -52,19 +39,9 @@ export function Catalog({ locale, initial }: CatalogProps) {
         <Label htmlFor="catalog-search">{t('search')}</Label>
         <div className="mt-2">
           <SearchField
-            ref={search}
+            {...searchProps}
             id="catalog-search"
             placeholder={t('searchPlaceholder')}
-            value={draft}
-            onChange={(event) => change(event.currentTarget.value)}
-            onCompositionStart={startComposition}
-            onCompositionUpdate={startComposition}
-            onInputCapture={({ nativeEvent }) => {
-              if ('isComposing' in nativeEvent && nativeEvent.isComposing === true)
-                startComposition();
-            }}
-            onCompositionEnd={(event) => endComposition(event.currentTarget.value)}
-            onBlur={finishEditing}
             clearLabel={t('clear')}
             onClear={clear}
           />

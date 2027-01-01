@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
+import { type ChangeEvent, useRef, useState } from 'react';
 
 import type { PeriodsData } from '@dinowiki/contracts';
 
@@ -22,7 +22,6 @@ export function Fauna({ all, id }: FaunaProps) {
   const t = useTranslations('Periods');
   const catalog = useTranslations('Catalog');
   const [page, setPage] = useState(1);
-  const search = useRef<HTMLInputElement>(null);
   const results = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState('');
   const term = normalizeName(filter);
@@ -30,29 +29,27 @@ export function Fauna({ all, id }: FaunaProps) {
     [x.name, x.displayName].some((n) => normalizeName(n).includes(term))
   );
   const totalPages = Math.ceil(matches.length / pageSize);
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    setFilter(event.currentTarget.value);
+    setPage(1);
+  }
+  function handleClear() {
+    setFilter('');
+    setPage(1);
+  }
   return (
     <div className="b-inside">
       <p className="b-evidence">{t('evidence')}</p>
       {all.length > 0 && (
         <div className="b-search">
           <SearchField
-            ref={search}
-            type="text"
             role="searchbox"
-            inputMode="search"
             aria-label={t('filter')}
             placeholder={t('filter')}
             value={filter}
-            onChange={(e) => {
-              setFilter(e.target.value);
-              setPage(1);
-            }}
+            onChange={handleChange}
             clearLabel={catalog('clear')}
-            onClear={() => {
-              setFilter('');
-              setPage(1);
-              search.current?.focus();
-            }}
+            onClear={handleClear}
           />
         </div>
       )}
