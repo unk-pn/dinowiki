@@ -18,7 +18,6 @@ import { SearchField } from '@/shared/components/ui/search-field';
 import { TextLink } from '@/shared/components/ui/text-link';
 import { getGenusImagery } from '@/shared/lib/genus-imagery';
 
-import { BrandMark } from '../../shell/brand-mark';
 import { CodeBlock } from './code-block';
 
 interface ExampleProps {
@@ -70,9 +69,9 @@ export function Examples({ year }: ExamplesProps) {
       <Example
         name="SiteFooter"
         description={t('footer')}
-        code={'<SiteFooter year={year} brandMark={<BrandMark />} current={false} />'}
+        code={'<SiteFooter year={year} current={false} />'}
       >
-        <SiteFooter year={year} brandMark={<BrandMark />} current={false} />
+        <SiteFooter year={year} current={false} />
       </Example>
       <Example
         name="TextLink"

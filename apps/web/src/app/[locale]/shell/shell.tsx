@@ -233,7 +233,7 @@ export function Shell({ locale, locales, entries, theme, brandMark, year, childr
         <main id="main-content" ref={main} tabIndex={-1} className="min-w-0">
           {children}
         </main>
-        <SiteFooter year={year} brandMark={brandMark} current={path.endsWith('/credits')} />
+        <SiteFooter year={year} current={path.endsWith('/credits')} />
       </div>
     </TooltipProvider>
   );

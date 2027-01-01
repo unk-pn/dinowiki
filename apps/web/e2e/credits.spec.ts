@@ -212,7 +212,9 @@ test.describe('touch', () => {
         const footer = page.getByRole('contentinfo');
         await expect(footer).toHaveCount(1);
         await expect(footer).toContainText('© ' + new Date().getUTCFullYear() + ' DinoWiki');
-        await expect(footer.locator('img:visible')).toHaveAttribute(
+        await expect(footer.locator('img')).toHaveCount(0);
+        await expect(footer.getByText('DinoWiki', { exact: true })).toHaveCount(0);
+        await expect(page.getByRole('banner').locator('img:visible')).toHaveAttribute(
           'src',
           '/brand/logo-' + theme + '.svg'
         );
