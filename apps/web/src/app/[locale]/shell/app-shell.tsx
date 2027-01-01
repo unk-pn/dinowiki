@@ -5,6 +5,7 @@ import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 
 import { BrandMark } from './brand-mark';
+import { getCopyrightYear } from './copyright-year';
 import { Shell } from './shell';
 import { ThemeToggle } from './theme-toggle';
 
@@ -14,7 +15,10 @@ interface AppShellProps {
 }
 
 export async function AppShell({ locale, children }: AppShellProps) {
-  const t = await getTranslations({ locale, namespace: 'Shell' });
+  const [t, year] = await Promise.all([
+    getTranslations({ locale, namespace: 'Shell' }),
+    getCopyrightYear(),
+  ]);
   const entries = [
     {
       href: getPathname({ locale, href: '/' }),
@@ -46,6 +50,7 @@ export async function AppShell({ locale, children }: AppShellProps) {
       entries={entries}
       theme={<ThemeToggle />}
       brandMark={<BrandMark />}
+      year={year}
     >
       {children}
     </Shell>

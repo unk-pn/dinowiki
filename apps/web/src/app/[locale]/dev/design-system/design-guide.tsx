@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server';
 import { Disclosure } from '@/shared/components/ui/disclosure';
 import { Separator } from '@/shared/components/ui/separator';
 
+import { getCopyrightYear } from '../../shell/copyright-year';
 import { Controls } from './controls';
 import { DesignShell } from './design-shell';
 import { Examples } from './examples';
@@ -13,7 +14,10 @@ interface DesignGuideProps {
   locale: string;
 }
 export async function DesignGuide({ locale }: DesignGuideProps) {
-  const t = await getTranslations({ locale, namespace: 'Design' });
+  const [t, year] = await Promise.all([
+    getTranslations({ locale, namespace: 'Design' }),
+    getCopyrightYear(),
+  ]);
   return (
     <DesignShell locale={locale}>
       <div className="@container">
@@ -120,7 +124,7 @@ export async function DesignGuide({ locale }: DesignGuideProps) {
           <h2 className="heading-m mt-10 mb-6">{t('controls')}</h2>
           <Controls />
         </section>
-        <Examples />
+        <Examples year={year} />
         <Separator className="mt-12" />
         <section id="feedback">
           <h2 className="heading-m mt-16 mb-6">{t('feedback')}</h2>

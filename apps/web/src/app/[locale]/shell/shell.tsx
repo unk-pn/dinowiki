@@ -8,6 +8,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { announceNavigation, Link } from '@/i18n/navigation';
+import { SiteFooter } from '@/shared/components/site-footer';
 import { Button } from '@/shared/components/ui/button';
 import { TooltipProvider } from '@/shared/components/ui/tooltip';
 import { cn } from '@/shared/lib/utils';
@@ -25,10 +26,11 @@ interface ShellProps {
   entries: readonly Entry[];
   theme: ReactNode;
   brandMark: ReactNode;
+  year: number;
   children: ReactNode;
 }
 
-export function Shell({ locale, locales, entries, theme, brandMark, children }: ShellProps) {
+export function Shell({ locale, locales, entries, theme, brandMark, year, children }: ShellProps) {
   const t = useTranslations('Shell');
   const path = usePathname();
   const main = useRef<HTMLElement>(null);
@@ -231,6 +233,7 @@ export function Shell({ locale, locales, entries, theme, brandMark, children }: 
         <main id="main-content" ref={main} tabIndex={-1} className="min-w-0">
           {children}
         </main>
+        <SiteFooter year={year} brandMark={brandMark} current={path.endsWith('/credits')} />
       </div>
     </TooltipProvider>
   );

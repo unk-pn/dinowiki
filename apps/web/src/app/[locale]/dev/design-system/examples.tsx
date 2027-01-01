@@ -8,6 +8,7 @@ import { GenusLink } from '@/shared/components/paleo/genus-link';
 import { ImageCredits } from '@/shared/components/paleo/image-credits';
 import { PeriodLink } from '@/shared/components/paleo/period-link';
 import { TaxonName } from '@/shared/components/paleo/taxon-name';
+import { SiteFooter } from '@/shared/components/site-footer';
 import { Disclosure } from '@/shared/components/ui/disclosure';
 import { IconButton } from '@/shared/components/ui/icon-button';
 import { PageLoading } from '@/shared/components/ui/page-loading';
@@ -17,6 +18,7 @@ import { SearchField } from '@/shared/components/ui/search-field';
 import { TextLink } from '@/shared/components/ui/text-link';
 import { getGenusImagery } from '@/shared/lib/genus-imagery';
 
+import { BrandMark } from '../../shell/brand-mark';
 import { CodeBlock } from './code-block';
 
 interface ExampleProps {
@@ -43,7 +45,11 @@ function Example({ name, description, code, children }: ExampleProps) {
 const genus = 'Tyrannosaurus';
 const work = getGenusImagery(genus);
 
-export function Examples() {
+interface ExamplesProps {
+  year: number;
+}
+
+export function Examples({ year }: ExamplesProps) {
   const t = useTranslations('Design');
   const catalog = useTranslations('Catalog');
   const shell = useTranslations('Shell');
@@ -61,6 +67,13 @@ export function Examples() {
   return (
     <section id="examples">
       <h2 className="heading-m mt-16 mb-6">{t('examples')}</h2>
+      <Example
+        name="SiteFooter"
+        description={t('footer')}
+        code={'<SiteFooter year={year} brandMark={<BrandMark />} current={false} />'}
+      >
+        <SiteFooter year={year} brandMark={<BrandMark />} current={false} />
+      </Example>
       <Example
         name="TextLink"
         description={t('textLink')}
