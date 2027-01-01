@@ -44,12 +44,12 @@ export async function generateMetadata({
   const { locale, genus } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'Shell' });
-  return { title: genus + ' — ' + t('catalog') + ' — DinoWiki' };
+  return { title: genus + ' – ' + t('catalog') + ' – DinoWiki' };
 }
 
 export default async function GenusPage({ params }: PageProps<'/[locale]/catalog/[genus]'>) {
   return (
-    <article className="mx-auto w-full max-w-[75rem] px-[clamp(20px,4vw,48px)] max-[720px]:px-4">
+    <article className="mx-auto w-full max-w-300 px-[clamp(20px,4vw,48px)] max-[720px]:px-4">
       <Record params={params} />
     </article>
   );

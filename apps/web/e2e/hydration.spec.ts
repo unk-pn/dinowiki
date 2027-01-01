@@ -83,7 +83,7 @@ async function openEarly(page: Page, path: string, value?: string, options: Earl
 
 for (const locale of ['en', 'ru'] as const) {
   const path = '/' + locale + '/catalog';
-  const labels = (locale === 'en' ? en : ru).Catalog;
+  const { Catalog: labels, Pagination: pagination } = locale === 'en' ? en : ru;
   const first = 'a[href="' + path + '/Aardonyx"]';
   const result = 'li:first-child > a[href="' + path + '/Tyrannomimus"]';
 
@@ -264,7 +264,7 @@ for (const locale of ['en', 'ru'] as const) {
         previousPage: action === 'back',
       });
       const card = page.locator(first);
-      if (action === 'page') await page.getByRole('link', { name: labels.next }).press('Enter');
+      if (action === 'page') await page.getByRole('link', { name: pagination.next }).press('Enter');
       if (action === 'card') await card.press('Enter');
       if (action === 'back') {
         await page.goBack();

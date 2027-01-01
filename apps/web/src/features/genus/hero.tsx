@@ -2,13 +2,12 @@ import { ImageIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Fragment, useLayoutEffect, useRef } from 'react';
 
-import { Link } from '@/i18n/navigation';
-import { Breadcrumbs } from '@/shared/components/breadcrumbs';
+import { PeriodLink } from '@/shared/components/paleo/period-link';
+import { Breadcrumbs } from '@/shared/components/ui/breadcrumbs';
 import { getGenusImagery } from '@/shared/lib/genus-imagery';
 
 import { GenusFigure } from './genus-figure';
 import type { RecordData } from './model';
-import { periodHref } from './period-navigation';
 import { labels, range } from './science';
 import { styles } from './styles';
 
@@ -105,12 +104,9 @@ export function GenusHero({ data, locale, vocabulary, context }: RecordData) {
               ? intervals.map((key, index) => (
                   <Fragment key={key}>
                     {index > 0 ? ', ' : null}
-                    <Link
-                      className="underline underline-offset-4 hover:text-brand-text"
-                      href={periodHref(key)}
-                    >
+                    <PeriodLink interval={key}>
                       {labels([key], vocabulary, stages ? 'stages' : 'epochs')}
-                    </Link>
+                    </PeriodLink>
                   </Fragment>
                 ))
               : t('missing')}

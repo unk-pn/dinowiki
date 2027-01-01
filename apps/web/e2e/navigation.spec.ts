@@ -147,7 +147,7 @@ test('preserves canonical genus and falls back to English for untranslated conte
   await expect(page).toHaveURL(/\/ru\/catalog\/Achillesaurus$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   await expect(page.getByRole('article')).toContainText(text);
-  await expect(page).toHaveTitle('Achillesaurus — Каталог — DinoWiki');
+  await expect(page).toHaveTitle('Achillesaurus – Каталог – DinoWiki');
 });
 
 for (const action of ['new tab', 'prevented', 'slow departure']) {
@@ -216,11 +216,11 @@ for (const locale of ['en', 'ru'] as const) {
     const home = '/' + locale;
     const catalog = home + '/catalog';
     const record = catalog + '/Aardonyx';
-    const title = labels.catalog + ' — DinoWiki';
+    const title = labels.catalog + ' – DinoWiki';
     for (const [path, expected] of [
-      [record, 'Aardonyx — ' + title],
+      [record, 'Aardonyx – ' + title],
       [catalog, title],
-      [home, labels.home + ' — DinoWiki'],
+      [home, labels.home + ' – DinoWiki'],
     ] as const) {
       await ready(page, path);
       await expect.soft(page).toHaveTitle(expected, { timeout: 1500 });
@@ -228,11 +228,11 @@ for (const locale of ['en', 'ru'] as const) {
     await page.getByRole('link', { name: labels.catalog, exact: true }).click();
     await expect(page).toHaveTitle(title);
     await page.getByRole('link', { name: /Aardonyx/ }).click();
-    await expect(page).toHaveTitle('Aardonyx — ' + title);
+    await expect(page).toHaveTitle('Aardonyx – ' + title);
     await page.goBack();
     await expect(page).toHaveTitle(title);
     await page.goForward();
-    await expect(page).toHaveTitle('Aardonyx — ' + title);
+    await expect(page).toHaveTitle('Aardonyx – ' + title);
   });
 }
 

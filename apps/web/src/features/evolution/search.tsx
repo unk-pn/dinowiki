@@ -1,10 +1,17 @@
 import { useQuery } from '@tanstack/react-query';
-import { SearchIcon, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef, useState } from 'react';
+import {
+  type ChangeEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import type { PaleoLanguage, TaxaResponse } from '@dinowiki/contracts';
 
+import { RetryButton } from '@/shared/components/ui/retry-button';
+import { SearchField } from '@/shared/components/ui/search-field';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 
 import { styles as s } from './styles';
@@ -15,6 +22,7 @@ interface SearchProps {
 }
 export function Search({ locale, choose }: SearchProps) {
   const t = useTranslations('Evolution');
+  const catalog = useTranslations('Catalog');
   const field = useRef<HTMLInputElement>(null);
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
@@ -51,6 +59,33 @@ export function Search({ locale, choose }: SearchProps) {
     show(false);
     change('');
   }
+  function handleClear() {
+    change('');
+    highlight(0);
+    show(false);
+  }
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    change(event.currentTarget.value);
+    show(true);
+    highlight(0);
+  }
+  function handleKeyDown(event: ReactKeyboardEvent<HTMLInputElement>) {
+    if (event.key === 'Escape') {
+      show(false);
+      return;
+    }
+    if (event.key === 'Enter' && expanded) {
+      pick(active);
+      return;
+    }
+    if ((event.key === 'ArrowDown' || event.key === 'ArrowUp') && items.length) {
+      event.preventDefault();
+      show(true);
+      const next = (active + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+      highlight(next);
+      document.getElementById('hit-' + next)?.scrollIntoView({ block: 'nearest' });
+    }
+  }
   return (
     <div
       className={s.search}
@@ -58,8 +93,10 @@ export function Search({ locale, choose }: SearchProps) {
         if (!e.currentTarget.contains(e.relatedTarget)) show(false);
       }}
     >
-      <SearchIcon size={19} aria-hidden />
-      <input
+      <SearchField
+        hint={<kbd>/</kbd>}
+        clearLabel={catalog('clear')}
+        onClear={handleClear}
         ref={field}
         role="combobox"
         aria-label={t('search')}
@@ -69,44 +106,18 @@ export function Search({ locale, choose }: SearchProps) {
         aria-activedescendant={expanded && !loading && items[active] ? 'hit-' + active : undefined}
         value={input}
         placeholder={t('search')}
-        onChange={(e) => {
-          change(e.target.value);
-          show(true);
-          highlight(0);
-        }}
+        onChange={handleChange}
         onFocus={() => show(true)}
-        onKeyDown={(e) => {
-          if (e.key === 'Escape') {
-            show(false);
-            return;
-          }
-          if (e.key === 'Enter' && expanded) {
-            pick(active);
-            return;
-          }
-          if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && items.length) {
-            e.preventDefault();
-            show(true);
-            const next = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
-            highlight(next);
-            document.getElementById('hit-' + next)?.scrollIntoView({ block: 'nearest' });
-          }
-        }}
+        onKeyDown={handleKeyDown}
       />
-      {!input && <kbd aria-hidden>/</kbd>}
-      {input && (
-        <button aria-label={t('clear')} onClick={() => change('')}>
-          <X size={18} />
-        </button>
-      )}
       <div className={s.popup} hidden={!expanded}>
         <div role="status">
           {loading ? (
             t('loading')
           ) : result.isError ? (
-            <button onClick={() => void result.refetch()}>
+            <RetryButton onRetry={() => void result.refetch()}>
               {t('error')} {t('retry')}
-            </button>
+            </RetryButton>
           ) : !items.length ? (
             t('empty')
           ) : null}

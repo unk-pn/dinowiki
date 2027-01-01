@@ -4,7 +4,10 @@ import { useLayoutEffect, useRef } from 'react';
 
 import type { Branch, BranchNode, PaleoLanguage } from '@dinowiki/contracts';
 
-import { Link } from '@/i18n/navigation';
+import { GenusLink } from '@/shared/components/paleo/genus-link';
+import { Disclosure } from '@/shared/components/ui/disclosure';
+import { RetryButton } from '@/shared/components/ui/retry-button';
+import { TextLink } from '@/shared/components/ui/text-link';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 
 import type { RecordData } from './model';
@@ -115,9 +118,9 @@ function Limb({ node, ...tree }: LimbProps) {
             {node.key}
           </i>
         ) : (
-          <Link href={'/catalog/' + encodeURIComponent(node.key) + '?tab=taxonomy'}>
-            <i lang="la">{node.key}</i> <span aria-hidden="true">↗</span>
-          </Link>
+          <GenusLink genus={node.key} tab="taxonomy">
+            <i lang="la">{node.key}</i>
+          </GenusLink>
         )}
         {branch && branch.total > branch.items.length && (
           <button
@@ -138,7 +141,9 @@ function Limb({ node, ...tree }: LimbProps) {
           <button onClick={() => navigate('taxonomy', { [param]: '' }, true)}>{t('less')}</button>
         )}
         {pending && <small role="status">{catalog('loading')}</small>}
-        {failed && <button onClick={() => void failed.refetch()}>{catalog('retry')}</button>}
+        {failed && (
+          <RetryButton onRetry={() => void failed.refetch()}>{catalog('retry')}</RetryButton>
+        )}
       </div>
       {items.size > 0 && (
         <div className={styles.children}>
@@ -216,16 +221,16 @@ export function Kinship({ data, context, locale, vocabulary, preview }: KinshipP
                 .map((item) => (
                   <p key={item.key}>
                     {item.kind === 'genus' && item.key !== data.genus ? (
-                      <Link href={'/catalog/' + encodeURIComponent(item.key) + '?tab=taxonomy'}>
+                      <GenusLink genus={item.key} tab="taxonomy">
                         {item.key}
-                      </Link>
+                      </GenusLink>
                     ) : (
                       item.key
                     )}
                   </p>
                 ))}
             </div>
-            <Jump tab="taxonomy">{t('treeLink')} ↗</Jump>
+            <Jump tab="taxonomy">{t('treeLink')}</Jump>
           </>
         ) : (
           classification.parent.displayName
@@ -238,12 +243,12 @@ export function Kinship({ data, context, locale, vocabulary, preview }: KinshipP
         <h2 className={styles.treeTitle} tabIndex={-1} ref={heading}>
           {t('treeTitle')}
         </h2>
-        <Link
+        <TextLink
           className={styles.treeLink}
           href={'/evolution?genus=' + encodeURIComponent(data.genus)}
         >
-          {t('openTree')} <span aria-hidden="true">↗</span>
-        </Link>
+          {t('openTree')}
+        </TextLink>
       </div>
       <div className={styles.path}>
         {route.map((item) => (
@@ -288,7 +293,7 @@ export function Kinship({ data, context, locale, vocabulary, preview }: KinshipP
       ) : focus && query.isPending ? (
         <p role="status">{catalog('loading')}</p>
       ) : query.isError ? (
-        <button onClick={() => void query.refetch()}>{catalog('retry')}</button>
+        <RetryButton onRetry={() => void query.refetch()}>{catalog('retry')}</RetryButton>
       ) : (
         <p>{t('missing')}</p>
       )}
@@ -296,18 +301,19 @@ export function Kinship({ data, context, locale, vocabulary, preview }: KinshipP
       {classification.disputeSummary && (
         <p className={styles.explanation}>{classification.disputeSummary}</p>
       )}
-      <details className={styles.provenance}>
-        <summary>{t('classification')}</summary>
-        {branches.map(
-          (b) =>
-            b.root.dispute && (
-              <p key={b.root.key}>
-                {b.root.key} · {b.root.dispute}
-              </p>
-            )
-        )}
-        <p>Open Paleo · {path.join(' → ')}</p>
-      </details>
+      <div className={styles.provenance}>
+        <Disclosure title={t('classification')}>
+          {branches.map(
+            (b) =>
+              b.root.dispute && (
+                <p key={b.root.key}>
+                  {b.root.key} · {b.root.dispute}
+                </p>
+              )
+          )}
+          <p>Open Paleo · {path.join(' → ')}</p>
+        </Disclosure>
+      </div>
     </section>
   );
 }

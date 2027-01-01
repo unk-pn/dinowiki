@@ -428,3 +428,27 @@ test('only More reveals incertae sedis neighbours of a focused genus', async ({ 
   await root.getByRole('button', { name: 'Скрыть роды' }).click();
   await expect(vertex(page, 'Apatodon').locator('[aria-pressed=true]')).toBeAttached();
 });
+
+test('clearing a keyboard search restores the field without choosing a taxon', async ({ page }) => {
+  await ready(page, '/en/evolution');
+  // The shell can be interactive before the tree registers its search shortcut.
+  await expect(page.getByRole('button', { name: 'Dinosauria', exact: true })).toBeVisible();
+  const field = page.getByRole('combobox');
+  await page.keyboard.press('/');
+  await expect(field).toBeFocused();
+  await field.fill('Tyranno');
+  await expect(page.getByRole('option').first()).toBeVisible();
+  await field.press('ArrowDown');
+  await expect(field).toHaveAttribute('aria-activedescendant', /hit-/);
+  await field.press('Escape');
+  await expect(field).toHaveAttribute('aria-expanded', 'false');
+  await field.press('Tab');
+  const clear = page.getByRole('button', { name: 'Clear search' });
+  await expect(clear).toBeFocused();
+  await clear.press('Enter');
+  await expect(field).toBeFocused();
+  await expect(field).toHaveValue('');
+  await expect(field).toHaveAttribute('aria-expanded', 'false');
+  await expect(clear).toHaveCount(0);
+  await expect(page).toHaveURL(/\/en\/evolution$/);
+});

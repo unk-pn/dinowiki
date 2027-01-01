@@ -5,16 +5,14 @@
   --ink: var(--brand-text);
   --soft: var(--muted-foreground);
 }
-.atlas :is(button, a, summary) {
+.atlas :is(button, summary) {
   cursor: pointer;
   text-underline-offset: 0.2em;
 }
-.atlas a:where(:not(header > nav a)),
 .atlas summary {
   color: var(--ink);
-  text-decoration: underline;
 }
-.atlas :is(button, a):where(:not(header > nav a)):hover {
+.atlas button:where(:not([data-slot])):hover {
   color: var(--ink);
   text-decoration: underline;
 }
@@ -256,11 +254,6 @@
 .pairs > div > a {
   font-weight: 600;
   font-size: 1.1rem;
-  color: inherit;
-  text-decoration: none;
-}
-.pairs span {
-  color: var(--ink);
 }
 .pairs small {
   margin-top: 3px;
@@ -281,9 +274,6 @@
   width: 9px;
   border-bottom: 1px solid var(--primary);
   border-left: 1px solid var(--primary);
-}
-.pairs p a {
-  text-decoration: none;
 }
 .pairs p small {
   font-size: 0.69rem;
@@ -314,9 +304,6 @@
   position: relative;
   font: italic 500 0.95rem/1.55 var(--font-serif);
   color: var(--ink);
-}
-.sample p a {
-  color: var(--foreground);
 }
 .sample p::before {
   content: '';
@@ -349,7 +336,6 @@
   min-height: 44px;
   font-size: 0.87rem;
   font-weight: 550;
-  text-decoration: none;
 }
 .colophon {
   margin-top: clamp(36px, 5.1vw, 72px);
@@ -533,7 +519,6 @@
   border-bottom: 1px solid var(--border);
 }
 .plotTime a {
-  color: inherit;
   font-size: 0.9rem;
 }
 .plotTime small {
@@ -781,7 +766,7 @@
   line-height: 1;
   margin-bottom: 3px;
 }
-.tree button {
+.tree button:where(:not([data-slot])) {
   text-underline-offset: 0.24em;
   text-decoration: underline;
   text-decoration-color: var(--input);
@@ -803,18 +788,6 @@
   line-height: 1.2;
   font-weight: 500;
   letter-spacing: -0.035em;
-}
-.tree a {
-  color: inherit;
-  text-decoration: none;
-}
-.tree a i {
-  text-decoration: underline;
-  text-decoration-color: var(--input);
-}
-.tree a span {
-  color: var(--ink);
-  font-size: 0.8rem;
 }
 .children {
   padding-left: var(--step);
@@ -892,11 +865,7 @@
   line-height: 1.43;
   color: var(--soft);
 }
-.species figcaption a {
-  color: inherit;
-  text-decoration-color: var(--border);
-}
-.species figcaption span {
+.species figcaption > span:where(:not(:global(.caption))) {
   font-size: 0.62rem;
 }
 .noImage {
@@ -1041,8 +1010,7 @@
   .expand svg {
     transition: transform 180ms ease;
   }
-  .atlas a,
-  .atlas button {
+  .atlas button:where(:not([data-slot])) {
     transition: color 120ms ease;
   }
 }
@@ -1283,15 +1251,4 @@
 }
 .treeHeading .treeLink {
   font-size: 0.875rem;
-  color: var(--soft);
-  text-decoration: none;
-}
-.treeLink span {
-  color: var(--ink);
-  font-size: 1rem;
-}
-.treeHeading .treeLink:hover {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }

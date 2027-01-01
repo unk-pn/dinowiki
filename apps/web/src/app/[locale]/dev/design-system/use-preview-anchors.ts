@@ -1,16 +1,9 @@
 import { type MouseEvent, type RefObject, useEffect, useState } from 'react';
 
-interface PreviewAnchorOptions {
-  preview: boolean;
-  main: RefObject<HTMLElement | null>;
-  closeForNavigation: () => void;
-}
-
-export function usePreviewAnchors({ preview, main, closeForNavigation }: PreviewAnchorOptions) {
+export function usePreviewAnchors(main: RefObject<HTMLElement | null>) {
   const [hash, setHash] = useState('');
 
   useEffect(() => {
-    if (!preview) return;
     const sync = () => setHash(location.hash);
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
@@ -19,11 +12,10 @@ export function usePreviewAnchors({ preview, main, closeForNavigation }: Preview
       window.removeEventListener('hashchange', sync);
       window.removeEventListener('popstate', sync);
     };
-  }, [preview]);
+  }, []);
 
   function followPreviewAnchor(event: MouseEvent<HTMLDivElement>) {
     if (
-      !preview ||
       event.defaultPrevented ||
       event.button !== 0 ||
       event.metaKey ||
@@ -43,7 +35,7 @@ export function usePreviewAnchors({ preview, main, closeForNavigation }: Preview
     // Keep the App Router state on this entry so path-level Back can restore it.
     history.replaceState(history.state, '', fragment);
     setHash(fragment);
-    closeForNavigation();
+
     if (target === main.current) target.focus({ preventScroll: true });
     target.scrollIntoView();
   }

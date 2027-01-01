@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 
 import type { PaleoLanguage } from '@dinowiki/contracts';
 
-import { Button } from '@/shared/components/ui/button';
+import { RetryButton } from '@/shared/components/ui/retry-button';
 import { Skeleton } from '@/shared/components/ui/skeleton';
 import { PaleoHttpError } from '@/shared/lib/paleo-api';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
@@ -49,9 +49,7 @@ export function GenusRecord({ locale, genus }: GenusRecordProps) {
     return (
       <div className="space-y-4">
         <p role="alert">{t('error')}</p>
-        <Button variant="outline" onClick={() => void query.refetch()}>
-          {t('retry')}
-        </Button>
+        <RetryButton onRetry={() => void query.refetch()}>{t('retry')}</RetryButton>
       </div>
     );
   }

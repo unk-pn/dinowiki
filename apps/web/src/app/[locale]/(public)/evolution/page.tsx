@@ -8,6 +8,7 @@ import type { PaleoLanguage } from '@dinowiki/contracts';
 
 import { Evolution, prefetchTree } from '@/features/evolution';
 import { routing } from '@/i18n/routing';
+import { PageLoading } from '@/shared/components/ui/page-loading';
 import { getQueryClient } from '@/shared/lib/query-client';
 
 interface TreeProps {
@@ -28,7 +29,7 @@ async function Tree({ locale, searchParams }: TreeProps) {
 export async function generateMetadata({ params }: PageProps<'/[locale]/evolution'>) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Shell' });
-  return { title: t('evolution') + ' — DinoWiki' };
+  return { title: t('evolution') + ' – DinoWiki' };
 }
 export default async function EvolutionPage({
   params,
@@ -39,11 +40,11 @@ export default async function EvolutionPage({
   const t = await getTranslations({ locale, namespace: 'Evolution' });
   return (
     <ViewTransition enter="evolution" exit="evolution" default="none">
-      <section className="mx-auto px-5 py-5 sm:px-9 sm:py-12">
-        <Suspense fallback={<p role="status">{t('loading')}</p>}>
+      <Suspense fallback={<PageLoading label={t('loading')} />}>
+        <section className="mx-auto px-5 py-5 sm:px-9 sm:py-12">
           <Tree locale={locale} searchParams={searchParams} />
-        </Suspense>
-      </section>
+        </section>
+      </Suspense>
     </ViewTransition>
   );
 }

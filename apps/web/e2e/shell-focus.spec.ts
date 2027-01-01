@@ -155,7 +155,7 @@ test('restores focus after closing Russian menus on a narrow touch viewport', as
   const menu = page.getByRole('button', { name: 'Открыть меню' });
   const drawer = page.getByRole('dialog');
   await menu.tap();
-  const language = drawer.getByRole('button', { name: 'Русский — Язык' });
+  const language = drawer.getByRole('button', { name: 'Русский – Язык' });
   await language.tap();
   await expect(page.getByRole('menu')).toBeVisible();
   await page.keyboard.press('Escape');

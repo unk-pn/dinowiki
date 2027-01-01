@@ -15,7 +15,6 @@ import { cn } from '@/shared/lib/utils';
 import styles from './shell.module.css';
 import { type Entry, Navigation } from './shell-navigation';
 import { Settings } from './shell-settings';
-import { usePreviewAnchors } from './use-preview-anchors';
 import { useShellHeaderHeight } from './use-shell-header-height';
 
 const desktopQuery = '(min-width: 1024px)';
@@ -26,19 +25,10 @@ interface ShellProps {
   entries: readonly Entry[];
   theme: ReactNode;
   brandMark: ReactNode;
-  preview: boolean;
   children: ReactNode;
 }
 
-export function Shell({
-  locale,
-  locales,
-  entries,
-  theme,
-  brandMark,
-  preview,
-  children,
-}: ShellProps) {
+export function Shell({ locale, locales, entries, theme, brandMark, children }: ShellProps) {
   const t = useTranslations('Shell');
   const path = usePathname();
   const main = useRef<HTMLElement>(null);
@@ -54,7 +44,6 @@ export function Shell({
   const [desktopLanguageOpen, setDesktopLanguageOpen] = useState(false);
 
   useShellHeaderHeight(header);
-  const { hash, followPreviewAnchor } = usePreviewAnchors({ preview, main, closeForNavigation });
 
   useEffect(() => {
     function rememberFocus(target: EventTarget | null) {
@@ -134,7 +123,7 @@ export function Shell({
   function closeForNavigation() {
     if (!open) return;
     closeTarget.current = 'content';
-    // Start closing before a preview anchor scrolls into view.
+    // Release the drawer focus trap before navigating.
     flushSync(() => setOpen(false));
   }
   function handleNavigation(href: string) {
@@ -145,7 +134,7 @@ export function Shell({
     announceNavigation();
     closeForNavigation();
   }
-  const navigationProps = { entries, locale, path, hash, preview, onNavigate: handleNavigation };
+  const navigationProps = { entries, locale, path, onNavigate: handleNavigation };
   const settingsProps = {
     locale,
     locales,
@@ -154,7 +143,7 @@ export function Shell({
   };
   return (
     <TooltipProvider delayDuration={450}>
-      <div className={cn('app-shell', styles.container)} onClick={followPreviewAnchor}>
+      <div className={cn('app-shell', styles.container)}>
         <a
           className="fixed top-2 left-2 z-80 translate-y-[-150%] rounded-lg bg-card px-4 py-2 text-brand-text focus:translate-y-0"
           href="#main-content"

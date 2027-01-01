@@ -212,7 +212,6 @@
   line-height: 1.55;
   font-size: 15px;
 }
-.atlas :global(#b-details) :global(.b-event) > a,
 .atlas :global(#b-details) :global(.b-link) {
   color: var(--fg);
   font-size: 14px;
@@ -220,7 +219,6 @@
   text-underline-offset: 0.2em;
   transition: color 150ms ease;
 }
-.atlas :global(#b-details) :global(.b-event) > a:is(:hover, :focus-visible),
 .atlas :global(#b-details) :global(.b-link):is(:hover, :focus-visible) {
   color: var(--amber);
 }
@@ -228,11 +226,6 @@
   display: block;
   width: min(100%, 400px);
   margin: 15px 0;
-}
-.atlas :global(#b-details) :global(.b-filter):focus-visible {
-  outline-offset: 0;
-  outline-width: 2px;
-  border-color: var(--ring);
 }
 .atlas :global(#b-details) :global(.b-row) {
   color: var(--fg);
@@ -250,6 +243,9 @@
   color: var(--amber);
 }
 .atlas :global(#b-details) :global(.b-row) em {
+  /* Keep the italic overhang inside the repaint area when filtering removes a row. */
+  margin-inline-start: -1px;
+  padding-inline-start: 1px;
   text-decoration: underline;
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
@@ -327,7 +323,6 @@
 @media (prefers-reduced-motion: reduce) {
   .atlas :global(#b-diagram) :global(.b-layer),
   .atlas :global(#b-diagram) :global(.b-layer)::after,
-  .atlas :global(#b-details) :global(.b-event) > a,
   .atlas :global(#b-details) :global(.b-link),
   .atlas :global(#b-details) :global(.b-row) {
     transition: none;
@@ -462,15 +457,6 @@
 .atlas i[lang='la'] {
   font: italic 450 0.97em/1.35 var(--serif);
   overflow-wrap: anywhere;
-}
-.atlas :is(:global(.b-note), :global(.b-event) p) a {
-  color: var(--fg);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--muted-foreground) 55%, transparent);
-  text-underline-offset: 0.2em;
-}
-.atlas :is(:global(.b-note), :global(.b-event) p) a:is(:hover, :focus-visible) {
-  color: var(--amber);
 }
 .atlas :global(#b-diagram) :global(.b-layer)[aria-current='true'] strong {
   text-decoration: underline;

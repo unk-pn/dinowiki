@@ -28,7 +28,7 @@ Run `bun run check` and `bun run build` from the repository root. See the [publi
 
 ## Design system
 
-Run `bun run dev` from the repository root and open [English](http://localhost:3000/en/dev/design-system) or [Russian](http://localhost:3000/ru/dev/design-system). Use the language links and Sun/Moon button, then try the field, tooltip and modal with keyboard and touch. Use **Load again** under Motion to replay the Skeleton demo. Both addresses show the missing-page view in production.
+Run `bun run dev` from the repository root and open [English](http://localhost:3000/en/dev/design-system) or [Russian](http://localhost:3000/ru/dev/design-system). Use the language links and Sun/Moon button, then try the field, tooltip and modal with keyboard and touch. Use **Load again** under Motion to replay the Skeleton demo. Both addresses return HTTP 404 in production. The compact header keeps theme and language settings. Use the contents links to jump to Components, try the live examples, then expand and copy their JSX. Update each shared UI example together with its component and review both locales and themes (conventions §15.03).
 
 Local variable fonts are unmodified Latin and Cyrillic WOFF2 subsets from @fontsource-variable/onest 5.3.2 and @fontsource-variable/literata 5.3.1 (weight axis). See the adjacent OFL licenses in src/app/fonts.
 

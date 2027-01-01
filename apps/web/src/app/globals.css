@@ -245,6 +245,9 @@
     text-underline-offset: 0.2em;
   }
   @media (hover: hover) {
+    .text-link:hover {
+      color: color-mix(in oklch, var(--brand-text), var(--foreground) 30%);
+    }
     .text-link:hover,
     a[hreflang]:hover {
       text-decoration: underline 2px;

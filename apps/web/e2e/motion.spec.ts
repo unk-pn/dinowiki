@@ -62,7 +62,7 @@ for (const mode of ['normal', 'reduce', 'disabled']) {
     await expect(menu).toBeFocused();
     await menu.tap();
     const language = dialog.getByRole('button', {
-      name: 'English — Language',
+      name: 'English – Language',
     });
     await language.tap();
     await expect(page.getByRole('menu')).toBeVisible();

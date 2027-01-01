@@ -3,6 +3,8 @@ import { ChevronDown } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRef, useState } from 'react';
 
+import { RetryButton } from '@/shared/components/ui/retry-button';
+import { TextLink } from '@/shared/components/ui/text-link';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 
 import type { RecordData } from './model';
@@ -66,10 +68,10 @@ export function Sources({ data, locale, references }: SourcesProps) {
               {source.version} · {source.license}
             </p>
             <small>{t('localization')}</small>
-            <a href={source.source.url}>{t('database')} ↗</a>
+            <TextLink href={source.source.url}>{t('database')}</TextLink>
           </>
         ) : metadata.isError ? (
-          <button onClick={() => void metadata.refetch()}>{catalog('retry')}</button>
+          <RetryButton onRetry={() => void metadata.refetch()}>{catalog('retry')}</RetryButton>
         ) : (
           catalog('loading')
         )}
@@ -87,7 +89,7 @@ export function Sources({ data, locale, references }: SourcesProps) {
                 <p>{original.data.etymology}</p>
               </div>
             ) : original.isError ? (
-              <button onClick={() => void original.refetch()}>{catalog('retry')}</button>
+              <RetryButton onRetry={() => void original.refetch()}>{catalog('retry')}</RetryButton>
             ) : (
               catalog('loading')
             )}
@@ -105,7 +107,7 @@ function Citation({ item }: CitationProps) {
   const title = item.subtitle ? item.title : item.label;
   return (
     <>
-      {item.url ? <a href={item.url}>{title}</a> : title}
+      {item.url ? <TextLink href={item.url}>{title}</TextLink> : title}
       {item.subtitle && <small>{item.subtitle}</small>}
     </>
   );

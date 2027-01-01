@@ -47,7 +47,7 @@ export const notes: Record<string, string> = {
   Jurassic:
     'В начале юры на юге Африки обитал Aardonyx. К концу периода по равнинам Северной Америки бродили длинношеие гиганты, в том числе Brachiosaurus.',
   Cretaceous:
-    'В меловых породах Британии нашли кости Baryonyx, а в Монголии — огромные когтевые фаланги Therizinosaurus. Эти находки относятся к разным эпохам мела.',
+    'В меловых породах Британии нашли кости Baryonyx, а в Монголии – огромные когтевые фаланги Therizinosaurus. Эти находки относятся к разным эпохам мела.',
   'Early Triassic': 'С индского яруса начался мезозой. Следом за ним шёл оленёкский ярус.',
   'Middle Triassic':
     'Средний триас объединяет два яруса. Анизийский начался около 246,7 млн лет назад, ладинский сменил его примерно через 5,2 млн лет.',
@@ -66,7 +66,7 @@ export const notes: Record<string, string> = {
   Induan: 'Нижняя граница индского яруса одновременно отмечает начало триаса и всего мезозоя.',
   Olenekian:
     'Это второй и последний ярус раннего триаса. Его верхняя граница отмечает начало среднего триаса.',
-  Anisian: 'С анизийского яруса начался средний триас. Следующий ярус в разрезе — ладинский.',
+  Anisian: 'С анизийского яруса начался средний триас. Следующий ярус в разрезе – ладинский.',
   Ladinian:
     'Ладинский ярус завершает средний триас. В следующем ярусе, карнии, появляются самые ранние записи о динозаврах в этом атласе.',
   Carnian:
@@ -76,7 +76,7 @@ export const notes: Record<string, string> = {
   Rhaetian:
     'В конце триаса на территории современных США обитал Daemonosaurus chauliodus: его остатки найдены в формации Chinle.',
   Hettangian:
-    'Один из динозавров самого начала юры — Laquintasaura venezuelae. Его нашли в формации La Quinta в Венесуэле.',
+    'Один из динозавров самого начала юры – Laquintasaura venezuelae. Его нашли в формации La Quinta в Венесуэле.',
   Sinemurian:
     'Находки Scelidosaurus harrisonii в британской формации Charmouth Mudstone относятся к синемюру.',
   Pliensbachian:
@@ -95,7 +95,7 @@ export const notes: Record<string, string> = {
   Kimmeridgian:
     'В формации Morrison нашли Allosaurus jimmadseni. Его находки относят к кимериджу, а остатки Allosaurus fragilis встречаются и в титоне.',
   Tithonian:
-    'Archaeopteryx lithographica из формации Altmühltal в Германии отнесён к титону — последнему ярусу юры.',
+    'Archaeopteryx lithographica из формации Altmühltal в Германии отнесён к титону – последнему ярусу юры.',
   Berriasian:
     'В начале мела на территории нынешней Британии жил Echinodon becklesii. Его остатки нашли в формации Lulworth.',
   Valanginian:
@@ -104,7 +104,7 @@ export const notes: Record<string, string> = {
   Barremian:
     'К баррему отнесены Baryonyx walkeri из Британии и Amargasaurus cazaui из Аргентины. Одинаковый ярус не означает общее место обитания.',
   Aptian:
-    'Один из динозавров апта — Irritator challengeri. Его череп связывают с формацией Romualdo в Бразилии, но точное место находки неизвестно.',
+    'Один из динозавров апта – Irritator challengeri. Его череп связывают с формацией Romualdo в Бразилии, но точное место находки неизвестно.',
   Albian:
     'В США в породах альбского яруса нашли почти целый череп Abydosaurus mcintoshi. Первые четыре шейных позвонка остались соединены с черепом.',
   Cenomanian:
@@ -113,9 +113,9 @@ export const notes: Record<string, string> = {
     'В Узбекистане в туронских слоях формации Bissekty нашли остатки Bissektipelta archibaldi.',
   Coniacian: 'К этому ярусу относят находку Angolatitan adamastor из формации Itombe в Анголе.',
   Santonian:
-    'Среди сантонских находок в формации Bajo de la Carpa в Аргентине — остатки Alvarezsaurus calvoi.',
+    'Среди сантонских находок в формации Bajo de la Carpa в Аргентине – остатки Alvarezsaurus calvoi.',
   Campanian:
     'В канадской формации Dinosaur Park нашли экземпляр, по которому описали Gorgosaurus libratus.',
   Maastrichtian:
-    'Последний ярус мела. В монгольской формации Nemegt нашли Therizinosaurus cheloniformis, в североамериканской Hell Creek — Tyrannosaurus rex.',
+    'Последний ярус мела. В монгольской формации Nemegt нашли Therizinosaurus cheloniformis, в североамериканской Hell Creek – Tyrannosaurus rex.',
 };

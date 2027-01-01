@@ -29,7 +29,7 @@ test('reduced motion keeps stage selection, history and genus filtering', async 
     await expect(diagram).not.toHaveAttribute('data-moving', /in|out/);
   }
   await page.locator('summary').last().click();
-  await page.locator('.b-filter').fill('тираннозавр');
+  await page.getByRole('searchbox').fill('тираннозавр');
   await expect(page.locator('.b-row')).toHaveAttribute('href', '/ru/catalog/Tyrannosaurus');
   await page.goBack();
   await expect(page.locator('#b-heading')).toHaveText('Поздний мел');
@@ -50,7 +50,7 @@ test('language, disclosures and genus links retain geological context', async ({
   await expect(page).toHaveURL(/\/en\/periods#layer=Maastrichtian$/);
   await expect(page.locator('#b-heading')).toHaveText('Maastrichtian');
   await page.locator('summary').last().click();
-  await page.locator('.b-filter').fill('Tyrannosaurus');
+  await page.getByRole('searchbox').fill('Tyrannosaurus');
   await page.locator('.b-row').first().click();
   await page.locator('dd a[href$="layer=Maastrichtian"]').first().click();
   await expect(page.locator('#b-heading')).toHaveText('Maastrichtian');
@@ -69,7 +69,26 @@ test('interval search spans pages and resets the current page', async ({ page })
   await expect(rows.first()).toBeFocused();
   await expect(rows.first()).not.toHaveText(first);
   await expect(disclosure.getByRole('status')).toContainText('Страница 2');
-  await disclosure.getByRole('searchbox').fill('тираннозавр');
+  const search = disclosure.getByRole('searchbox');
+  await search.focus();
+  await expect(search).toBeFocused();
+  const clipped = await search.evaluate((field) => {
+    const rect = field.getBoundingClientRect();
+    const style = getComputedStyle(field);
+    const extent = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+    for (let parent = field.parentElement; parent; parent = parent.parentElement) {
+      const bounds = parent.getBoundingClientRect();
+      if (
+        getComputedStyle(parent).overflowX !== 'visible' &&
+        (bounds.left > rect.left - extent || bounds.right < rect.right + extent)
+      )
+        return true;
+      if (parent.tagName === 'DETAILS') break;
+    }
+    return false;
+  });
+  expect(clipped).toBe(false);
+  await search.fill('тираннозавр');
   await expect(rows).toHaveCount(1);
   await expect(rows.first()).toContainText('Tyrannosaurus');
   await disclosure.getByRole('button', { name: 'Очистить поиск' }).click();

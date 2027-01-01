@@ -79,11 +79,10 @@ feedback, and smooth transitions together with the interface.
 - When designing the design system, define durations, easing curves, transition
   types, rules for microinteractions, and animation limits.
 
-A shared element transition between a catalog card and a dinosaur detail page
-is a future goal. Other plans include an interactive evolutionary tree, a
-geologic timescale, paleogeographic maps, and dinosaur comparisons. Add these
-to the specifications for current behavior once they are implemented and
-verified.
+The [evolution tree](openspec/specs/evolution-tree/spec.md) and
+[geologic timescale](openspec/specs/geological-periods/spec.md) are implemented.
+Future goals include a shared element transition from a catalog card to a
+genus page, paleogeographic maps and dinosaur comparisons.
 
 ## Project boundaries
 
@@ -129,6 +128,10 @@ verified.
    the affected scenarios in the browser. For specifications, run
    `openspec validate --all --strict`. Run the applicable full checks earlier if
    a change affects shared behavior, contracts, or the build.
-4. Compare the results with the scenarios and report failures and skipped
+4. After implementation, review the change's diff against the approved scenarios
+   in the same session. Check new dependencies across layers, duplicated
+   behavior and unnecessary abstractions. Follow affected callers as needed.
+   Fix in-scope issues and recheck affected scenarios.
+5. Compare the results with the scenarios and report failures and skipped
    checks. When archiving, incorporate verified changes into the main
    specifications.

@@ -1,6 +1,6 @@
 import type { PeriodsData } from '@dinowiki/contracts';
 
-import { Link } from '@/i18n/navigation';
+import { GenusLink } from '@/shared/components/paleo/genus-link';
 
 interface ScientificTextProps {
   text: string;
@@ -20,9 +20,9 @@ export function ScientificText({ text, data, id }: ScientificTextProps) {
         const genus = data.genera.find((x) => x.name === part);
         if (!genus && !otherTaxa.has(part)) return part;
         return genus?.records[id] ? (
-          <Link key={i} href={'/catalog/' + part} prefetch={false}>
+          <GenusLink key={i} genus={part} prefetch={false}>
             <i lang="la">{part}</i>
-          </Link>
+          </GenusLink>
         ) : (
           <i key={i} lang="la">
             {part}

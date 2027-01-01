@@ -3,7 +3,8 @@ import { useTranslations } from 'next-intl';
 
 import type { BranchNode, PaleoLanguage } from '@dinowiki/contracts';
 
-import { Link } from '@/i18n/navigation';
+import { GenusLink } from '@/shared/components/paleo/genus-link';
+import { RetryButton } from '@/shared/components/ui/retry-button';
 import { paleoQueries } from '@/shared/lib/paleo-queries';
 
 import { styles as s } from './styles';
@@ -32,18 +33,16 @@ export function Inspector({ node, locale, clear, locate, path }: InspectorProps)
       <div className={s.spread}>
         <header>
           <div className={s.kicker}>{rank ?? t(kind)}</div>
-          <h2 id="selected-name">
-            {genus ? <Link href={'/catalog/' + encodeURIComponent(key)}>{title}</Link> : title}
-          </h2>
+          <h2 id="selected-name">{genus ? <GenusLink genus={key}>{title}</GenusLink> : title}</h2>
           {title !== key && <i lang="la">{key}</i>}
         </header>
         <div>
           {result.isPending ? (
             t('loading')
           ) : result.isError ? (
-            <button onClick={() => void result.refetch()}>
+            <RetryButton onRetry={() => void result.refetch()}>
               {t('error')} {t('retry')}
-            </button>
+            </RetryButton>
           ) : (
             <>
               {locale === 'ru' && !translated && <small>{t('original')}</small>}
