@@ -65,7 +65,7 @@ for (const locale of ['en', 'ru']) {
     const article = page.getByRole('article');
     const genus = await article.getAttribute('data-genus');
     if (!genus) throw new Error('Missing daily genus');
-    const description = article.locator('p.whitespace-pre-line');
+    const description = article.locator('[data-fact]');
     await expect(description).toBeVisible();
     const text = await description.innerText();
     await page.route(
@@ -77,27 +77,32 @@ for (const locale of ['en', 'ru']) {
         }),
       { times: 1 }
     );
-    const refresh = article.getByRole('button', {
-      name: locale === 'ru' ? 'Обновить данные' : 'Refresh data',
+    const retry = article.getByRole('button', {
+      name: locale === 'ru' ? 'Повторить' : 'Try again',
     });
-    await refresh.click();
+    async function refocusAfterExpiry() {
+      const now = await page.evaluate(() => Date.now());
+      await page.clock.setFixedTime(new Date(now + 16 * 60_000));
+      await page.evaluate(() => window.dispatchEvent(new Event('visibilitychange')));
+    }
+    await refocusAfterExpiry();
     await expect(article.getByRole('alert')).toContainText(genus);
     await expect(description).toHaveText(text);
-    await refresh.click();
+    await retry.click();
     await expect(article.getByRole('alert')).toHaveCount(0);
     await page.route(
       '**/genera/' + genus + '?lang=' + locale,
       (route) => route.fulfill({ json: { internal: 'private-marker' } }),
       { times: 1 }
     );
-    await refresh.click();
+    await refocusAfterExpiry();
     await expect(article.getByRole('alert')).toHaveText(
       locale === 'en'
         ? 'Could not load data from the service.'
         : 'Не удалось загрузить данные из сервиса.'
     );
     await expect(description).toHaveText(text);
-    await refresh.click();
+    await retry.click();
     await expect(article.getByRole('alert')).toHaveCount(0);
   });
 }

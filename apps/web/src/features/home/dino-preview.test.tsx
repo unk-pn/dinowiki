@@ -35,7 +35,7 @@ for (const locale of ['en', 'ru'] as const) {
         <NextIntlClientProvider locale={locale} messages={locale === 'en' ? en : ru} timeZone="UTC">
           <QueryClientProvider client={client}>
             <TooltipProvider>
-              <DinoPreview locale={locale} genus={genus} />
+              <DinoPreview locale={locale} days={[{ genus, date: '2027-01-02' }]} />
             </TooltipProvider>
           </QueryClientProvider>
         </NextIntlClientProvider>

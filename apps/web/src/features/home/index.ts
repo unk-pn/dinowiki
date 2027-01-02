@@ -1,3 +1,3 @@
-export { dailyGenus } from './daily';
+export { AboutSection } from './about-section';
+export { recentDays } from './daily';
 export { DinoPreview } from './dino-preview';
-export { DailyFeature, HomeSections } from './home';
