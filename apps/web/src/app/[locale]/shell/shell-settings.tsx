@@ -30,6 +30,7 @@ function LocaleLink({ path, lang, locale }: LocaleLinkProps) {
           if (
             link &&
             (path.endsWith('/dev/design-system') ||
+              path.endsWith('/credits') ||
               (path.endsWith('/periods') && location.hash.startsWith('#layer=')))
           )
             link.href = href + location.hash;

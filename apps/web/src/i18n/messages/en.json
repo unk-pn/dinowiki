@@ -30,7 +30,8 @@
     "language": "Language",
     "menu": "Open menu",
     "close": "Close menu",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "footer": "Footer links"
   },
   "Catalog": {
     "imageMissing": "Illustration not yet available",
@@ -215,5 +216,42 @@
     "prev": "Previous",
     "next": "Next",
     "page": "Page {page} of {totalPages}"
+  },
+  "Credits": {
+    "data": "Scientific data",
+    "dataIntro": "DinoWiki draws on Open Paleo for dinosaur classification, fossil localities and references to the scientific literature.",
+    "dataNote": "We translated selected descriptions into Russian and used Open Paleo’s classification to build the interactive tree.",
+    "version": "Version {version}",
+    "copy": "Copy citation",
+    "images": "Images",
+    "artists": "Image contributors",
+    "imagesIntro": "The dinosaur reconstructions in DinoWiki come from Wikimedia Commons. Captions on genus pages credit the artists and link to the original files.",
+    "reuse": "Can I reuse an image?",
+    "terms": "Each caption lists a license or identifies the work as public domain. Check the original file page for reuse terms before publishing an image.",
+    "tools": "Open source",
+    "screen": "Technologies",
+    "techIntro": "We use TypeScript, React and Next.js to build the interface. An Express API serves the scientific data.",
+    "interface": "Interface",
+    "server": "Server & data",
+    "development": "Development",
+    "code": "DinoWiki code",
+    "mit": "MIT License",
+    "community": "Community",
+    "people": "Acknowledgments",
+    "communityIntro": "We thank the paleontologists who document fossil discoveries and the museum staff who care for specimens and make them available for research.",
+    "contributors": "Open Paleo contributors compile these findings and make the data freely available, with references to the original research.",
+    "error": "Spotted an error?",
+    "report": "Link to the page and describe what needs correcting. A reference to the original research is helpful if you have one.",
+    "issues": "Report an issue on GitHub",
+    "title": "Credits & Licenses",
+    "description": "Scientific data sources, image credits, software and licenses for DinoWiki.",
+    "heading": "Anatomy of the atlas",
+    "intro": "Data sources, licenses and acknowledgments",
+    "copied": "Copied",
+    "citation": "Dataset citation",
+    "hint": "Copy the selected citation manually.",
+    "close": "Close",
+    "tech": "Technology",
+    "tabs": "Credits sections"
   }
 }

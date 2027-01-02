@@ -16,6 +16,7 @@ const layoutOrder = [
 
 const catalog = 'apps/web/src/features/catalog/';
 const moduleOrders = new Map([
+  ['apps/web/src/features/credits/styles.ts', ['./credits.module.css']],
   ['apps/web/src/features/evolution/styles.ts', ['./tree.module.css']],
   ['apps/web/src/features/periods/styles.ts', ['./periods.module.css']],
   ['apps/web/src/features/genus/styles.ts', ['./atlas.module.css']],
@@ -29,6 +30,7 @@ const moduleOrders = new Map([
       'react',
       'react-dom',
       '@/i18n/navigation',
+      '@/shared/components/site-footer',
       '@/shared/components/ui/button',
       '@/shared/components/ui/tooltip',
       '@/shared/lib/utils',

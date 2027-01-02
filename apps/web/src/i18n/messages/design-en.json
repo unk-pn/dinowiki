@@ -55,5 +55,6 @@
   "copyFailed": "Copy failed. Select the code manually.",
   "disclosure": "Expands a section by click, tap, Enter or Space.",
   "pageLoading": "Shared loading state for Evolution and Periods.",
-  "previewLoading": "Preview loading"
+  "previewLoading": "Preview loading",
+  "footer": "Public page footer. Check link wrapping and focus visibility in both themes. The credits link marks the current page on Credits & Licenses."
 }
